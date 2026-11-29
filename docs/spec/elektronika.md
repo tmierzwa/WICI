@@ -104,7 +104,7 @@ Poprawność zapisu nie zależy od czasu podtrzymania: każda transakcja FRAM ma
 Sprzęt musi zapewnić tylko, że zanik nie uszkodzi zawartości pamięci poza bieżącym zapisem:
 
 1. Zapis FRAM idzie seriami SPI po ≤256 B przy zegarze ≥8 MHz (≤0,3 ms na serię). Przy 1 MHz seria 256 B trwałaby 2,05 ms, więc wolniejszy zegar jest niedopuszczalny.
-2. Układ nadzoru zwalnia linię CS pamięci, zanim napięcie zasilania FRAM spadnie poniżej jej minimum (MB85RS4MT i CY15B104QN: 1,8 V). Na płytce v1 robi to nadzorca U3 (TPS3840PH27, próg 2,66–2,74 V) przez bramkę OR na CS, niezależnie od MCU ([płytka v1](../../hardware/dev-bench/plytka-nosna.md)); v2 przejmuje ten układ.
+2. Układ nadzoru zwalnia linię CS pamięci, zanim napięcie zasilania FRAM spadnie poniżej jej minimum (MB85RS4MT i CY15B104QN: 1,8 V; CY15B104Q, montowany na v2 od 2026-11-29: 2,0 V). Na płytce v1 robi to nadzorca U3 (TPS3840PH27, próg 2,66–2,74 V) przez bramkę OR na CS, niezależnie od MCU ([płytka v1](../../hardware/dev-bench/plytka-nosna.md)); v2 przejmuje ten układ.
 3. Stacja pilotażowa nie ma komparatora zaniku ani kondensatora podtrzymania przed przetwornicą; wystarczają punkty 1–2 i kondensator szyny zasilania. Dlatego minimum pilotażu sprawdza 100 odcięć podczas zapisu i nadawania bez fałszywego `zapisane_w_stacji` i bez uszkodzonego rekordu, a odbiór wydania 1000 odcięć.
 
 ## Poziom 3: kupiona stacja zasilania

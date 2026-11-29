@@ -688,7 +688,8 @@ def escapes(c):
     for fp in c.b.GetFootprints():
         ref = fp.GetReference()
         name = fp.GetFPID().GetUniStringLibItemName()
-        pads = [p for p in fp.Pads() if p.GetNetname()]
+        # the gate of Q13 is joined to pin 7 of U6 by hand (below), without an escape of its own
+        pads = [p for p in fp.Pads() if p.GetNetname() and (ref, p.GetNumber()) != ('Q13', '1')]
         if ref in SWITCH or name not in ('SOT-23', 'TSOT-23-8'):
             continue
         fx, fy = k.ToMM(fp.GetPosition().x), k.ToMM(fp.GetPosition().y)
@@ -736,13 +737,17 @@ def escapes(c):
                 ey = ky if lat[1] else cy + out[1] * reach
                 c.track([(cx, cy), (mx, my), (kx, ky), (ex, ey)], n, w)
             ends[(ref, p.GetNumber())] = (ex, ey, *out)
-    # PWR_ENB: from the end at pin 7 of U6 straight to R50, which stands beside it (make_pcb.U6_GROUP).
+    # PWR_EN: from the end at pin 7 of U6 at 45 degrees up to the gate of Q13, which stands beside it with the gate
+    # pad towards U6 (make_pcb.U6_GROUP), then straight into the pad.
     if ('U6', '7') in ends:
         ex, ey = ends.pop(('U6', '7'))[:2]
-        pad = next(p for p in c.b.FindFootprintByReference('R50').Pads() if p.GetNetname() == 'PWR_ENB')
+        q13 = c.b.FindFootprintByReference('Q13')
+        pad = q13.FindPadByNumber('1')
         px, py = k.ToMM(pad.GetPosition().x), k.ToMM(pad.GetPosition().y)
-        assert py > c.b.FindFootprintByReference('R50').GetPosition().y / 1e6, 'R50: PWR_ENB pad must face U6'
-        c.track([(ex, ey), (ex + 0.725, ey - 0.725), (px, py)], 'PWR_ENB', 0.25)
+        box = pad.GetBoundingBox()
+        assert px > ex and k.ToMM(box.GetTop()) < ey - (px - ex) < k.ToMM(box.GetBottom()), \
+            'Q13: gate pad must face pin 7 of U6'
+        c.track([(ex, ey), (px, ey - (px - ex)), (px, py)], 'PWR_EN', 0.25)
     # A via at the end of each escape track (not for GND and +3V3: plane_vias() adds theirs): Freerouting joins a
     # fixed track only at a via or a pad, and from a via it can go on on either layer.
     for (ref, pad), (ex, ey, _, _) in sorted(ends.items()):
