@@ -27,7 +27,7 @@ import ui_texts  # noqa: E402
 
 SOURCES = ("testframe.cpp", "annunciator.cpp", "journal.cpp", "p1frame.cpp", "ui.cpp", "font.cpp", "jsonlite.cpp", "sa1.cpp",
            "config.cpp", "sha2.cpp", "drbg.cpp", "store.cpp", "station.cpp", "usbproto.cpp", "console.cpp",
-           "migration_state.cpp", "power.cpp", "shutdown.cpp", "cells.cpp")
+           "migration_state.cpp", "power.cpp", "shutdown.cpp", "cells.cpp", "converter.cpp")
 
 HARNESS = r"""
 #include <cstdio>
@@ -39,6 +39,7 @@ HARNESS = r"""
 #include "annunciator.h"
 #include "cmdargs.h"
 #include "cells.h"
+#include "converter.h"
 #include "power.h"
 #include "shutdown.h"
 #include "config.h"
@@ -1178,6 +1179,29 @@ int main(int argc, char** argv) {
                static_cast<unsigned long>(r.b), static_cast<unsigned long>(r.c), inGap, !erased.loadCells(r));
         return 0;
     }
+    if (argc >= 3 && !strcmp(argv[1], "converter")) {
+        // Kroki "<ms>/<działanie>": T i t początek i koniec nadawania, S<ms> dźwięk (S0 noTone), M<tryb> tryb
+        // (auto, pwm, burst), puste nic; po działaniu expire() jak pętla. Wynik na krok: PWM, dźwięk, zmiana
+        // z expire(), czas do końca potrzeby brzęczyka (-1 bez dźwięku).
+        converter::Supply c;
+        for (int i = 2; i < argc; ++i) {
+            char op[16] = {};
+            unsigned ms = 0;
+            if (sscanf(argv[i], "%u/%15s", &ms, op) < 1) return 2;
+            if (op[0] == 'T') c.transmit(true);
+            else if (op[0] == 't') c.transmit(false);
+            else if (op[0] == 'S') c.sound(ms, static_cast<uint32_t>(strtoul(op + 1, nullptr, 10)));
+            else if (op[0] == 'M') {
+                converter::Mode mode = converter::Mode::AUTO;
+                if (!converter::parseMode(op + 1, mode)) return 3;
+                c.setMode(mode);
+            }
+            const bool changed = c.expire(ms);
+            const uint32_t left = c.untilMs(ms);
+            printf("%d %d %d %ld\n", c.pwm(), c.sounding(), changed, left == converter::NEVER ? -1L : static_cast<long>(left));
+        }
+        return 0;
+    }
     if (argc >= 3 && !strcmp(argv[1], "shutdown")) {
         // Kroki "<ms>/<znaczniki>": I INT niski, E ogniwa wyczerpane, S zapis zakończony (saved() po poll()).
         // Wynik na krok: faza, powód, KILL, zmiana, wpis o nieudanym KILL, ponowienia, czas do następnej zmiany.
@@ -1568,6 +1592,35 @@ class HostUnitTests(unittest.TestCase):
         # w luce, ZNISZCZ DANE go kasuje.
         out = self.run_harness("cellsfram")
         self.assertEqual(out, ["cellsfram", "1", "1", "1", "1", "20000", "5980", "0", "1", "1"])
+
+    def converter(self, *steps):
+        out = subprocess.run([str(self.binary), "converter", *steps], capture_output=True, text=True, check=True).stdout
+        return [tuple(int(v) for v in line.split()) for line in out.splitlines()]
+
+    def test_converter_pwm_while_transmitting_or_sounding(self):
+        # converter.h: PWM przetwornicy 3,3 V, gdy nadawanie albo brzęczyk go potrzebuje; żadne źródło nie
+        # wyłącza PWM drugiemu. Potrzeba brzęczyka trwa do końca dźwięku plus 20 ms zapasu.
+        out = self.converter("0/", "100/S200", "150/T", "250/t", "319/", "320/", "400/T", "450/S100", "500/t",
+                             "569/", "570/")
+        self.assertEqual([x[0] for x in out], [0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0])
+        self.assertEqual(out[1], (1, 1, 0, 220))
+        self.assertEqual(out[5], (0, 0, 1, -1))     # koniec dźwięku po nadawaniu: Burst Mode
+        self.assertEqual(out[8], (1, 1, 0, 70))     # koniec nadawania w czasie dźwięku: PWM zostaje
+
+    def test_converter_sound_queue_and_notone(self):
+        # tone() na ESP32: kolejny dźwięk i noTone() czekają na koniec bieżącego, więc termin się wydłuża,
+        # a S0 go nie skraca; noTone bez dźwięku nic nie włącza.
+        out = self.converter("0/S0", "0/S100", "50/S100", "100/S0", "219/", "220/")
+        self.assertEqual(out[0], (0, 0, 0, -1))
+        self.assertEqual([x[3] for x in out[1:5]], [120, 170, 120, 1])
+        self.assertEqual(out[5], (0, 0, 1, -1))
+        # Nowy dźwięk w czasie zapasu zaczyna się od razu.
+        self.assertEqual(self.converter("0/S100", "110/S50")[1], (1, 1, 0, 70))
+
+    def test_converter_forced_modes(self):
+        # CONVERTER pwm i burst wymuszają poziom mimo źródeł; auto wraca do reguły.
+        out = self.converter("0/Mburst", "0/T", "10/S100", "20/Mpwm", "30/t", "200/", "210/Mauto", "220/T")
+        self.assertEqual([x[0] for x in out], [0, 0, 0, 1, 1, 1, 0, 1])
 
     def shutdown(self, *steps):
         out = subprocess.run([str(self.binary), "shutdown", *steps], capture_output=True, text=True, check=True).stdout

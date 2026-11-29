@@ -787,7 +787,7 @@ int main() {
     radio.begin();
     chip.pwm = true;  // begin() napędza linię przetwornicy nisko (Burst Mode), także gdy była wysoka
     link.begin();
-    printf("PWMBEGIN %d %d %s\n", chip.pwm, link.pwmHigh(), sx1262::converterName(link.converter()));
+    printf("PWMBEGIN %d %d %s\n", chip.pwm, link.pwmHigh(), converter::modeName(link.converter()));
     fakeUs = 1000000;
     const uint32_t sinceNever = link.sinceTxMs(millis());   // bez nadawania od startu
 
@@ -872,23 +872,44 @@ int main() {
 
     // Tryby wymuszone (CONVERTER, pomiary przetwornicy): PWM na stałe także w spoczynku i w odbiorze, BURST
     // także w nadawaniu; AUTO wraca do Burst Mode poza nadawaniem. Nazwy i parsowanie słów polecenia.
-    link.setConverter(sx1262::Converter::PWM);
+    link.setConverter(converter::Mode::PWM);
     const bool forcedIdle = chip.pwm;
     link.startRx(true, 0);
     const bool forcedRx = chip.pwm;
     link.transmit(frame, 20, false, nullptr);
-    printf("PWMFORCED %d %d %d %d %s\n", forcedIdle, forcedRx, chip.pwmAtTx, chip.pwm, sx1262::converterName(link.converter()));
-    link.setConverter(sx1262::Converter::BURST);
+    printf("PWMFORCED %d %d %d %d %s\n", forcedIdle, forcedRx, chip.pwmAtTx, chip.pwm, converter::modeName(link.converter()));
+    link.setConverter(converter::Mode::BURST);
     const bool burstIdle = chip.pwm;
     link.transmit(frame, 20, false, nullptr);
-    printf("PWMBURST %d %d %d %s\n", burstIdle, chip.pwmAtTx, chip.pwm, sx1262::converterName(link.converter()));
-    link.setConverter(sx1262::Converter::AUTO);
-    sx1262::Converter parsed = sx1262::Converter::BURST;
-    const bool parseAuto = sx1262::parseConverter("auto", parsed) && parsed == sx1262::Converter::AUTO;
-    const bool parsePwm = sx1262::parseConverter("pwm", parsed) && parsed == sx1262::Converter::PWM;
-    const bool parseBurst = sx1262::parseConverter("burst", parsed) && parsed == sx1262::Converter::BURST;
-    const bool parseBad = sx1262::parseConverter("PWM", parsed);
+    printf("PWMBURST %d %d %d %s\n", burstIdle, chip.pwmAtTx, chip.pwm, converter::modeName(link.converter()));
+    link.setConverter(converter::Mode::AUTO);
+    converter::Mode parsed = converter::Mode::BURST;
+    const bool parseAuto = converter::parseMode("auto", parsed) && parsed == converter::Mode::AUTO;
+    const bool parsePwm = converter::parseMode("pwm", parsed) && parsed == converter::Mode::PWM;
+    const bool parseBurst = converter::parseMode("burst", parsed) && parsed == converter::Mode::BURST;
+    const bool parseBad = converter::parseMode("PWM", parsed);
     printf("PWMAUTO %d %d %d %d %d %d\n", chip.pwm, link.pwmHigh(), parseAuto, parsePwm, parseBurst, parseBad);
+    // Dźwięk brzęczyka (converter.h) jako drugie źródło PWM: koniec nadawania w czasie dźwięku nie wyłącza PWM,
+    // a dźwięk kończy się po swoim terminie z zapasem 20 ms; BURST wymusza Burst Mode także przy dźwięku.
+    const uint32_t soundAt = millis();
+    link.sound(soundAt, 500);
+    const bool soundPwm = chip.pwm;
+    link.transmit(frame, 20, false, nullptr);
+    const bool afterTx = chip.pwm;
+    fakeUs = (soundAt + 519) * 1000;
+    link.expireSound(millis());
+    const bool beforeEnd = chip.pwm;
+    fakeUs = (soundAt + 520) * 1000;
+    link.expireSound(millis());
+    printf("PWMSOUND %d %d %d %d %d\n", soundPwm, chip.pwmAtTx, afterTx, beforeEnd, chip.pwm);
+    link.sound(millis(), 100);
+    link.setConverter(converter::Mode::BURST);
+    const bool burstSound = chip.pwm;
+    link.setConverter(converter::Mode::AUTO);
+    const bool autoSound = chip.pwm;
+    fakeUs += 200000;
+    link.expireSound(millis());
+    printf("PWMSOUNDMODE %d %d %d\n", burstSound, autoSound, chip.pwm);
 
     // Odbiór ciągły ramek 12 B: RXEN wysoki, SetRx 0xFFFFFF; ramka z bufora od wskaźnika, RSSI i SNR pakietu.
     const bool rx = link.startRx(false, 12);
@@ -2594,7 +2615,7 @@ class Sx1262LinkTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.out = build_and_run(SX1262_HARNESS, ["sx1262.cpp", "sx1262_link.cpp", "measure.cpp", "loraframe.cpp", "p1frame.cpp", "testframe.cpp",
+        cls.out = build_and_run(SX1262_HARNESS, ["sx1262.cpp", "sx1262_link.cpp", "converter.cpp", "measure.cpp", "loraframe.cpp", "p1frame.cpp", "testframe.cpp",
                                                  "journal.cpp"], flags=["-DWICI_RADIO_LOCK_CHECK"])
 
     def test_identity_and_profile_verified(self):
@@ -2634,7 +2655,7 @@ class Sx1262LinkTests(unittest.TestCase):
         self.assertEqual(line(self.out, "TXLEN"), "TXLEN 0 0")
         self.assertEqual(line(self.out, "TXSTUCK"), "TXSTUCK 0 STBY_XOSC 1 1")
 
-    def test_converter_pwm_only_while_transmitting(self):
+    def test_converter_pwm_while_transmitting_or_sounding(self):
         # v2 board: PWM_SYNC of the LTC3115-1 high = PWM, low = Burst Mode (typically below 50 mA, transmit about
         # 60 mA). AUTO: low from begin(), high from before SetTx / SetTxContinuousWave until the end of the transmit
         # (TxDone, timeout, STOP), low again afterwards.
@@ -2649,6 +2670,10 @@ class Sx1262LinkTests(unittest.TestCase):
         self.assertEqual(line(self.out, "PWMFORCED"), "PWMFORCED 1 1 1 1 pwm")
         self.assertEqual(line(self.out, "PWMBURST"), "PWMBURST 0 0 0 burst")
         self.assertEqual(line(self.out, "PWMAUTO"), "PWMAUTO 0 0 1 1 1 0")
+        # The buzzer is a second PWM source (converter.h): the end of a transmit during a sound keeps PWM, the
+        # sound ends at its deadline plus 20 ms; CONVERTER burst still forces Burst Mode during a sound.
+        self.assertEqual(line(self.out, "PWMSOUND"), "PWMSOUND 1 1 1 1 0")
+        self.assertEqual(line(self.out, "PWMSOUNDMODE"), "PWMSOUNDMODE 0 1 0")
 
     def test_continuous_receive_with_rssi_and_snr(self):
         self.assertEqual(line(self.out, "RX"), "RX 1 RX 1 FFFFFF")

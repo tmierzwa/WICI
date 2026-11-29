@@ -108,24 +108,6 @@ void setBits(Radio& radio, uint16_t address, uint8_t bits) { radio.writeReg(addr
 
 }  // namespace
 
-const char* converterName(Converter mode) {
-    switch (mode) {
-        case Converter::PWM: return "pwm";
-        case Converter::BURST: return "burst";
-        default: return "auto";
-    }
-}
-
-bool parseConverter(const char* word, Converter& mode) {
-    const Converter modes[] = {Converter::AUTO, Converter::PWM, Converter::BURST};
-    for (Converter m : modes)
-        if (!strcmp(word, converterName(m))) {
-            mode = m;
-            return true;
-        }
-    return false;
-}
-
 void LinkDriver::begin() {
     pinMode(pinRxen_, OUTPUT);
     rxen(false);
@@ -142,7 +124,12 @@ void LinkDriver::supply(bool transmitting) {
         txStartMs_ = millis();
     }
     transmitting_ = transmitting;
-    pwm_ = converter_ == Converter::PWM || (converter_ == Converter::AUTO && transmitting);
+    supply_.transmit(transmitting);
+    writeConverter();
+}
+
+void LinkDriver::writeConverter() {
+    pwm_ = supply_.pwm();
     if (pinPwm_ >= 0) digitalWrite(static_cast<uint8_t>(pinPwm_), pwm_ ? HIGH : LOW);
 }
 
@@ -153,9 +140,18 @@ uint32_t LinkDriver::sinceTxMs(uint32_t nowMs) const {
     return since > 0 ? static_cast<uint32_t>(since) : 0;
 }
 
-void LinkDriver::setConverter(Converter mode) {
-    converter_ = mode;
-    supply(transmitting_);
+void LinkDriver::setConverter(converter::Mode mode) {
+    supply_.setMode(mode);
+    writeConverter();
+}
+
+void LinkDriver::sound(uint32_t nowMs, uint32_t ms) {
+    supply_.sound(nowMs, ms);
+    writeConverter();
+}
+
+void LinkDriver::expireSound(uint32_t nowMs) {
+    if (supply_.expire(nowMs)) writeConverter();
 }
 
 void LinkDriver::rxen(bool on) {

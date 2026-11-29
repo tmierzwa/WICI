@@ -4,7 +4,8 @@
 // tryb z bajtu statusu, błędy układu i stany BUSY, DIO1, RXEN; CONFIG i VERIFY dotyczą profilu LoRa
 // (pole p1_ok w INFO i RADIO oznacza tu zapisany i zweryfikowany profil LoRa); REG i REGW mają adres
 // 16-bitowy; SLEEP sprawdza zachowanie trybu Rx Boosted po uśpieniu. Bez CAL i SDN. Na płytce v2 sterownik
-// przełącza przetwornicę 3,3 V w PWM na czas nadawania (board::CONVERTER_PWM), a CONVERTER wymusza tryb do pomiarów.
+// przełącza przetwornicę 3,3 V w PWM na czas nadawania i dźwięku brzęczyka (board::CONVERTER_PWM, converter.h),
+// a CONVERTER wymusza tryb do pomiarów.
 // Odbiór w tle (plan interfejsu LoRa, L6): zadanie odbioru (platform::startRxTask, rdzeń 0) obsługuje układ
 // zawsze, gdy sterownik jest w odbiorze (stos i polecenia pomiarowe), a pętla czyta ramki z pierścienia.
 // Pętla dotyka układu tylko pod blokadą operacji radia: Bench przez radiolink::LockedDriver, polecenia,
@@ -61,7 +62,7 @@ void identify() { radioOk = chip.identify().sx126x; }
 
 // Tryb przetwornicy i bieżący poziom PWM_SYNC (v2): pola RADIO albo odpowiedź na CONVERTER.
 void printConverter(const char* lead) {
-    Serial.printf("%s\"converter\":\"%s\",\"pwm_sync\":%s", lead, sx1262::converterName(driver.converter()),
+    Serial.printf("%s\"converter\":\"%s\",\"pwm_sync\":%s", lead, converter::modeName(driver.converter()),
                   boolName(driver.pwmHigh()));
 }
 
@@ -171,8 +172,8 @@ bool check() {
     lockFault = fault;
     if (!lock.held()) return false;
     // Wymuszony tryb przetwornicy (CONVERTER) obowiązuje tylko w trybie przygotowania.
-    if (!bench->prep && driver.converter() != sx1262::Converter::AUTO) {
-        driver.setConverter(sx1262::Converter::AUTO);
+    if (!bench->prep && driver.converter() != converter::Mode::AUTO) {
+        driver.setConverter(converter::Mode::AUTO);
         bench->log("converter back to auto: preparation mode off");
     }
     identify();
@@ -201,6 +202,13 @@ bool check() {
 
 bool rxPending() { return driver.rxPending(); }
 void resumed(uint32_t nowMs) { driver.resumed(nowMs); }
+#if defined(WICI_V2)
+// Bez blokady radia: tryb przetwornicy i jej pin zmienia tylko pętla (nadawanie przez Bench i stos, polecenia,
+// kontrola radia, dźwięk), a zadanie odbioru ich nie dotyka.
+void sound(uint32_t nowMs, uint32_t ms) { driver.sound(nowMs, ms); }
+void pollSound(uint32_t nowMs) { driver.expireSound(nowMs); }
+uint32_t soundUntilMs(uint32_t nowMs) { return driver.soundUntilMs(nowMs); }
+#endif
 
 void startRxTask() {
     platform::RadioLock lock(measure::RADIO_LOCK_WAIT_MS);
@@ -311,16 +319,16 @@ bool handleLocked(const char* cmd, char* words[], size_t n) {
                       static_cast<unsigned>(value), chip.readReg(static_cast<uint16_t>(address)));
 #if defined(WICI_V2)
     } else if (!strcmp(cmd, "CONVERTER") && n <= 1) {
-        // Tryb przetwornicy 3,3 V (LTC3115-1): auto = PWM tylko na czas nadawania (zwykła praca), pwm i burst na
+        // Tryb przetwornicy 3,3 V (LTC3115-1): auto = PWM na czas nadawania i dźwięku (zwykła praca), pwm i burst na
         // stałe do pomiarów tętnień, sprawności i spadku 3,3 V. Tylko w trybie przygotowania: po wyjściu z niego
         // kontrola radia (check, co 10 s) przywraca auto, tak jak restart.
         if (n == 1) {
-            sx1262::Converter mode = sx1262::Converter::AUTO;
-            if (!sx1262::parseConverter(words[0], mode)) {
+            converter::Mode mode = converter::Mode::AUTO;
+            if (!converter::parseMode(words[0], mode)) {
                 Serial.println("{\"error\":\"CONVERTER [auto|pwm|burst]\"}");
                 return true;
             }
-            if (!bench->prep && mode != sx1262::Converter::AUTO) {
+            if (!bench->prep && mode != converter::Mode::AUTO) {
                 Serial.println("{\"error\":\"preparation mode off: PREP 1\"}");
                 return true;
             }
