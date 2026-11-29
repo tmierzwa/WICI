@@ -770,7 +770,15 @@ annunciator::Annunciator annunciation;
 
 bool silenceSwitch() { return digitalRead(board::SW_SILENCE) == LOW; }
 
-void beep(uint32_t ms) { tone(board::BUZZER, board::BUZZER_HZ, ms); }
+// Dźwięk brzęczyka ms (0: koniec dźwięku, noTone). Na v2 przetwornica 3,3 V przechodzi w PWM przed dźwiękiem
+// i zostaje w nim do jego końca (converter.h): brzęczyk przez szynę 5 V panelu bierze więcej, niż daje Burst Mode.
+void beep(uint32_t ms, uint32_t hz = board::BUZZER_HZ) {
+#if defined(WICI_V2)
+    radiocon::sound(millis(), ms);
+#endif
+    if (ms) tone(board::BUZZER, hz, ms);
+    else noTone(board::BUZZER);
+}
 
 void alarmLed(bool on) {
     alarmLedOn = on;
@@ -840,6 +848,9 @@ void pollPanel(uint32_t now) {
     in.unread = storeOk ? static_cast<uint32_t>(stationStore.unread()) : 0;
     const uint32_t ms = annunciation.poll(now, in);
     if (ms) beep(ms);
+#if defined(WICI_V2)
+    radiocon::pollSound(now);  // koniec PWM przetwornicy po dźwięku
+#endif
     if (annunciation.active() != ledActive) {
         ledActive = annunciation.active();
         ledManual = false;
@@ -2133,8 +2144,7 @@ void handle(char* cmd) {
             printError("BUZZ [<0..5000 ms>] [<100..10000 Hz>]");
             return;
         }
-        if (ms) tone(board::BUZZER, hz, ms);
-        else noTone(board::BUZZER);
+        beep(ms, hz);
         Serial.printf("{\"buzz_ms\":%lu,\"hz\":%lu}\n", static_cast<unsigned long>(ms), static_cast<unsigned long>(hz));
     } else if (!strcmp(cmd, "VTEST")) platform::printVtest();
 #endif
@@ -2908,6 +2918,9 @@ void standbyStep() {
     if (screenDirty || displayPending || (vcom && vcomFailed) || display.softwareVcom()) plan.block(standby::Reason::SCREEN);
     if (storeWork || rebootAtMs) plan.block(standby::Reason::WORK);
     plan.wakeIn(annunciation.untilChangeMs(now));
+#if defined(WICI_V2)
+    plan.wakeIn(radiocon::soundUntilMs(now));  // koniec PWM przetwornicy po dźwięku, bez czekania w uśpieniu
+#endif
 #if defined(WICI_POWER_SENSE)
     plan.wakeIn(powerMonitor.untilMs(now));
 #endif

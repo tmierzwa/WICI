@@ -164,7 +164,7 @@ Próby 1–8 z [przejścia na rdzeń](stos.md#przejście-na-rdzeń-i-powrót-do-
 |---|---|---|
 | pomiar 12 V (V_12_ADC) | 5 (ADC1_CH4) | polecenie `VTEST`: `vtest_mv` to napięcie 12 V, `divider` wynosi 16 |
 | pomiar ogniw (V_AA_ADC) i klucz dzielnika (DIV_EN) | 4 (ADC1_CH3) i 46 | DIV_EN wysoki tylko na czas pomiaru co minutę, odczyt 20 ms po włączeniu (opis pod tabelą); w uśpieniu zatrzaśnięty |
-| PWM przetwornicy (PWM_SYNC) | 45 | stan wysoki (PWM) na czas nadawania, poza nim niski (Burst Mode); polecenie `CONVERTER` do pomiarów (opis pod tabelą); w uśpieniu zatrzaśnięty w stanie niskim |
+| PWM przetwornicy (PWM_SYNC) | 45 | stan wysoki (PWM) na czas nadawania i dźwięku brzęczyka, poza nimi niski (Burst Mode); polecenie `CONVERTER` do pomiarów (opis pod tabelą); w uśpieniu zatrzaśnięty w stanie niskim |
 | INT wyłącznika (PWR_INT) | 48 | budzi z uśpienia (`NAP` i [pętla czuwania](#pętla-czuwania-v2)); stan niski przez 2 s zaczyna [wyłączanie](#wyłączanie-przez-ltc2955) |
 | wyłączenie stacji (KILL_MCU) | 47 | niski w pracy (R72 trzyma go tak też przed startem programu), wysoki na końcu [wyłączania](#wyłączanie-przez-ltc2955); w uśpieniu zatrzaśnięty |
 | laptop podłączony (USB_LAPTOP) | 3 | budzi z uśpienia; w [pętli czuwania](#pętla-czuwania-v2) zasada 10 s i odłączanie od magistrali USB |
@@ -173,7 +173,9 @@ Próby 1–8 z [przejścia na rdzeń](stos.md#przejście-na-rdzeń-i-powrót-do-
 
 **Tryb przetwornicy 3,3 V.** LTC3115-1 (U7) pracuje w Burst Mode przy niskim PWM_SYNC i w stałej częstotliwości (PWM) przy wysokim. Burst Mode ma mały prąd spoczynkowy, ale obsługuje typowo poniżej 50 mA, a moduł radia bierze w nadawaniu około 60 mA (pomiar na L0 z 2026-11-17, [README płytki](../../hardware/plytka-v2/README.md)). Sterownik SX1262 (`src/sx1262_link.cpp`) ustawia więc PWM_SYNC wysoko tuż przed SetTx i SetTxContinuousWave i nisko po końcu nadawania: po TxDone, po przekroczeniu czasu i przy każdym wyjściu układu do spoczynku. Odbiór, CAD i czuwanie są w Burst Mode. Linia R63 100 kΩ do masy trzyma Burst Mode przy resecie i przed startem programu.
 
-Polecenie `CONVERTER pwm` albo `CONVERTER burst` (tryb przygotowania) wymusza tryb na stałe, żeby zmierzyć tętnienia, sprawność i spadek 3,3 V przy nadawaniu w obu trybach ([pomiary na pierwszych sztukach](../../hardware/plytka-v2/README.md#na-pierwszych-sztukach-v2)). Gdyby 3,3 V spadało już przy starcie, ten sam sterownik pozwala przejść na PWM od startu bez zmiany płytki. `CONVERTER auto` wraca do zwykłej pracy, tak jak wyjście z trybu przygotowania i restart.
+PWM jest też na czas dźwięku brzęczyka. BZ1 (cewka 42 Ω z R2 22 Ω) dostaje zasilanie z szyny 5 V panelu (U2 MCP1640), która bierze prąd z 3,3 V: przy 2 kHz średnio około 70 mA, a razem z pracującym MCU i radiem około 190 mA. Burst Mode LTC3115-1 daje w najgorszym egzemplarzu (prąd graniczny 0,65 A, karta rew. E s. 4 i 15) około 165 mA przy ogniwach 4 V, a alarm słabych ogniw (`wymien_ogniwa`) brzmi akurat przy najmniejszym zapasie. Spadek 3,3 V do progu nadzorcy FRAM (2,7 V) albo resetu ESP32 byłby groźny, więc decyzją z 2026-11-29 poprawka jest w programie, a płytka bez zmian. PWM bez obciążenia bierze około 9 mA, dlatego tylko na czas dźwięku. Pętla przełącza przetwornicę w PWM przed `tone()` (sygnały panelu i `BUZZ`) i trzyma ją w PWM do końca dźwięku plus 20 ms zapasu na start zadania `tone()`. Kolejny dźwięk i `noTone()` czekają w kolejce tego zadania na koniec bieżącego, więc termin się wydłuża, a `BUZZ 0` go nie skraca. Pętla czuwania budzi się na ten termin, żeby nie spać z PWM. Nadawanie i brzęczyk to dwa niezależne źródła (`src/converter.h`): PWM_SYNC jest wysoki, gdy którekolwiek potrzebuje PWM, a niski dopiero, gdy żadne, więc koniec nadawania w czasie dźwięku nie wyłącza PWM i odwrotnie. Na `l0` brzęczyk idzie z pinu 5V modułu DevKitC i program przetwornicy nie dotyka.
+
+Polecenie `CONVERTER pwm` albo `CONVERTER burst` (tryb przygotowania) wymusza tryb na stałe, niezależnie od nadawania i brzęczyka, żeby zmierzyć tętnienia, sprawność i spadek 3,3 V przy nadawaniu w obu trybach ([pomiary na pierwszych sztukach](../../hardware/plytka-v2/README.md#na-pierwszych-sztukach-v2)). Gdyby 3,3 V spadało już przy starcie, ten sam sterownik pozwala przejść na PWM od startu bez zmiany płytki. `CONVERTER auto` wraca do zwykłej pracy, tak jak wyjście z trybu przygotowania i restart.
 
 ### Pomiar ogniw i 12 V
 
@@ -222,7 +224,7 @@ Sterownik wyłącznika ściąga INT 19–45 ms po naciśnięciu i trzyma go do p
 
 Czasy 2 s `mozna_wyjac`, 5 s do uznania KILL za nieudany i ponawianie KILL przyjął właściciel 2026-11-18. Do sprawdzenia na płytce: INT przy krótkim i długim naciśnięciu, wyłączenie po 2 s z czuwania i z pracy, start z ogniwami 3,9 V bez 12 V (wyłączenie zaraz po pierwszym pomiarze) i zachowanie przy odłączonym Q11 (`nie_wylaczona`).
 
-Czego nie da się sprawdzić bez płytki v2: czasu przejścia z Burst Mode do PWM przed pierwszym symbolem ramki (oscyloskop na +3V3 i PWM_SYNC przy `TXPKT`), odczytu `VTEST` wobec woltomierza (upływ BAV199 i pinu EN/UVLO zmienia go do około 0,06 V, [README płytki](../../hardware/plytka-v2/README.md)), poziomu INT przy krótkim i długim naciśnięciu wyłącznika i poziomu USB_LAPTOP z laptopem i ładowarką.
+Czego nie da się sprawdzić bez płytki v2: czasu przejścia z Burst Mode do PWM przed pierwszym symbolem ramki (oscyloskop na +3V3 i PWM_SYNC przy `TXPKT`), spadku +3V3 przy dźwięku brzęczyka w obu trybach (`BUZZ` przy `CONVERTER auto` i `CONVERTER burst`, ogniwa około 4 V), odczytu `VTEST` wobec woltomierza (upływ BAV199 i pinu EN/UVLO zmienia go do około 0,06 V, [README płytki](../../hardware/plytka-v2/README.md)), poziomu INT przy krótkim i długim naciśnięciu wyłącznika i poziomu USB_LAPTOP z laptopem i ładowarką.
 
 ## Lekkie uśpienie (NAP)
 
