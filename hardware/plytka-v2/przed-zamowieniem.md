@@ -4,6 +4,8 @@ Plan na 2026-11-29 dla właściciela: co trzeba zrobić osobiście (pomiary, prz
 
 **Razem: 8 sesji przy biurku, około 17–19 h pracy.** Najdłużej blokuje dostawa próbek obudowy (sesje 5 i 6). Jeśli przymiarka wymusi zmianę rozmieszczenia, dochodzi jeszcze nowy przebieg routera i sprawdzenia w repozytorium. Sesje 2–4 (przetwornica i DevKitC) można robić od razu, jeśli płytki testowe przetwornicy są już dostarczone.
 
+**Stan 2026-11-29:** sesje 2 i 3 zrobione, bez zmiany płytki i programu ([sprawność](evidence/przetwornica-sprawnosc-2026-11-29.md): Burst Mode 79–82% w zakresie ogniw; [start L0](evidence/przetwornica-start-2026-11-29.md): 12 startów przy 4,0/7,3/12,8 V bez spadku poniżej około 3,21 V, L0 + 60 mA w Burst Mode około 3,29 V, w PWM około 3,25 V). Prądy wyłączenia i bez obciążenia zmierzone tylko przy 4,0 V. Decyzje właściciela: skrzynka szara (1599KGYBAT), drugiego multimetru nie kupujemy. Otwarte: sesja 4, próbki obudowy (sesje 5 i 6), pliki po zmianie części (sesje 7 i 8, prowadzi je lokalna sesja właściciela).
+
 Znak **⚠ ZMIANA PŁYTKI** oznacza krok, którego wynik może wymusić zmianę v2 przed zamówieniem. Wtedy zamówienie czeka na poprawkę, nowy przebieg `build.sh` i ponowny podgląd JLC (sesja 8).
 
 ## Kolejność
@@ -35,12 +37,12 @@ Stan z [uruchomienia, „Przyrządy i ich granice”](uruchomienie.md#przyrządy
 | Przyrząd | Do czego tu | Granica |
 |---|---|---|
 | zasilacz FNIRSI DPS-150 | źródło 4,0–12,8 V dla płytki testowej | odczyt prądu ±5 mA, bezużyteczny poniżej około 10 mA; wyjście zawsze niższe od napięcia ładowarki, więc 12,8 V wymaga ładowarki PD 15–20 V |
-| Nordic PPK2 | źródło 4,0 V z pomiarem prądu (sesja 2), źródło 3,3 V dla DevKitC (sesja 4), profil prądu startu (sesja 3) | 0,8–5,0 V, do 1 A (dwa przewody USB); masa PPK2 to masa laptopa; bocznik dokłada spadek, więc przebieg napięcia z tego przebiegu się nie liczy |
+| Nordic PPK2 | źródło 4,0 V z pomiarem prądu (sesja 2), źródło 3,3 V dla DevKitC (sesja 4), profil prądu startu (sesja 3) | 0,8–5,0 V, do 1 A (dwa przewody USB); masa PPK2 to masa laptopa; bocznik dokłada spadek, więc przebieg napięcia z tego przebiegu się nie liczy; **jako źródło zaniża prąd wejścia LTC3115-1 w Burst Mode o około połowę** (2026-11-29, [sprawność](evidence/przetwornica-sprawnosc-2026-11-29.md)), więc prąd pracy w Burst Mode mierzy się zasilaczem DPS-150 |
 | FNIRSI 2D15P, oscyloskop | spadki napięcia 3,3 V przy starcie | dwa kanały ze wspólną masą, 100 MHz przy jednym, 50 MHz przy dwóch; pamięć ustawić na 1M; pomiar bez ładowarki (masa pływająca) |
 | FNIRSI 2D15P, multimetr | napięcia, rezystancje, prąd mA tylko przy odłączonych sondach | jeden miernik; jako amperomierz tylko z pustymi wejściami oscyloskopu ([pomiar prądu Wio](../xiao-wici/evidence/prad-wio-2026-11-17.md)) |
 
 **Brakuje:**
-- **drugiego multimetru z zakresem mA i µA.** Sprawność przy 6,0, 7,3 i 12,8 V wymaga naraz amperomierza na wejściu (PPK2 mierzy prąd tylko na przewodzie do 5 V, a DPS-150 ma ±5 mA) i woltomierza na polach pomiarowych. Bez niego sesja 2 daje tylko punkty 4,0 V. [Plan prób](proby.md#przyrządy) i tak wymaga dwóch multimetrów, w tym jednego z µA (stan wyłączony przy 6–7,3 V);
+- **drugiego multimetru z zakresem mA i µA.** Sprawność przy 6,0, 7,3 i 12,8 V wymaga naraz amperomierza na wejściu (PPK2 mierzy prąd tylko na przewodzie do 5 V, a DPS-150 ma ±5 mA) i woltomierza na polach pomiarowych. Bez niego sesja 2 daje tylko punkty 4,0 V. 2026-11-29 sprawność zmierzono bez niego (prąd z wyświetlacza DPS-150, zgodny z PPK2 w PWM do 0,2 mA); właściciel nie kupuje drugiego multimetru, więc prądy µA przy 6–12,8 V zostają niezmierzone. [Plan prób](proby.md#przyrządy) i tak wymaga dwóch multimetrów, w tym jednego z µA (stan wyłączony przy 6–7,3 V);
 - **ładowarki USB-PD 20 V** do DPS-150, jeśli obecna daje mniej (punkty 12,8 V); do 24 i 28,8 V w [uruchomieniu](uruchomienie.md) potrzebne jest zasilanie wejścia 32 V, ale to nie blokuje zamówienia;
 - **suwmiarki**, jeśli jej nie ma (sesje 5 i 6).
 
@@ -268,7 +270,7 @@ Procedura podglądu: [README, „Sprawdzenie w podglądzie JLC”](README.md#spr
 Ilości dla przymiarki. Numery i źródła są w [bom.csv](bom.csv) (EXTRAS w `tools/design.py`), [obudowie](../obudowa/README.md#następne-kroki) i [obudowie R02](../r02/obudowa.md).
 
 **Obudowa i panel** (sesje 5 i 6; w repozytorium zalecane, bez decyzji o zakupie)
-- Hammond 1599KBAT, 2 sztuki (jedna do obróbki, druga na próbę gwintu i drugą sztukę; [obudowa R02](../r02/obudowa.md) zaleca dwie);
+- Hammond 1599KGYBAT (szara, decyzja 2026-11-29), 2 sztuki (jedna do obróbki, druga na próbę gwintu i drugą sztukę; [obudowa R02](../r02/obudowa.md) zaleca dwie);
 - przyciski E-Switch PV6F240SS, 5 sztuk (cztery nawigacji i wyłącznik);
 - przełącznik CISZA E-Switch 100SP1T8B13M1QEH i osłona CW Industries GT-4R, po 1;
 - gniazdo 12 V Switchcraft EN3, 2-stykowe (EN3P2F16X albo EN3P2FX), i pasujący wtyk;
@@ -283,7 +285,7 @@ Ilości dla przymiarki. Numery i źródła są w [bom.csv](bom.csv) (EXTRAS w `t
 - płyta 1,5–2 mm na makietę płytki, klej, wiertło Ø3,5 mm, wiertło albo wykrojnik Ø16 i Ø20 mm, wiertło stopniowe, pilniki, wkrętak PZ1.
 
 **Przyrządy i drobne części** (sesje 2–4)
-- drugi multimetr z zakresem mA i µA (w repozytorium go nie ma);
+- drugi multimetr z zakresem mA i µA: nie kupujemy (decyzja 2026-11-29);
 - ładowarka USB-PD 20 V do DPS-150, jeśli obecna daje mniej;
 - 5 zworek 2,54 mm do płytki testowej (np. BOOMELE C5305) albo z zapasu po L0;
 - 2 przewody Dupont żeńskie z gołym końcem, około 10 cm;
