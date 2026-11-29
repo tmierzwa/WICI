@@ -33,7 +33,9 @@ JLC = {
     'RC0805FR-07220KL': ('C17556', 'UNI-ROYAL', '0805W8F2203T5E'),      # Basic, 490 k
     'RC0805FR-0720KL': ('C4328', 'UNI-ROYAL', '0805W8F2002T5E'),        # Basic, 2.0 M
     'RC0805FR-07309KL': ('C57148', 'UNI-ROYAL', '0805W8F3093T5E'),      # Extended, 10 k (Yageo: 681)
-    'RC0805FR-07432KL': ('C17693', 'UNI-ROYAL', '0805W8F4323T5E'),      # Extended, 236 (Yageo: 34); no 432k in quantity
+    'RC0805FR-07432KL': ('C218577', 'Viking Tech', 'ARG05FTC4323N'),    # Extended, 107 on 2026-11-29 (UNI-ROYAL: 16,
+                                                                        # Yageo: 0); thin film 1% 25 ppm/K
+    'RC0805FR-0710ML': ('C26108', 'UNI-ROYAL', '0805W8F1005T5E'),       # Preferred, 87 k; 10 MOhm 1%
     'RC0805FR-0747K5L': ('C137519', None, None),                        # Extended, 5.4 k
     'RC1206FR-0722RL': ('C17958', 'UNI-ROYAL', '1206W4F220JT5E'),       # Basic, 590 k; 1206 250 mW
     'RC2512FK-071RL': ('C181756', None, None),                          # Extended, 5.2 k
@@ -73,11 +75,12 @@ JLC = {
     'SN74LVC1G32DBVR': ('C10096', None, None),                          # Extended, 150 k
     'MCP1640T-I/CHY': ('C44365', None, None),                           # Extended, 516
     '744031004': ('C2649331', None, None),                              # Extended, 899
-    'LTC2955ITS8-2#TRPBF': ('C683797', None, None),                     # Extended, 33
+    'LTC2955ITS8-1#TRMPBF': ('C473668', None, None),                    # Extended, 695 on 2026-11-29 (-2: 0 at JLC and LCSC)
     'FH12-10S-0.5SH(55)': ('C506791', None, None),                      # Extended, 1.9 k
     # No stock of the design part at JLC on 2026-11-10: an equivalent that is in stock (owner's decision of
     # 2026-11-10: JLC fits every part, through-hole too).
-    'CY15B104QN-50SXI': ('C42742723', 'RAMXEED', 'MB85RS4MTPF-G-BCERE1'),    # Extended, 11 (Infineon: 0); same pins
+    'CY15B104QN-50SXI': ('C2759922', 'Infineon', 'CY15B104Q-SXI'),     # Extended, 80 on 2026-11-29 (QN: 0, MB85RS4MT: 0);
+                                                                        # same pins, SOIC-8 208 mil, 2.0-3.6 V
     'PPTC221LFBN-RC': ('C41376161', 'Hong Cheng', 'HC-PM254-8.5H-1x22PZ'),   # Extended, 18 k (Sullins: 0); 8.5 mm high
     'PPTC071LFBN-RC': ('C22438157', 'hanxia', 'HX PM2.54-1x7P ZC-Y'),        # Extended, 23 k (Sullins: 0); 8.5 mm high
     'UKL1E101MPD': ('C350221', 'SamYoung', 'PXB 25V100 8*11.5'),             # Extended, 2.9 k (Nichicon UKL: 0)
@@ -434,7 +437,7 @@ part('D11', 'Diode:BAT54S', 'BAV199', SOT23, {1: 'GND', 2: '+3V3', 3: 'V_AA_DIV'
 res('R77', '10k', 'V_AA_DIV', 'V_AA_ADC', 'szeregowo do GPIO4 (przed C34): prąd do pinu przy ogniwach odwrotnie ≤40 µA; pomiar ≥20 ms po DIV_EN',
     'RC0805FR-0710KL')
 
-# --- Power button controller: LTC2955-2 on the diode sum of the cells and 12 V --------------------------
+# --- Power button controller: LTC2955-1 on the diode sum of the cells and 12 V --------------------------
 # 12 V side through 1 kOhm / 1 uF (data sheet: VIN > 20 V through 1 kOhm) and a 33 V Zener, because the
 # common drain follows the input up to 33 V and the TVS clamp (53.3 V); LTC2955 works to 36 V.
 part('D8', 'Device:D', 'BAS116H', 'Diode_SMD:D_SOD-123F', {1: 'VCTL', 2: 'BAT_R'}, mpn='BAS116H,115',
@@ -449,10 +452,30 @@ part('D10', 'Device:D_Zener', 'BZT52C33', 'Diode_SMD:D_SOD-123', {1: 'V12_FLT', 
      mpn='BZT52C33-7-F', manufacturer='Diodes Incorporated', spec='Zener 33 V (31–35 V), SOD-123',
      note='VIN LTC2955 ≤35 V (praca do 36 V); przy 24–28,8 V nie przewodzi')
 cap('C36', '100n', 'VCTL', 'GND', 'VIN U6', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
-part('U6', 'WICI:LTC2955-2', 'LTC2955ITS8-2', 'Package_TO_SOT_SMD:TSOT-23-8',
-     {1: 'PWR_ON', 2: 'PWR_KILL', 3: 'PWR_TMR', 4: 'GND', 5: 'PWR_PB', 6: 'VCTL', 7: 'PWR_ENB', 8: 'PWR_INT'},
-     mpn='LTC2955ITS8-2#TRPBF', manufacturer='Analog Devices', spec='sterownik przycisku zasilania 1,5–36 V, TSOT-23-8',
-     note='włączenie przyciskiem albo zboczem narastającym ON (powrót 12 V); pinout TS8 z karty rew. A, s. 3')
+part('U6', 'WICI:LTC2955-1', 'LTC2955ITS8-1', 'Package_TO_SOT_SMD:TSOT-23-8',
+     {1: 'PWR_ON', 2: 'PWR_KILL', 3: 'PWR_TMR', 4: 'GND', 5: 'PWR_PB', 6: 'VCTL', 7: 'PWR_EN', 8: 'PWR_INT'},
+     mpn='LTC2955ITS8-1#TRMPBF', manufacturer='Analog Devices', spec='sterownik przycisku zasilania 1,5–36 V, TSOT-23-8',
+     note='włączenie przyciskiem albo zboczem narastającym ON (powrót 12 V); pinout TS8 z karty rew. A, s. 3; '
+          'wersja -1 (EN aktywne wysokim) z inwerterem Q13, bo -2 nie ma w JLC ani w LCSC (2026-11-29)')
+# LTC2955-2 (EN-bar, active low: pulled to GND when on, to VIN through 0.45-1.35 MOhm when off) is out of stock at JLC
+# and LCSC on 2026-11-29; LTC2955-1 is the same die with EN active high. EN of -1 (rev. A, p. 3 and 12): when on, a
+# 1.2-2.8 uA current source from the internal LDO, VOH typically 4.3 V with VIN > 5 V and VIN - 0.5 V below (at least
+# 1.5 V at -0.5 uA over temperature); when off, pulled to GND by an internal N-MOSFET. Q13 turns it back into EN-bar
+# on the same net PWR_ENB, so R49, R50, D12 and Q8 stay as they were:
+# - on: VGS of Q13 = VOH, about 3.1 V at VCTL 3.6 V (weak cells) and 4.3 V above 5 V, against its threshold of
+#   0.5-1.5 V at 1 mA; it sinks VCTL / 1 MOhm (R85) + VCTL / 1.1 MOhm (R49 + R50), at most about 70 uA at 35 V, plus
+#   about 0.2 mA through D12 above 15 V (as EN-bar of -2 did, which had to sink up to 1 mA);
+# - off: EN low, Q13 off, no current but leakage. R85 takes the place of the 900 kOhm pull-up inside -2: drain
+#   leakage of Q13 (BSS138, <= 0.5 uA at 25 C, about 1 uA at 60 C estimated) gives about 0.48 V on the gate of Q8
+#   (R85 || (R49 + R50)), as -2 did with its 0.45-1.35 MOhm, against the 1.1 V minimum threshold of BSS84AK;
+# - U6 below its undervoltage lockout (VCTL < 1.0-1.3 V): EN is not driven, R86 holds the gate of Q13 low. R86 costs
+#   0.3-0.43 uA of the 1.2 uA minimum EN current only while on, nothing while off.
+part('Q13', 'Transistor_FET:BSS138', 'BSS138', SOT23, {1: 'PWR_EN', 2: 'GND', 3: 'PWR_ENB'},
+     mpn='BSS138LT1G', manufacturer='onsemi', spec='N-MOSFET 50 V, IDSS ≤0,5 µA, SOT-23',
+     note='inwerter EN U6 (LTC2955-1) na EN̄: włączona stacja ściąga PWR_ENB do masy', lcsc='C82045')
+res('R85', '1M', 'VCTL', 'PWR_ENB', 'PWR_ENB wysoki przy wyłączonej stacji (zamiast 900 kΩ w LTC2955-2) mimo upływu Q13',
+    'RC0805FR-071ML')
+res('R86', '10M', 'PWR_EN', 'GND', 'bramka Q13 niska, gdy U6 bez zasilania (VCTL poniżej UVLO)', 'RC0805FR-0710ML')
 # Automatic start from 12 V (elektronika.md, "Stany zasilania 12 V"): a rising edge on ON (0.76-0.84 V)
 # turns the station on; in TS8 the falling edge does nothing, and a steady high ON does not restart it
 # after a manual off. D13 (BAS116H) in series blocks the reversed input, so ON stays at about 0 V (leakage
@@ -484,7 +507,7 @@ cap('C65', '10n', 'PWR_PB', 'GND', 'wyłącznik: filtr RC przy J3', 'CL21B103KBA
 res('R47', '10k', '+3V3', 'PWR_INT', 'podciągnięcie INT (otwarty dren)', 'RC0805FR-0710KL')
 part('Q8', 'Transistor_FET:BSS84', 'BSS84AK', SOT23, {1: 'Q8_G', 2: 'VCTL', 3: 'ON'},
      mpn='BSS84AK,215', manufacturer='Nexperia', spec='P-MOSFET −50 V, SOT-23', note='szyna ON z sumy diodowej', lcsc='C127273')
-res('R49', '1M', 'VCTL', 'Q8_G', 'bramka Q8 do źródła; wyłączony EN̄ i tak wisi na VIN przez 900 kΩ w U6', 'RC0805FR-071ML')
+res('R49', '1M', 'VCTL', 'Q8_G', 'bramka Q8 do źródła; przy wyłączonej stacji PWR_ENB wisi na VCTL przez R85', 'RC0805FR-071ML')
 res('R50', '100k', 'Q8_G', 'PWR_ENB', 'EN̄ do bramki Q8: |VGS| = 91% VCTL, około 3 V przy ogniwach 4 V', 'RC0805FR-07100KL')
 # R78 holds the ON rail down while the station is off. Without it only the gate dividers load the rail
 # (1.1 MOhm || 1.1 MOhm = 550 kOhm), and the drain leakage of Q8 (BSS84AK: <= 1 uA at 25 C, <= 2 uA at 150 C,
