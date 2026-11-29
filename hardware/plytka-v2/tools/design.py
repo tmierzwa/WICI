@@ -64,7 +64,8 @@ JLC = {
     'CL21B273KBANNNC': ('C113860', 'Yageo', 'CC0805KRX7R9BB273'),       # Extended, 9.1 k (Samsung: not listed)
     'CL21B392KBANNNC': ('C113861', 'Yageo', 'CC0805KRX7R9BB392'),       # Extended, 3.2 k (Samsung: not listed)
     'CL21C820JBANNNC': ('C113833', 'Yageo', 'CC0805JRNPO9BN820'),       # Extended, 14 k (Samsung: 0); 82 pF 50 V NP0 5%
-    'LMK325ABJ107MM-P': ('C386065', None, None),                        # Extended, 411; 100 uF 10 V X5R 1210
+    'CL32A107MQVNNNE': ('C49066', None, None),                          # Extended, 132 k on 2026-11-29 (LMK325ABJ107MM-P: 20)
+    'CL21A226MAQNNNE': ('C45783', None, None),                          # Basic, 4.3 M
     'CC1210KKX7R9BB106': ('C596319', None, None),                       # Extended, 100 k
     'CS3225X5R226K160NRL': ('C2918506', None, None),                    # Extended, 28 k
     # semiconductors and the rest of the SMT parts
@@ -80,8 +81,7 @@ JLC = {
     'FH12-10S-0.5SH(55)': ('C506791', None, None),                      # Extended, 1.9 k
     # No stock of the design part at JLC on 2026-11-10: an equivalent that is in stock (owner's decision of
     # 2026-11-10: JLC fits every part, through-hole too).
-    'CY15B104QN-50SXI': ('C2759922', 'Infineon', 'CY15B104Q-SXI'),     # Extended, 80 on 2026-11-29 (QN: 0, MB85RS4MT: 0);
-                                                                        # same pins, SOIC-8 208 mil, 2.0-3.6 V
+    'CY15B104Q-SXI': ('C2759922', None, None),                          # Extended, 80 on 2026-11-29 (QN: 0, MB85RS4MT: 0)
     'PPTC221LFBN-RC': ('C41376161', 'Hong Cheng', 'HC-PM254-8.5H-1x22PZ'),   # Extended, 18 k (Sullins: 0); 8.5 mm high
     'PPTC071LFBN-RC': ('C22438157', 'hanxia', 'HX PM2.54-1x7P ZC-Y'),        # Extended, 23 k (Sullins: 0); 8.5 mm high
     'UKL1E101MPD': ('C350221', 'SamYoung', 'PXB 25V100 8*11.5'),             # Extended, 2.9 k (Nichicon UKL: 0)
@@ -206,11 +206,10 @@ cap('C4', '10u', '+5V', 'GND', 'VDD panelu', 'CL21A106KAYNNNG', spec='10 µF 25 
 cap('C6', '100n', '+5V', 'GND', 'VDDA panelu', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C7', '100n', 'LCD_DISP', 'GND', 'DISP panelu (zalecenie Sharp)', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 
-part('U1', 'Memory_NVRAM:MB85RS2MT', 'CY15B104QN-50SXI', 'Package_SO:SOIC-8_5.3x5.3mm_P1.27mm',
+part('U1', 'Memory_NVRAM:MB85RS2MT', 'CY15B104Q-SXI', 'Package_SO:SOIC-8_5.3x5.3mm_P1.27mm',
      {1: 'FRAM_CS_U1', 2: 'SPI_MISO', 3: '+3V3', 4: 'GND', 5: 'SPI_MOSI', 6: 'SPI_SCK', 7: '+3V3', 8: '+3V3'},
-     mpn='CY15B104QN-50SXI', manufacturer='Infineon', spec='FRAM 4 Mbit SPI, 1,8–3,6 V, SOIC-8 208 mil',
-     note='w projekcie Infineon CY15B104QN-50SXI (stan 0); montowany CY15B104Q-SXI o tych samych pinach, 2,0–3,6 V '
-          '(MB85RS4MT 2026-11-29 też bez stanu)')
+     mpn='CY15B104Q-SXI', manufacturer='Infineon', spec='FRAM 4 Mbit SPI, 2,0–3,6 V, SOIC-8 208 mil',
+     note='karta 001-94240 rew. *E; CY15B104QN-50SXI i MB85RS4MT (te same piny) 2026-11-29 bez stanu w JLC i LCSC')
 part('U3', 'WICI:TPS3840PH', 'TPS3840PH27', 'Package_TO_SOT_SMD:SOT-23-5',
      {1: 'FRAM_GUARD', 2: '+3V3', 3: 'GND'}, mpn='TPS3840PH27DBVR', manufacturer='Texas Instruments',
      spec='nadzorca napięcia 2,7 V, wyjście aktywne stanem wysokim, SOT-23-5', note='ochrona CS FRAM jak w v1.1')
@@ -222,8 +221,13 @@ res('R20', '10k', '+3V3', 'FRAM_CS', 'FRAM niewybrana przed startem MCU', 'RC080
 cap('C3', '100n', '+3V3', 'GND', 'przy FRAM U1', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C11', '100n', '+3V3', 'GND', 'przy bramce U4', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C12', '100n', '+3V3', 'GND', 'przy nadzorcy U3', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
-cap('C13', '100u', '+3V3', 'GND', 'podtrzymanie +3V3 przez czas reakcji U3 (budżet z v1.1)', 'LMK325ABJ107MM-P',
-    manufacturer='Taiyo Yuden', spec='100 µF 10 V X5R 1210', footprint=C1210)
+# C13: about 23 uF effective are needed (150 mA for 60 us over 0.39 V, hardware/dev-bench/plytka-nosna.md); the
+# 6.3 V part is assumed to keep about 35-45 % at 3.3 V (no DC-bias curve from Samsung), with -20 % tolerance about
+# 28-32 uF; with C42, C43, C8 and C1 about 65 uF against about 38-46 uF at the v2 peak of 250-300 mA (measured on the
+# first boards, README "Na pierwszych sztukach v2").
+# Taiyo Yuden LMK325ABJ107MM-P (10 V) had 20 pieces at JLC on 2026-11-29.
+cap('C13', '100u', '+3V3', 'GND', 'podtrzymanie +3V3 przez czas reakcji U3 (budżet z v1.1)', 'CL32A107MQVNNNE',
+    spec='100 µF 6,3 V X5R 1210', footprint=C1210)
 
 # Panel (front variant 2, 2026-11-09): GÓRA, DÓŁ, OK, WSTECZ are E-Switch PV6 in the front, like the main switch,
 # wired to J10; CISZA is a panel toggle under the GT-4R guard, wired to J11. Every line from a panel wire has its ESD
@@ -474,8 +478,8 @@ part('U6', 'WICI:LTC2955-1', 'LTC2955ITS8-1', 'Package_TO_SOT_SMD:TSOT-23-8',
 #   first draft of 2026-11-29) does the same, but the router found no way for VCTL to it in this crowded block;
 # - U6 below its undervoltage lockout (VCTL < 1.0-1.3 V): EN is not driven, R86 holds the gate of Q13 low. R86 costs
 #   0.3-0.43 uA of the 1.2 uA minimum EN current only while on, nothing while off.
-# - R87 (470 kOhm from +3V3, about 7 uA) holds EN high while the station runs: the 1.2 uA source alone would leave
-#   about 0.8 uA of margin against leakage on PWR_EN (condensation or flux residue of about 5 MOhm would turn the
+# - R87 (470 kOhm from +3V3 through D21, about 6 uA) holds EN high while the station runs: the 1.2 uA source
+#   alone would leave about 0.8 uA of margin against leakage on PWR_EN (condensation or flux residue of about 5 MOhm would turn the
 #   station off with no INT and no save). The data sheet allows a pull-up of EN to any voltage below 36 V that
 #   sources less than 1 mA (p. 14). +3V3 is driven only while U6 is on, so R87 costs nothing while off; the
 #   back-feed of +3V3 through the 12 V divider (README, "Na pierwszych sztukach v2") needs Q4, i.e. U6 on, and
@@ -484,8 +488,15 @@ part('Q13', 'Transistor_FET:BSS138', 'BSS138', SOT23, {1: 'PWR_EN', 2: 'GND', 3:
      mpn='BSS138LT1G', manufacturer='onsemi', spec='N-MOSFET 50 V, IDSS ≤0,5 µA, SOT-23',
      note='inwerter EN U6 (LTC2955-1) na EN̄: włączona stacja ściąga PWR_ENB do masy', lcsc='C82045')
 res('R86', '10M', 'PWR_EN', 'GND', 'bramka Q13 niska, gdy U6 bez zasilania (VCTL poniżej UVLO)', 'RC0805FR-0710ML')
-res('R87', '470k', '+3V3', 'PWR_EN', 'EN wysoki przy pracy mimo upływu na PWR_EN (samo źródło 1,2 µA w U6 to za mało)',
+# D21: without it R87 tied EN to +3V3 while +3V3 is still at 0 V, i.e. at every turn-on (the converter starts only
+# after Q13, Q8, Q10 and Q9): the 1.2-2.8 uA of EN into R87 || R86 (449 kOhm) gave 0.54-1.26 V, against the 0.5-1.5 V
+# threshold of Q13, and the station might not start (review of 2026-11-29). With D21 a dead +3V3 does not load EN
+# (BAS116H <= 5 nA reverse), EN rises to VOH and Q13 turns on; once +3V3 is up, R87 holds EN at about 2.6 V or more.
+res('R87', '470k', 'EN_PU', 'PWR_EN', 'EN wysoki przy pracy mimo upływu na PWR_EN (samo źródło 1,2 µA w U6 to za mało)',
     'RC0805FR-07470KL')
+part('D21', 'Device:D', 'BAS116H', 'Diode_SMD:D_SOD-123F', {1: 'EN_PU', 2: '+3V3'}, mpn='BAS116H,115',
+     manufacturer='Nexperia', spec='dioda 75 V, ≤5 nA, SOD-123F',
+     note='R87 tylko przy zasilonym +3V3: martwe +3V3 przy starcie nie ściąga EN U6', lcsc='C74210')
 # Automatic start from 12 V (elektronika.md, "Stany zasilania 12 V"): a rising edge on ON (0.76-0.84 V)
 # turns the station on; in TS8 the falling edge does nothing, and a steady high ON does not restart it
 # after a manual off. D13 (BAS116H) in series blocks the reversed input, so ON stays at about 0 V (leakage
@@ -590,7 +601,9 @@ for ref in ('C42', 'C43'):
 cap('C44', '100n', 'CONV_BST1', 'CONV_SW1', 'bootstrap BST1', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C45', '100n', 'CONV_BST2', 'CONV_SW2', 'bootstrap BST2', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C46', '100n', 'VSYS', 'GND', 'pin VIN (13) U7', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
-cap('C47', '10u', 'CONV_VCC', 'GND', 'VCC U7 (karta: ≥4,7 µF skutecznie)', 'CL21A106KAYNNNE', spec='10 µF 25 V X5R 0805')
+# C47: 10 uF 25 V 0805 keeps about 5-6 uF at 4.45 V, close to the 4.7 uF minimum (LTC3115-1 data sheet, VCC pin); 22 uF
+# keeps about 10 uF.
+cap('C47', '22u', 'CONV_VCC', 'GND', 'VCC U7 (karta: ≥4,7 µF skutecznie)', 'CL21A226MAQNNNE', spec='22 µF 25 V X5R 0805')
 res('R60', '47k5', 'CONV_RT', 'GND', 'R_T: 750 kHz', 'RC0805FR-0747K5L')
 res('R61', '1M', '+3V3', 'CONV_FB', 'dzielnik FB: 3,31 V', 'RC0805FR-071ML')
 res('R62', '432k', 'CONV_FB', 'GND', 'dzielnik FB', 'RC0805FR-07432KL')

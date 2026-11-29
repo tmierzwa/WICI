@@ -555,6 +555,8 @@
             130800 -42450))
     (keepout "" (polygon F.Cu 0  56400 -63600  63312.5 -63600  63312.5 -66500  56400 -66500
             56400 -63600))
+    (keepout "" (polygon F.Cu 0  112900 -61600  124600 -61600  124600 -63000  112900 -63000
+            112900 -61600))
     (keepout "" (polygon F.Cu 0  150000 -33900  154000 -33900  154000 -34600  150000 -34600
             150000 -33900))
     (keepout "" (polygon F.Cu 0  150000 -37400  154000 -37400  154000 -38100  150000 -38100
@@ -637,7 +639,7 @@
       (place C37 152225 -30505 front 0 (PN 2u2))
       (place C38 184600 -108700 front 0 (PN 100n))
       (place C46 134900 -58800 front 0 (PN 100n))
-      (place C47 131200 -62400 front 0 (PN 10u))
+      (place C47 131200 -62400 front 0 (PN 22u))
     )
     (component HV:C_0805_2012Metric_C4
       (place C4 58005 -68725 front 90 (PN 10u))
@@ -709,6 +711,7 @@
     )
     (component "HV:D_SOD-123F_D8"
       (place D8 156680 -26230 front 90 (PN BAS116H))
+      (place D21 170800 -33500 front 90 (PN BAS116H))
     )
     (component "HV:D_SOD-123F_D9"
       (place D9 151770 -23175 front 0 (PN BAS116H))
@@ -878,7 +881,7 @@
       (place SW6 137750 -103750 front 0 (PN PRZYGOTOWANIE))
     )
     (component "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
-      (place U1 120175 -20030 front 0 (PN "CY15B104QN-50SXI"))
+      (place U1 120175 -20030 front 0 (PN "CY15B104Q-SXI"))
     )
     (component "Package_TO_SOT_SMD:SOT-23-6"
       (place U2 63000 -66000 front 0 (PN MCP1640))
@@ -2525,8 +2528,8 @@
         U3-3 U4-3 U5-7 U6-4 U7-1 U7-5 U7-6 U7-10 U7-11 U7-20 U7-21 U8-2 U9-2)
     )
     (net +3V3
-      (pins C3-1 C8-1 C11-1 C12-1 C13-1 C42-1 C43-1 D6-2 D11-2 J5-1 J5-2 JP3-1 L1-1
-        R5-1 R6-1 R7-1 R8-1 R9-1 R10-1 R11-1 R20-1 R47-1 R61-1 R68-2 R75-1 R87-1 U1-3
+      (pins C3-1 C8-1 C11-1 C12-1 C13-1 C42-1 C43-1 D6-2 D11-2 D21-2 J5-1 J5-2 JP3-1
+        L1-1 R5-1 R6-1 R7-1 R8-1 R9-1 R10-1 R11-1 R20-1 R47-1 R61-1 R68-2 R75-1 U1-3
         U1-7 U1-8 U2-3 U2-6 U3-2 U4-5 U7-4 U8-5)
     )
     (net +5V
@@ -2663,6 +2666,9 @@
     )
     (net SW_COM
       (pins D19-1 J11-1 R16-1)
+    )
+    (net EN_PU
+      (pins D21-1 R87-1)
     )
     (net 12V_IN
       (pins F1-1 F1-1@1 J2-1)
@@ -2842,7 +2848,7 @@
       )
     )
     (class Later BST_FB CONV_BST1 CONV_BST2 CONV_CMP1 CONV_CMP2 CONV_FB CONV_RT
-      CONV_SW1 CONV_SW2 CONV_VC FRAM_CS_U1 KILL_MCU PWR_EN PWR_INT PWR_KILL
+      CONV_SW1 CONV_SW2 CONV_VC EN_PU FRAM_CS_U1 KILL_MCU PWR_EN PWR_INT PWR_KILL
       PWR_ON PWR_PB PWR_TMR Q1_B Q9_G RUN S12_EN S12_OV SW_COM VAA_SW V_12_ADC
       V_12_DIV
       (circuit
@@ -3038,7 +3044,7 @@
     (wire (path F.Cu 300  119568 -107725  119018 -108275)(net Q4_G)(type fix))
     (wire (path F.Cu 300  120071 -101695  120892 -102516)(net Q5_D)(type fix))
     (wire (path B.Cu 800  120225 -14247.7  117352 -11374.2)(net BAT_R)(type fix))
-    (wire (path B.Cu 800  120225 -15690.9  120225 -14247.7)(net BAT_R)(type fix))
+    (wire (path B.Cu 800  120225 -15676.4  120225 -14247.7)(net BAT_R)(type fix))
     (wire (path F.Cu 300  120892 -102516  120892 -103725  122330 -103725)(net Q5_D)(type fix))
     (wire (path F.Cu 300  120892 -109225  122330 -109225)(net V12_SW)(type fix))
     (wire (path F.Cu 300  120892 -114725  122330 -114725)(net V_12_DIV)(type fix))
@@ -3114,7 +3120,7 @@
     (wire (path F.Cu 225  127503 -111260  126445 -110202)(net Q4_G)(type fix))
     (wire (path F.Cu 300  127503 -113089  127503 -111260)(net Q4_G)(type fix))
     (wire (path F.Cu 300  127909 -116592  129292 -117975)(net ON_DIV)(type fix))
-    (wire (path B.Cu 800  128342 -23807.4  120225 -15690.9)(net BAT_R)(type fix))
+    (wire (path B.Cu 800  128356 -23807.4  120225 -15676.4)(net BAT_R)(type fix))
     (wire (path F.Cu 225  128434 -109577  127219 -109577)(net Q5_G)(type fix))
     (wire (path B.Cu 800  128600 -93600  133653 -88500)(net VSYS)(type fix))
     (wire (path F.Cu 400  128975 -108292  128975 -107230)(net GND)(type fix))
@@ -3178,7 +3184,7 @@
     (wire (path F.Cu 300  140118 -40673  142430 -40673)(net Q10_G)(type fix))
     (wire (path F.Cu 500  140140 -7320.1  81777.2 -7320.1)(net +5V)(type fix))
     (wire (path B.Cu 200  140140 -34282.4  140140 -41494.9  142225 -43580)(net RUN)(type fix))
-    (wire (path B.Cu 800  140308 -23807.4  128342 -23807.4)(net BAT_R)(type fix))
+    (wire (path B.Cu 800  140308 -23807.4  128356 -23807.4)(net BAT_R)(type fix))
     (wire (path B.Cu 300  140310 -44350.9  139072 -43112.1)(net ON)(type fix))
     (wire (path F.Cu 200  140628 -43131  138966 -44792.5)(net Q9_G)(type fix))
     (wire (path F.Cu 200  140836 -29624.7  143185 -31973.4)(net PWR_INT)(type fix))
@@ -3379,21 +3385,20 @@
     (wire (path B.Cu 200  155875 -35350  152229 -38995.8)(net PWR_EN)(type fix))
     (wire (path F.Cu 300  155875 -36650  158050 -36325)(net VCTL)(type fix))
     (wire (path B.Cu 300  155909 -23524.7  156009 -23624.7)(net V12_FLT)(type fix))
-    (wire (path B.Cu 225  156009 -23624.7  156009 -25868.1)(net V12_FLT)(type fix))
-    (wire (path B.Cu 300  156009 -25868.1  157540 -27399.7)(net V12_FLT)(type fix))
+    (wire (path B.Cu 225  156009 -23624.7  156009 -24819.3  156985 -25795.7)(net V12_FLT)(type fix))
     (wire (path F.Cu 300  156050 -94500  154669 -94500)(net V12_FLT)(type fix))
     (wire (path F.Cu 300  156200 -41112  156588 -41500)(net Q8_G)(type fix))
     (wire (path F.Cu 500  156268 -65753.5  152186 -69835.7)(net +3V3_RF)(type fix))
     (wire (path F.Cu 800  156455 -25055  156680 -24830)(net BAT_R)(type fix))
     (wire (path F.Cu 300  156680 -27630  156680 -29130)(net VCTL)(type fix))
     (wire (path B.Cu 300  156680 -28630  156680 -29130  156680 -35845  155875 -36650)(net VCTL)(type fix))
+    (wire (path B.Cu 300  156985 -25795.7  157540 -25795.7)(net V12_FLT)(type fix))
     (wire (path F.Cu 150  157155 -25991.7  157522 -26358.3)(net PWR_KILL)(type fix))
     (wire (path B.Cu 300  157436 -29647.6  157436 -30645.9)(net V12_FLT)(type fix))
     (wire (path B.Cu 225  157436 -30645.9  157436 -31077.5  157471 -31113.3)(net V12_FLT)(type fix))
     (wire (path B.Cu 300  157471 -31113.3  157471 -56097.1  154669 -58899.6)(net V12_FLT)(type fix))
     (wire (path F.Cu 200  157522 -26358.3  157842 -26038.6)(net PWR_KILL)(type fix))
-    (wire (path B.Cu 300  157540 -27399.7  157540 -27667.8)(net V12_FLT)(type fix))
-    (wire (path B.Cu 225  157540 -27667.8  157540 -29176.9  157723 -29359.9)(net V12_FLT)(type fix))
+    (wire (path B.Cu 225  157540 -25795.7  157540 -29176.9  157723 -29359.9)(net V12_FLT)(type fix))
     (wire (path B.Cu 300  157723 -29359.9  157436 -29647.6)(net V12_FLT)(type fix))
     (wire (path F.Cu 150  157842 -26038.6  160694 -26038.6)(net PWR_KILL)(type fix))
     (wire (path F.Cu 300  157875 -105000  157875 -109905  155825 -109905)(net S12_HGATE)(type fix))
@@ -3401,7 +3406,6 @@
     (wire (path F.Cu 400  157907 -11393.6  159849 -11393.6)(net BZ_N)(type fix))
     (wire (path F.Cu 500  157907 -12993.3  155175 -15725)(net BZ_N)(type fix))
     (wire (path F.Cu 500  158245 -19025  155175 -19025)(net BZ_P)(type fix))
-    (wire (path B.Cu 500  158245 -19025  158985 -18285.3)(net BZ_P)(type fix))
     (wire (path B.Cu 300  158341 -30908  158341 -39781.9)(net PWR_ENB)(type fix))
     (wire (path F.Cu 300  158341 -30908  159554 -30908)(net PWR_ENB)(type fix))
     (wire (path B.Cu 300  158341 -39781.9  158412 -39853.4)(net PWR_ENB)(type fix))
@@ -3413,7 +3417,7 @@
     (wire (path F.Cu 500  158488 -17009.9  149830 -17009.9)(net +5V)(type fix))
     (wire (path F.Cu 250  158650 -32575  158650 -32737.5)(net PWR_EN)(type fix))
     (wire (path F.Cu 500  158842 -16655  158488 -17009.9)(net +5V)(type fix))
-    (wire (path B.Cu 500  158985 -18285.3  162746 -18285.3)(net BZ_P)(type fix))
+    (wire (path B.Cu 500  158985 -18285.3  158245 -19025)(net BZ_P)(type fix))
     (wire (path F.Cu 200  159292 -19664.9  159292 -20475)(net Q1_B)(type fix))
     (wire (path F.Cu 300  159554 -30908  159600 -30862.5  159600 -29425)(net PWR_ENB)(type fix))
     (wire (path F.Cu 400  159849 -11393.6  160225 -11017.5)(net BZ_N)(type fix))
@@ -3421,7 +3425,7 @@
     (wire (path F.Cu 400  159950 -36325  161000 -36325)(net GND)(type fix))
     (wire (path F.Cu 200  160057 -16100.2  160057 -18900.8  159292 -19664.9)(net Q1_B)(type fix))
     (wire (path F.Cu 300  160188 -105000  160188 -102800)(net S12_HGATE)(type fix))
-    (wire (path F.Cu 500  160225 -11017.5  165094 -11017.5)(net BZ_N)(type fix))
+    (wire (path F.Cu 500  160225 -11017.5  163854 -7388.1)(net BZ_N)(type fix))
     (wire (path F.Cu 300  160270 -27387.5  160270 -28825)(net KILL_MCU)(type fix))
     (wire (path B.Cu 200  160270 -25401.8  160270 -28825)(net KILL_MCU)(type fix))
     (wire (path F.Cu 200  160270 -28825  161456 -30011.3)(net KILL_MCU)(type fix))
@@ -3441,20 +3445,21 @@
     (wire (path F.Cu 300  162170 -27387.5  162170 -28825  162170 -29375)(net GND)(type fix))
     (wire (path F.Cu 200  162369 -64110.9  155374 -57116.7)(net PWR_PB)(type fix))
     (wire (path F.Cu 500  162746 -17633.6  161768 -16655)(net BZ_P)(type fix))
+    (wire (path B.Cu 500  162746 -18285.3  158985 -18285.3)(net BZ_P)(type fix))
     (wire (path F.Cu 500  162746 -18285.3  162746 -17633.6)(net BZ_P)(type fix))
-    (wire (path B.Cu 500  162746 -18285.3  163928 -17103.7)(net BZ_P)(type fix))
+    (wire (path B.Cu 500  162746 -18285.3  164627 -16404.7)(net BZ_P)(type fix))
     (wire (path F.Cu 400  163700 -107100  163700 -105850)(net GND)(type fix))
     (wire (path F.Cu 600  163700 -109000  160300 -109000)(net V12_MID)(type fix))
-    (wire (path B.Cu 500  163928 -17103.7  167585 -17103.7)(net BZ_P)(type fix))
+    (wire (path F.Cu 500  163854 -7388.1  182138 -7388.1)(net BZ_N)(type fix))
     (wire (path F.Cu 600  164250 -100400  164300 -96500)(net V12_MID)(type fix))
     (wire (path F.Cu 200  164320 -93171.5  131865 -93171.5)(net S12_EN)(type fix))
     (wire (path F.Cu 200  164401 -30011.3  165500 -28912.5)(net KILL_MCU)(type fix))
     (wire (path F.Cu 400  164500 -32587.5  164500 -31525)(net GND)(type fix))
     (wire (path F.Cu 200  164500 -34412.5  159917 -38995.8)(net PWR_EN)(type fix))
     (wire (path F.Cu 200  164614 -14931.2  161314 -14931.2)(net Q1_B)(type fix))
+    (wire (path B.Cu 500  164627 -16404.7  168284 -16404.7)(net BZ_P)(type fix))
     (wire (path B.Cu 600  164750 -107250  153525 -107250)(net VSYS)(type fix))
     (wire (path F.Cu 200  164975 -15292.5  164614 -14931.2)(net Q1_B)(type fix))
-    (wire (path F.Cu 500  165094 -11017.5  165760 -11684.3)(net BZ_N)(type fix))
     (wire (path F.Cu 600  165200 -108700  163700 -108900)(net V12_MID)(type fix))
     (wire (path F.Cu 150  165201 -33711.7  164500 -34412.5)(net PWR_EN)(type fix))
     (wire (path B.Cu 600  165250 -107750  164750 -107250)(net VSYS)(type fix))
@@ -3465,7 +3470,6 @@
     (wire (path F.Cu 150  165452 -94387.4  165452 -94303.6)(net S12_EN)(type fix))
     (wire (path F.Cu 300  165500 -110900  165850 -111400)(net S12_CAP)(type fix))
     (wire (path F.Cu 400  165500 -27087.5  165500 -26025)(net GND)(type fix))
-    (wire (path F.Cu 500  165760 -11684.3  181066 -11684.3)(net BZ_N)(type fix))
     (wire (path F.Cu 150  165884 -33711.7  165201 -33711.7)(net PWR_EN)(type fix))
     (wire (path F.Cu 150  165900 -108250  165200 -108700)(net V12_MID)(type fix))
     (wire (path F.Cu 150  165975 -94910.4  165452 -94387.4)(net S12_EN)(type fix))
@@ -3483,9 +3487,10 @@
     (wire (path F.Cu 200  167000 -110000  167400 -110900)(net V12_MID)(type fix))
     (wire (path F.Cu 200  167008 -32587.5  165884 -33711.7)(net PWR_EN)(type fix))
     (wire (path F.Cu 200  167500 -32587.5  167008 -32587.5)(net PWR_EN)(type fix))
-    (wire (path F.Cu 400  167500 -34412.5  167500 -35475)(net +3V3)(type fix))
-    (wire (path B.Cu 500  167585 -17103.7  175688 -9000)(net BZ_P)(type fix))
+    (wire (path F.Cu 200  167500 -34412.5  167988 -34900)(net EN_PU)(type fix))
     (wire (path F.Cu 600  167750 -111400  167750 -110250)(net V12_MID)(type fix))
+    (wire (path F.Cu 200  167988 -34900  170800 -34900)(net EN_PU)(type fix))
+    (wire (path B.Cu 500  168284 -16404.7  175688 -9000)(net BZ_P)(type fix))
     (wire (path B.Cu 200  169438 -103750  171900 -103750)(net S12_EN)(type fix))
     (wire (path B.Cu 200  169438 -105550  169438 -103750)(net S12_EN)(type fix))
     (wire (path F.Cu 200  169438 -105550  169438 -105550)(net S12_EN)(type fix))
@@ -3506,6 +3511,7 @@
     (wire (path F.Cu 200  170450 -105000  169900 -104500)(net S12_OV)(type fix))
     (wire (path F.Cu 200  170450 -106700  170450 -105000)(net S12_OV)(type fix))
     (wire (path F.Cu 300  170700 -110000  170700 -111000  176550 -111000)(net S12_DGATE)(type fix))
+    (wire (path F.Cu 400  170800 -32100  170800 -31000)(net +3V3)(type fix))
     (wire (path F.Cu 150  170900 -108290  172500 -108370)(net V12_MID)(type fix))
     (wire (path F.Cu 150  170900 -108980  172000 -109250)(net V12_F)(type fix))
     (wire (path F.Cu 200  171000 -102488  169500 -102488)(net S12_SW)(type fix))
@@ -3530,9 +3536,9 @@
     (wire (path F.Cu 600  178200 -113800  178200 -115600)(net GND)(type fix))
     (wire (path F.Cu 600  179500 -113800  179500 -115600)(net GND)(type fix))
     (wire (path F.Cu 200  180253 -64110.9  162369 -64110.9)(net PWR_PB)(type fix))
-    (wire (path F.Cu 500  181066 -11684.3  183750 -9000)(net BZ_N)(type fix))
     (wire (path B.Cu 1200  181900 -107600  181900 -109700)(net V12_F)(type fix))
     (wire (path B.Cu 1200  181900 -113000  181900 -107600)(net V12_F)(type fix))
+    (wire (path F.Cu 500  182138 -7388.1  183750 -9000)(net BZ_N)(type fix))
     (wire (path F.Cu 400  185550 -108700  186700 -108700)(net GND)(type fix))
     (wire (path F.Cu 200  189475 -60617.5  190351 -61493.7  195249 -61493.7)(net SW_COM)(type fix))
     (wire (path F.Cu 200  190941 -54834  190941 -59692.6  191024 -59775.5)(net SW_COM)(type fix))
@@ -3871,10 +3877,10 @@
     (via "Via[0-3]_600:300_um"  165500 -26025 (net GND)(type fix))
     (via "Via[0-3]_600:300_um"  166562 -105500 (net GND)(type fix))
     (via "Via[0-3]_600:300_um"  166900 -101100 (net GND)(type fix))
-    (via "Via[0-3]_600:300_um"  167500 -35475 (net +3V3)(type fix))
     (via "Via[0-3]_600:300_um"  167750 -110250 (net V12_MID)(type fix))
     (via "Via[0-3]_600:300_um"  169438 -105550 (net S12_EN)(type fix))
     (via "Via[0-3]_600:300_um"  17975 -74180 (net +3V3)(type fix))
+    (via "Via[0-3]_600:300_um"  170800 -31000 (net +3V3)(type fix))
     (via "Via[0-3]_600:300_um"  171900 -103750 (net S12_EN)(type fix))
     (via "Via[0-3]_600:300_um"  172000 -109250 (net V12_F)(type fix))
     (via "Via[0-3]_600:300_um"  173200 -100650 (net GND)(type fix))

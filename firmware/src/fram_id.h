@@ -25,7 +25,7 @@ struct Id {
 // RAMXEED/Fujitsu MB85RS4MT: producent 0x04, kod kontynuacji 0x7F, produkt 0x49 0x03
 // (MB85RS4MTY: 0x49 0x0B); tablica zgodna z biblioteką Adafruit_FRAM_SPI.
 // Infineon (Cypress, dawniej Ramtron) CY15B104Q: sześć kodów kontynuacji 0x7F, producent 0xC2,
-// produkt 0x26 0x08 (karta 001-94895, tabela „Device ID”): rodzina 001 i gęstość 00110 (4 Mbit)
+// produkt 0x26 0x08 (karta 001-94240 rew. *E, tabela „Device ID”): rodzina 001 i gęstość 00110 (4 Mbit)
 // w pierwszym bajcie, podkod 00, wersja 001 i bity zarezerwowane w drugim. Wersja układu
 // (bity 5–3) może się zmienić, więc sprawdza się tylko rodzinę, gęstość i podkod.
 // Infineon CY15B104QN (EXCELON LP, karta 002-20526, tabele 7 i 19; ten układ jest dziś w sprzedaży,

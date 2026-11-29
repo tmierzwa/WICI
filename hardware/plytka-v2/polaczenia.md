@@ -40,7 +40,7 @@ Plik generuje `tools/make_schematic.py` z `tools/design.py`; nie edytować ręcz
 
 | Sieć | Piny |
 |---|---|
-| +3V3 | J5.1, J5.2, JP3.1, R11.1, R75.1, U8.5, U1.3, U1.7, U1.8, U3.2, U4.5, R20.1, C3.1, C11.1, C12.1, C13.1, R5.1, R6.1, R7.1, R8.1, R9.1, R10.1, U2.3, U2.6, L1.1, C8.1, D6.2, D11.2, R87.1, R47.1, U7.4, C42.1, C43.1, R61.1, R68.2 |
+| +3V3 | J5.1, J5.2, JP3.1, R11.1, R75.1, U8.5, U1.3, U1.7, U1.8, U3.2, U4.5, R20.1, C3.1, C11.1, C12.1, C13.1, R5.1, R6.1, R7.1, R8.1, R9.1, R10.1, U2.3, U2.6, L1.1, C8.1, D6.2, D11.2, D21.2, R47.1, U7.4, C42.1, C43.1, R61.1, R68.2 |
 | +3V3_RF | J9.3, JP3.2, C1.1, C2.1 |
 | +5V | J7.6, J7.7, J7.8, C4.1, C6.1, R2.1, U2.5, C9.1, R21.1, C10.1 |
 | 12V_IN | J2.1, F1.1 |
@@ -71,6 +71,7 @@ Plik generuje `tools/make_schematic.py` z `tools/design.py`; nie edytować ręcz
 | CONV_VC | U7.7, C48.2, R67.2 |
 | CONV_VCC | U7.12, U7.14, C47.1 |
 | DIV_EN | J5.14, Q7.1, R43.1 |
+| EN_PU | R87.1, D21.1 |
 | FRAM_CS | J5.12, U4.1, R20.2 |
 | FRAM_CS_U1 | U1.1, U4.4 |
 | FRAM_GUARD | U3.1, U4.2 |

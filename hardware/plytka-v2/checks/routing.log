@@ -1,230 +1,229 @@
-2026-11-29 10:12:55.993 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
-2026-11-29 10:12:56.287 INFO   Hardware: 4 CPU cores, 451 CPU score, 4022 MB RAM
-2026-11-29 10:12:56.290 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
-2026-11-29 10:12:56.355 WARN   Analytics tracking: first delivery failure in this window - /v1/analytics/identify - UnknownHostException: api.freerouting.app. Further failures will be aggregated and reported every 60 minutes. → Action: DNS resolution failed. Verify that this host has network access and that api.freerouting.app is reachable (try: nslookup api.freerouting.app).
-2026-11-29 10:12:57.590 INFO   [FD869E\97AFAD] Loading board file 'routing.dsn'...
-2026-11-29 10:12:57.849 INFO   [FD869E\97AFAD] Job 'FD869E\97AFAD' started at 2026-11-29T10:12:57.848980509Z.
-2026-11-29 10:12:58.030 WARN   Design Warning: Board has 423 pre-existing clearance violation(s) in the loaded design (before routing):
-  - 423 unfixable violation(s) (cannot be resolved by Freerouting):
-      * 144 pin-to-pin clearance violations (first 5 shown):
+2026-11-29 18:54:23.163 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-11-29 18:54:23.421 INFO   Hardware: 18 CPU cores, 558 CPU score, 16384 MB RAM
+2026-11-29 18:54:23.426 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-11-29 18:54:24.734 INFO   [746FCD\A10606] Loading board file 'routing.dsn'...
+2026-11-29 18:54:24.856 INFO   [746FCD\A10606] Job '746FCD\A10606' started at 2026-11-29T17:54:24.856499Z.
+2026-11-29 18:54:24.946 WARN   Design Warning: Board has 432 pre-existing clearance violation(s) in the loaded design (before routing):
+  - 432 unfixable violation(s) (cannot be resolved by Freerouting):
+      * 143 pin-to-pin clearance violations (first 5 shown):
           - U6.7 [net PWR_EN] <-> U6.6 [net VCTL]
           - U6.6 [net VCTL] <-> U6.5 [net PWR_PB]
           - U6.4 [net GND] <-> U6.3 [net PWR_TMR]
           - U5.13 <-> U5.6 [net S12_EN]
           - U5.13 <-> U5.9 [net VSYS]
-          ... and 139 more
-      * 279 fixed trace/via clearance violations (first 5 shown):
-          - FixedVia#2440 [net +3V3] <-> ObstacleArea#80
-          - FixedVia#2439 [net GND] <-> ObstacleArea#83
-          - FixedVia#2439 [net GND] <-> ObstacleArea#80
-          - FixedVia#2434 [net GND] <-> ObstacleArea#83
-          - FixedVia#2434 [net GND] <-> ObstacleArea#80
-          ... and 274 more
+          ... and 138 more
+      * 289 fixed trace/via clearance violations (first 5 shown):
+          - FixedVia#2458 [net +3V3] <-> ObstacleArea#80
+          - FixedVia#2457 [net GND] <-> ObstacleArea#83
+          - FixedVia#2457 [net GND] <-> ObstacleArea#80
+          - FixedVia#2452 [net GND] <-> ObstacleArea#83
+          - FixedVia#2452 [net GND] <-> ObstacleArea#80
+          ... and 284 more
   - 0 potentially fixable violations
 Notice: Freerouting does not modify component placement, board outlines, or fixed items.
-Resolving these 423 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
-2026-11-29 10:12:58.099 INFO   [FD869E\97AFAD] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=3.
-2026-11-29 10:12:58.228 INFO   [FD869E\97AFAD] Fanout stage started on board '5c698e64872d9ede5aee40c35930bdc5' with 452 of 460 SMD pins needing fanout (2 already connected, 6 netless).
-2026-11-29 10:13:00.507 INFO   [FD869E\97AFAD] Fanout pass #1 on board 'cc87a2010d5451bfe2c320bf60b15390' completed in 2.17 seconds with 263 SMD pins fanouted, 17 not routed, 0 insert errors, +96 extra vias (0 SMD pins still to check in pass, ripup costs=100).
-2026-11-29 10:13:01.307 INFO   [FD869E\97AFAD] Fanout pass #2 on board 'f5663baaf5b3c6b91fb42127f355ac8d' completed in 0.75 seconds with 98 SMD pins fanouted, 16 not routed, 0 insert errors, +9 extra vias (0 SMD pins still to check in pass, ripup costs=200).
-2026-11-29 10:13:01.749 INFO   [FD869E\97AFAD] Fanout pass #3 on board '95cbcbac4aa2c244293157a927a4cb2b' completed in 0.39 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=300).
-2026-11-29 10:13:02.331 INFO   [FD869E\97AFAD] Fanout pass #4 on board '8aa43db7526cb16b0e6e5eb5efad65a2' completed in 0.54 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
-2026-11-29 10:13:02.745 INFO   [FD869E\97AFAD] Fanout pass #5 on board '65e4b30228790e18a62f82aef2726db0' completed in 0.38 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
-2026-11-29 10:13:03.089 INFO   [FD869E\97AFAD] Fanout pass #6 on board 'ebf1ea1f6284e75ff67b6e61b6922e55' completed in 0.31 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
-2026-11-29 10:13:03.089 INFO   Fanout stopped after 6 passes: no progress for 3 consecutive passes.
-2026-11-29 10:13:03.111 INFO   [FD869E\97AFAD] Fanout stage completed: started with 454 total SMD pins, completed in 4.84 seconds, escaped pins: 360/454 (79.3%), using 4.67 total CPU seconds, 3.26 GB total allocated, and 343.5 MB peak heap usage.
-2026-11-29 10:13:03.329 INFO   [FD869E\97AFAD] Auto-routing stage started on board 'ebf1ea1f6284e75ff67b6e61b6922e55' with baseline score 181.74 for 308 unrouted items.
-2026-11-29 10:13:18.915 INFO   [FD869E\97AFAD] Auto-routing pass #1 on board 'ebf1ea1f6284e75ff67b6e61b6922e55' was completed in 15.49 seconds with score 241.27 (268 unrouted and 423 violations), using 20.30 CPU seconds and the job allocated 16.61 GB of memory so far.
-2026-11-29 10:13:29.271 INFO   [FD869E\97AFAD] Auto-routing pass #2 on board 'ddb0efb549228e9977df5184c83885c2' was completed in 10.26 seconds with score 241.27 (268 unrouted and 423 violations), using 30.14 CPU seconds and the job allocated 25.40 GB of memory so far.
-2026-11-29 10:13:39.070 INFO   [FD869E\97AFAD] Auto-routing pass #3 on board 'd567b6ccde0bf557b7fa9d3b21f78f36' was completed in 9.70 seconds with score 242.76 (267 unrouted and 423 violations), using 39.99 CPU seconds and the job allocated 33.52 GB of memory so far.
-2026-11-29 10:13:48.475 INFO   [FD869E\97AFAD] Auto-routing pass #4 on board 'ddac1e80a7c72e5c5b9034a4323183e9' was completed in 9.30 seconds with score 241.27 (268 unrouted and 423 violations), using 48.83 CPU seconds and the job allocated 40.92 GB of memory so far.
-2026-11-29 10:13:57.467 INFO   [FD869E\97AFAD] Auto-routing pass #5 on board '1511dbc10f94183f18d77b967abbdf82' was completed in 8.89 seconds with score 250.20 (262 unrouted and 423 violations), using 57.65 CPU seconds and the job allocated 48.85 GB of memory so far.
-2026-11-29 10:14:05.441 INFO   [FD869E\97AFAD] Auto-routing pass #6 on board 'b7ddd05fec2787b521d821532a0794ed' was completed in 7.88 seconds with score 248.71 (263 unrouted and 423 violations), using 65.54 CPU seconds and the job allocated 56.00 GB of memory so far.
-2026-11-29 10:14:13.207 INFO   [FD869E\97AFAD] Auto-routing pass #7 on board 'a107919bb1cc34c90eef5d2dacfd6c82' was completed in 7.65 seconds with score 254.66 (259 unrouted and 423 violations), using 73.43 CPU seconds and the job allocated 63.33 GB of memory so far.
-2026-11-29 10:14:21.221 INFO   [FD869E\97AFAD] Auto-routing pass #8 on board 'b8d337642778fed56f2a00ece27c8c36' was completed in 7.91 seconds with score 254.66 (259 unrouted and 423 violations), using 81.33 CPU seconds and the job allocated 70.53 GB of memory so far.
-2026-11-29 10:14:26.991 INFO   [FD869E\97AFAD] Auto-routing pass #9 on board 'b8d337642778fed56f2a00ece27c8c36' was completed in 5.75 seconds with score 251.68 (261 unrouted and 423 violations), using 87.17 CPU seconds and the job allocated 76.05 GB of memory so far.
-2026-11-29 10:14:32.945 INFO   [FD869E\97AFAD] Auto-routing pass #10 on board '28cbe45762f837cca55b9019c6ce1959' was completed in 5.86 seconds with score 254.66 (259 unrouted and 423 violations), using 93.05 CPU seconds and the job allocated 81.45 GB of memory so far.
-2026-11-29 10:14:38.283 INFO   [FD869E\97AFAD] Auto-routing pass #11 on board '070c3e5dabd9d0f7c861d48315410a5a' was completed in 5.15 seconds with score 253.17 (260 unrouted and 423 violations), using 97.97 CPU seconds and the job allocated 86.12 GB of memory so far.
-2026-11-29 10:14:45.374 INFO   [FD869E\97AFAD] Auto-routing pass #12 on board '046e909ccad60c4ad1762fcbc0350011' was completed in 7.00 seconds with score 254.66 (259 unrouted and 423 violations), using 104.86 CPU seconds and the job allocated 92.36 GB of memory so far.
-2026-11-29 10:14:52.166 INFO   [FD869E\97AFAD] Auto-routing pass #13 on board '6f9bc232a754affeb13c1714b1832fec' was completed in 6.70 seconds with score 253.17 (260 unrouted and 423 violations), using 111.74 CPU seconds and the job allocated 98.96 GB of memory so far.
-2026-11-29 10:14:57.769 INFO   [FD869E\97AFAD] Auto-routing pass #14 on board '3ecdf9d30427bc5306bef2194a55dbe4' was completed in 5.51 seconds with score 256.15 (258 unrouted and 423 violations), using 116.67 CPU seconds and the job allocated 103.48 GB of memory so far.
-2026-11-29 10:15:04.553 INFO   [FD869E\97AFAD] Auto-routing pass #15 on board '4922f09eece542405ddad4ade6594446' was completed in 6.67 seconds with score 251.68 (261 unrouted and 423 violations), using 123.57 CPU seconds and the job allocated 109.90 GB of memory so far.
-2026-11-29 10:15:11.718 INFO   [FD869E\97AFAD] Auto-routing pass #16 on board '4922f09eece542405ddad4ade6594446' was completed in 0.00 seconds with score 256.15 (258 unrouted and 423 violations), using 130.44 CPU seconds and the job allocated 116.21 GB of memory so far.
-2026-11-29 10:15:19.718 INFO   [FD869E\97AFAD] Auto-routing pass #17 on board '4922f09eece542405ddad4ade6594446' was completed in 7.98 seconds with score 251.68 (261 unrouted and 423 violations), using 138.26 CPU seconds and the job allocated 123.91 GB of memory so far.
-2026-11-29 10:15:27.992 INFO   [FD869E\97AFAD] Auto-routing pass #18 on board '9b3da3fa583a804aa594193706424ae5' was completed in 8.18 seconds with score 254.66 (259 unrouted and 423 violations), using 147.10 CPU seconds and the job allocated 132.35 GB of memory so far.
-2026-11-29 10:15:37.260 INFO   [FD869E\97AFAD] Auto-routing pass #19 on board '0ae40c56f9c9ae06ca83088ca278cfdf' was completed in 9.17 seconds with score 251.68 (261 unrouted and 423 violations), using 155.95 CPU seconds and the job allocated 139.79 GB of memory so far.
-2026-11-29 10:15:45.651 INFO   [FD869E\97AFAD] Auto-routing pass #20 on board '4922f09eece542405ddad4ade6594446' was completed in 0.00 seconds with score 256.15 (258 unrouted and 423 violations), using 163.83 CPU seconds and the job allocated 147.31 GB of memory so far.
-2026-11-29 10:15:55.412 INFO   [FD869E\97AFAD] Auto-routing pass #21 on board '4922f09eece542405ddad4ade6594446' was completed in 9.74 seconds with score 251.68 (261 unrouted and 423 violations), using 173.55 CPU seconds and the job allocated 155.24 GB of memory so far.
-2026-11-29 10:16:04.925 INFO   [FD869E\97AFAD] Auto-routing pass #22 on board '1caddfa72a7b69d1895cc2de90d30303' was completed in 9.41 seconds with score 254.66 (259 unrouted and 423 violations), using 182.35 CPU seconds and the job allocated 162.55 GB of memory so far.
-2026-11-29 10:16:13.623 INFO   [FD869E\97AFAD] Auto-routing pass #23 on board 'c28509ae45c9776cfb9b4456dd3db373' was completed in 8.58 seconds with score 251.68 (261 unrouted and 423 violations), using 191.21 CPU seconds and the job allocated 170.35 GB of memory so far.
-2026-11-29 10:16:23.333 INFO   [FD869E\97AFAD] Auto-routing pass #24 on board '4922f09eece542405ddad4ade6594446' was completed in 0.00 seconds with score 256.15 (258 unrouted and 423 violations), using 201.02 CPU seconds and the job allocated 178.50 GB of memory so far.
-2026-11-29 10:16:23.356 INFO   [FD869E\97AFAD] The router's best score (256.15) has not improved by more than 0.5 points since pass #14. Stopping the auto-router after 24 passes (258 items still unconnected).
+Resolving these 432 unfixable violation(s) is the responsibility of the board author in their EDA tool (e.g. KiCad).
+2026-11-29 18:54:24.973 INFO   [746FCD\A10606] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=17.
+2026-11-29 18:54:25.056 INFO   [746FCD\A10606] Fanout stage started on board '9edde48c999ea6eddb3aec1e283ee4b7' with 454 of 462 SMD pins needing fanout (2 already connected, 6 netless).
+2026-11-29 18:54:26.243 INFO   [746FCD\A10606] Fanout pass #1 on board '8d430a306fa4e1d579e18f31edd4678f' completed in 1.13 seconds with 264 SMD pins fanouted, 17 not routed, 0 insert errors, +96 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-29 18:54:26.502 INFO   [746FCD\A10606] Fanout pass #2 on board '15e8722b817bfc2a565efea9961c0887' completed in 0.24 seconds with 98 SMD pins fanouted, 16 not routed, 0 insert errors, +9 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-29 18:54:26.697 INFO   [746FCD\A10606] Fanout pass #3 on board '9344e6831341384e21d56f5a8ab25e60' completed in 0.18 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-29 18:54:26.875 INFO   [746FCD\A10606] Fanout pass #4 on board '221d2eba4964aab627fd5e9df176d3e5' completed in 0.16 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-11-29 18:54:27.048 INFO   [746FCD\A10606] Fanout pass #5 on board '809176f7896f2d071558882125de8338' completed in 0.16 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-11-29 18:54:27.225 INFO   [746FCD\A10606] Fanout pass #6 on board 'd3c70a925cf76646f1c02feed470f223' completed in 0.16 seconds with 85 SMD pins fanouted, 15 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-11-29 18:54:27.225 INFO   Fanout stopped after 6 passes: no progress for 3 consecutive passes.
+2026-11-29 18:54:27.238 INFO   [746FCD\A10606] Fanout stage completed: started with 456 total SMD pins, completed in 2.15 seconds, escaped pins: 362/456 (79.4%), using 2.16 total CPU seconds, 3.24 GB total allocated, and 361.1 MB peak heap usage.
+2026-11-29 18:54:27.361 INFO   [746FCD\A10606] Auto-routing stage started on board 'd3c70a925cf76646f1c02feed470f223' with baseline score 182.14 for 308 unrouted items.
+2026-11-29 18:54:33.351 INFO   [746FCD\A10606] Auto-routing pass #1 on board 'd3c70a925cf76646f1c02feed470f223' was completed in 5.93 seconds with score 241.53 (268 unrouted and 432 violations), using 7.85 CPU seconds and the job allocated 15.35 GB of memory so far.
+2026-11-29 18:54:37.424 INFO   [746FCD\A10606] Auto-routing pass #2 on board '215d39d9a5175af39a9fd04b4f24abf8' was completed in 4.02 seconds with score 241.53 (268 unrouted and 432 violations), using 11.84 CPU seconds and the job allocated 24.02 GB of memory so far.
+2026-11-29 18:54:41.039 INFO   [746FCD\A10606] Auto-routing pass #3 on board 'd35bd1a4119b9816ccefca2416cc9ef5' was completed in 3.56 seconds with score 243.01 (267 unrouted and 432 violations), using 15.83 CPU seconds and the job allocated 32.74 GB of memory so far.
+2026-11-29 18:54:44.565 INFO   [746FCD\A10606] Auto-routing pass #4 on board '4feaa70ffbd7a877292ac79580997a77' was completed in 3.47 seconds with score 241.53 (268 unrouted and 432 violations), using 18.83 CPU seconds and the job allocated 39.26 GB of memory so far.
+2026-11-29 18:54:48.180 INFO   [746FCD\A10606] Auto-routing pass #5 on board 'bb402042f4e5684c9743ed4d14effa67' was completed in 3.56 seconds with score 250.43 (262 unrouted and 432 violations), using 22.82 CPU seconds and the job allocated 48.06 GB of memory so far.
+2026-11-29 18:54:51.413 INFO   [746FCD\A10606] Auto-routing pass #6 on board '8510dd47e9b4c0186c8628b4b9e0d337' was completed in 3.18 seconds with score 248.95 (263 unrouted and 432 violations), using 25.81 CPU seconds and the job allocated 54.56 GB of memory so far.
+2026-11-29 18:54:54.649 INFO   [746FCD\A10606] Auto-routing pass #7 on board '3576ec79ac9535850a7c7f141d2023f5' was completed in 3.18 seconds with score 254.89 (259 unrouted and 432 violations), using 28.80 CPU seconds and the job allocated 61.05 GB of memory so far.
+2026-11-29 18:54:57.910 INFO   [746FCD\A10606] Auto-routing pass #8 on board '4956bf1bae17b4dbb4ed622affcd7238' was completed in 3.21 seconds with score 254.89 (259 unrouted and 432 violations), using 31.80 CPU seconds and the job allocated 67.67 GB of memory so far.
+2026-11-29 18:55:00.345 INFO   [746FCD\A10606] Auto-routing pass #9 on board '4956bf1bae17b4dbb4ed622affcd7238' was completed in 2.42 seconds with score 251.92 (261 unrouted and 432 violations), using 34.78 CPU seconds and the job allocated 74.20 GB of memory so far.
+2026-11-29 18:55:02.777 INFO   [746FCD\A10606] Auto-routing pass #10 on board '3b0320395c7eff0ff57f0202a15394f6' was completed in 2.38 seconds with score 254.89 (259 unrouted and 432 violations), using 36.76 CPU seconds and the job allocated 78.55 GB of memory so far.
+2026-11-29 18:55:04.985 INFO   [746FCD\A10606] Auto-routing pass #11 on board '7981795db4cc82ea6d8a1ea034161810' was completed in 2.11 seconds with score 253.40 (260 unrouted and 432 violations), using 38.76 CPU seconds and the job allocated 83.03 GB of memory so far.
+2026-11-29 18:55:07.775 INFO   [746FCD\A10606] Auto-routing pass #12 on board 'de1893f4270cbe6073a67e01fc28f226' was completed in 2.74 seconds with score 254.89 (259 unrouted and 432 violations), using 41.76 CPU seconds and the job allocated 89.95 GB of memory so far.
+2026-11-29 18:55:10.548 INFO   [746FCD\A10606] Auto-routing pass #13 on board '90a0394ae88b1bb87daac89714daa243' was completed in 2.72 seconds with score 253.40 (260 unrouted and 432 violations), using 44.75 CPU seconds and the job allocated 96.89 GB of memory so far.
+2026-11-29 18:55:12.714 INFO   [746FCD\A10606] Auto-routing pass #14 on board 'f7dd0520e0c584485f83fb47e1b41399' was completed in 2.12 seconds with score 256.37 (258 unrouted and 432 violations), using 46.74 CPU seconds and the job allocated 101.41 GB of memory so far.
+2026-11-29 18:55:15.468 INFO   [746FCD\A10606] Auto-routing pass #15 on board '491e6a070472cd00c0858411e6bfe16e' was completed in 2.70 seconds with score 251.92 (261 unrouted and 432 violations), using 49.74 CPU seconds and the job allocated 108.41 GB of memory so far.
+2026-11-29 18:55:18.425 INFO   [746FCD\A10606] Auto-routing pass #16 on board '491e6a070472cd00c0858411e6bfe16e' was completed in 0.00 seconds with score 256.37 (258 unrouted and 432 violations), using 52.71 CPU seconds and the job allocated 115.12 GB of memory so far.
+2026-11-29 18:55:21.882 INFO   [746FCD\A10606] Auto-routing pass #17 on board '491e6a070472cd00c0858411e6bfe16e' was completed in 3.45 seconds with score 251.92 (261 unrouted and 432 violations), using 55.69 CPU seconds and the job allocated 121.64 GB of memory so far.
+2026-11-29 18:55:25.321 INFO   [746FCD\A10606] Auto-routing pass #18 on board 'b9ef3ef38c30fe68951f525463854592' was completed in 3.39 seconds with score 254.89 (259 unrouted and 432 violations), using 59.67 CPU seconds and the job allocated 130.68 GB of memory so far.
+2026-11-29 18:55:28.690 INFO   [746FCD\A10606] Auto-routing pass #19 on board 'dbefe06072fc977c7ec5b7104777529b' was completed in 3.32 seconds with score 251.92 (261 unrouted and 432 violations), using 62.66 CPU seconds and the job allocated 137.52 GB of memory so far.
+2026-11-29 18:55:32.137 INFO   [746FCD\A10606] Auto-routing pass #20 on board '491e6a070472cd00c0858411e6bfe16e' was completed in 0.00 seconds with score 256.37 (258 unrouted and 432 violations), using 65.66 CPU seconds and the job allocated 144.33 GB of memory so far.
+2026-11-29 18:55:35.568 INFO   [746FCD\A10606] Auto-routing pass #21 on board '491e6a070472cd00c0858411e6bfe16e' was completed in 3.42 seconds with score 251.92 (261 unrouted and 432 violations), using 69.64 CPU seconds and the job allocated 153.34 GB of memory so far.
+2026-11-29 18:55:39.291 INFO   [746FCD\A10606] Auto-routing pass #22 on board '1939e665748dbdd40d0d0792569775b3' was completed in 3.67 seconds with score 254.89 (259 unrouted and 432 violations), using 73.59 CPU seconds and the job allocated 161.72 GB of memory so far.
+2026-11-29 18:55:42.637 INFO   [746FCD\A10606] Auto-routing pass #23 on board '26de3b5c90f490f09e53fcd32c97b6f2' was completed in 3.29 seconds with score 251.92 (261 unrouted and 432 violations), using 76.59 CPU seconds and the job allocated 168.58 GB of memory so far.
+2026-11-29 18:55:46.128 INFO   [746FCD\A10606] Auto-routing pass #24 on board '491e6a070472cd00c0858411e6bfe16e' was completed in 0.00 seconds with score 256.37 (258 unrouted and 432 violations), using 79.56 CPU seconds and the job allocated 175.26 GB of memory so far.
+2026-11-29 18:55:46.137 INFO   [746FCD\A10606] The router's best score (256.37) has not improved by more than 0.5 points since pass #14. Stopping the auto-router after 24 passes (258 items still unconnected).
 The following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):
   Net '+3V3' (30 unrouted connections):
     - U1-8  ->  U1-7
     - J5-1  ->  J5-2
-    - U2-6  ->  U2-3
+    - U2-3  ->  U2-6
     - R7-1  ->  R5-1
-    - C3-1  ->  U4-5
+    - U4-5  ->  C3-1
     - R6-1  ->  R5-1
-    - R6-1  ->  R8-1
+    - R8-1  ->  R6-1
     - R9-1  ->  R8-1
     - R10-1  ->  R9-1
-    - C11-1  ->  U4-5
-    - C12-1  ->  U3-2
-    - R68-2  ->  R61-1
+    - U4-5  ->  C11-1
+    - U3-2  ->  C12-1
+    - R61-1  ->  R68-2
+    - conductionarea  ->  R61-1
     - C13-1  ->  R20-1
-    - U3-2  ->  R20-1
+    - R20-1  ->  U3-2
     - C11-1  ->  J5-1
     - U1-3  ->  R20-1
-    - U1-8  ->  C3-1
-    - conductionarea  ->  R61-1
-    - U1-3  ->  C3-1
+    - C3-1  ->  U1-8
+    - C3-1  ->  U1-3
     - R75-1  ->  U8-5
-    - R87-1  ->  R47-1
     - D11-2  ->  U8-5
     - JP3-1  ->  R11-1
-    - R47-1  ->  C13-1
+    - C13-1  ->  R47-1
     - conductionarea  ->  C12-1
-    - U2-3  ->  D11-2
-    - conductionarea  ->  R11-1
-    - L1-1  ->  R10-1
-    - R68-2  ->  D6-2
+    - D21-2  ->  R47-1
+    - D11-2  ->  U2-3
+    - R11-1  ->  conductionarea
+    - R10-1  ->  L1-1
+    - D6-2  ->  R68-2
     - conductionarea  ->  U2-6
   Net 'GND' (105 unrouted connections):
     - J7-10  ->  J7-9
-    - C65-2  ->  D18-2
-    - J6-21  ->  J6-22
-    - U7-11  ->  C47-2
+    - D18-2  ->  C65-2
+    - J6-22  ->  J6-21
+    - C47-2  ->  U7-11
     - D19-2  ->  C64-2
-    - U7-10  ->  U7-6
+    - U7-6  ->  U7-10
     - U7-5  ->  U7-1
     - C30-2  ->  U5-7
-    - C60-2  ->  C63-2
-    - D10-2  ->  C35-2
-    - C34-2  ->  C33-2
+    - C63-2  ->  C60-2
+    - C35-2  ->  D10-2
+    - C33-2  ->  C34-2
     - R72-2  ->  Q11-2
     - C6-2  ->  R13-2
     - R74-2  ->  R65-2
     - C1-2  ->  C2-2
-    - R64-2  ->  C2-2
-    - C37-2  ->  R71-2
-    - R43-2  ->  Q7-2
-    - U8-2  ->  R66-2
+    - C2-2  ->  R64-2
+    - R71-2  ->  C37-2
+    - Q7-2  ->  R43-2
+    - R66-2  ->  U8-2
     - Q13-2  ->  C36-2
     - R66-2  ->  D17-2
     - C7-2  ->  R22-2
     - C12-2  ->  U3-3
     - R86-2  ->  Q13-2
-    - R22-2  ->  C6-2
-    - U2-2  ->  C8-2
+    - C6-2  ->  R22-2
+    - C8-2  ->  U2-2
     - R78-2  ->  D16-2
-    - R63-2  ->  C46-2
-    - U7-21  ->  U7-11
+    - C46-2  ->  R63-2
+    - U7-11  ->  U7-21
     - U7-20  ->  U7-21
-    - J4-SH@1  ->  J4-SH
-    - J4-SH@2  ->  J4-SH@3
-    - C4-2  ->  U2-2
+    - J4-SH  ->  J4-SH@1
+    - J4-SH@3  ->  J4-SH@2
+    - conductionarea  ->  Q10-2
+    - U2-2  ->  C4-2
     - R31-2  ->  U5-7
     - C63-2  ->  C61-2
     - C46-2  ->  U7-11
     - U9-2  ->  C60-2
-    - U7-20  ->  conductionarea
+    - conductionarea  ->  U7-1
+    - conductionarea  ->  U7-20
     - C4-2  ->  R22-2
-    - R65-2  ->  U8-2
+    - U8-2  ->  R65-2
     - R54-2  ->  R55-2
-    - R45-2  ->  J1-2
-    - D15-2  ->  Q5-2
-    - C53-2  ->  R71-2
-    - C32-2  ->  C35-2
-    - U8-2  ->  J4-B12
-    - Q11-2  ->  Q13-2
-    - conductionarea  ->  Q10-2
+    - J1-2  ->  R45-2
+    - Q5-2  ->  D15-2
+    - R71-2  ->  C53-2
+    - C35-2  ->  C32-2
+    - J4-B12  ->  U8-2
+    - Q13-2  ->  Q11-2
     - U7-10  ->  R60-2
-    - C11-2  ->  U4-3
+    - U4-3  ->  C11-2
     - U9-2  ->  J10-5
     - C8-2  ->  C9-2
     - R19-2  ->  C8-2
     - U1-4  ->  U3-3
-    - C52-2  ->  R62-2
-    - R31-2  ->  C39-2
-    - conductionarea  ->  U7-1
-    - J4-B1  ->  J4-B12
-    - SW6-2  ->  SW6-2@1
+    - R62-2  ->  C52-2
+    - C39-2  ->  R31-2
+    - J4-B12  ->  J4-B1
+    - SW6-2@1  ->  SW6-2
     - J3-2  ->  C65-2
-    - D16-2  ->  C53-2
+    - C53-2  ->  D16-2
     - Q1-2  ->  D1-1
     - Q12-2  ->  R66-2
-    - J5-22  ->  C52-2
-    - U6-4  ->  C37-2
-    - C62-2  ->  C61-2
-    - C1-2  ->  R12-2
-    - R4-2  ->  Q11-2
-    - C11-2  ->  C3-2
-    - D14-2  ->  Q10-2
+    - C52-2  ->  J5-22
+    - C37-2  ->  U6-4
+    - C61-2  ->  C62-2
+    - R12-2  ->  C1-2
+    - Q11-2  ->  R4-2
+    - C3-2  ->  C11-2
+    - Q10-2  ->  D14-2
     - R39-2  ->  Q5-2
-    - D15-2  ->  D6-1
-    - U1-4  ->  U4-3
+    - D6-1  ->  D15-2
+    - U4-3  ->  U1-4
     - R4-2  ->  Q1-2
     - C37-2  ->  Q13-2
-    - J2-2  ->  D4-2
+    - D4-2  ->  J2-2
     - conductionarea  ->  C52-2
     - R45-2  ->  J4-SH@2
     - C64-2  ->  J11-2
-    - C38-2  ->  D20-2
-    - R43-2  ->  R74-2
+    - D20-2  ->  C38-2
     - R78-2  ->  R55-2
-    - D11-1  ->  Q7-2
-    - SW6-2  ->  R36-2
-    - J9-2  ->  R64-2
+    - Q7-2  ->  D11-1
+    - R36-2  ->  SW6-2
+    - C2-2  ->  J9-2
     - C34-2  ->  U4-3
     - C32-2  ->  C30-2
-    - R36-2  ->  R39-2
-    - U1-4  ->  C13-2
-    - D14-2  ->  C36-2
+    - R36-2  ->  Q5-2
+    - R65-2  ->  R43-2
+    - U6-4  ->  D14-2
+    - R63-2  ->  J9-2
+    - C13-2  ->  U1-4
     - C32-2  ->  SW6-2@1
-    - J7-MP  ->  C4-2
-    - C13-2  ->  R55-2
+    - C4-2  ->  J7-MP
+    - R55-2  ->  C13-2
     - R12-2  ->  D10-2
-    - C47-2  ->  J9-2
-    - C39-2  ->  D20-2
-    - J5-22  ->  C61-2
-    - J6-22  ->  C63-2
+    - D20-2  ->  C39-2
+    - C61-2  ->  J5-22
+    - C63-2  ->  J6-22
     - C50-2  ->  R39-2
     - D11-1  ->  R13-2
     - C9-2  ->  J6-22
-    - D4-2  ->  J1-2
-    - J6-1  ->  C34-2
-    - D18-2  ->  D19-2
-    - J3-2  ->  C38-2
+    - J1-2  ->  D4-2
+    - C34-2  ->  J6-1
+    - D19-2  ->  D18-2
+    - C38-2  ->  J3-2
   Net 'V12_F' (11 unrouted connections):
-    - conductionarea  ->  via
-    - conductionarea  ->  conductionarea
-    - via  ->  via
-    - R33-1  ->  via
-    - via  ->  Q4-2
-    - U5-2  ->  via
-    - via  ->  via
+    - via  ->  conductionarea
+    - via  ->  conductionarea
+    - via  ->  R33-1
+    - Q4-2  ->  AN7-1
+    - via  ->  R33-1
+    - via  ->  U5-2
+    - AN7-1  ->  via
     - F1-2  ->  F1-2@1
-    - Q4-2  ->  D5-1
-    - F1-2@1  ->  D4-1
-    - D13-2  ->  F1-2@1
+    - Q4-2  ->  via
+    - D4-1  ->  F1-2@1
+    - F1-2@1  ->  D13-2
   Net 'V12_MID' (10 unrouted connections):
-    - Q3-8  ->  conductionarea
+    - conductionarea  ->  Q3-7
     - U5-12  ->  U5-10
     - Q3-7  ->  Q3-6
-    - Q2-7  ->  Q2-8
-    - Q2-7  ->  Q2-6
-    - Q2-5  ->  via
-    - via  ->  U5-12
+    - Q2-8  ->  Q2-7
+    - Q2-6  ->  Q2-7
+    - via  ->  Q2-5
+    - U5-12  ->  via
+    - U5-3  ->  via
     - conductionarea  ->  C30-1
-    - U5-3  ->  U5-10
-    - R46-1  ->  conductionarea
+    - conductionarea  ->  R46-1
   Net 'VSYS' (6 unrouted connections):
     - conductionarea  ->  U7-17
-    - U5-9  ->  via
+    - via  ->  U5-9
     - conductionarea  ->  U7-13
-    - conductionarea  ->  C50-1
+    - C50-1  ->  conductionarea
     - conductionarea  ->  C50-1
     - via  ->  C50-1
   Net 'LCD_DISP' (3 unrouted connections):
@@ -232,19 +231,19 @@ The following connections could not be routed -- please review your design (e.g.
     - R19-1  ->  J7-5
     - J5-9  ->  R19-1
   Net 'BST_FB' (1 unrouted connection):
-    - R21-2  ->  U2-4
+    - U2-4  ->  R21-2
   Net 'S12_CAP' (1 unrouted connection):
     - C31-1  ->  U5-11
   Net 'S12_DVDT' (1 unrouted connection):
-    - R32-2  ->  C32-1
+    - C32-1  ->  R32-2
   Net 'V_AA_ADC' (2 unrouted connections):
     - C34-1  ->  J5-4
-    - R77-2  ->  J5-4
+    - J5-4  ->  R77-2
   Net 'VCTL' (2 unrouted connections):
     - via  ->  Q8-2
     - via  ->  U6-6
   Net 'CONV_BST1' (2 unrouted connections):
-    - U7-16  ->  AN17-1
+    - AN17-1  ->  U7-16
     - AN18-1  ->  AN17-1
   Net 'CONV_BST2' (2 unrouted connections):
     - U7-15  ->  AN16-1
@@ -254,30 +253,30 @@ The following connections could not be routed -- please review your design (e.g.
   Net 'CONV_FB' (5 unrouted connections):
     - R62-1  ->  R61-2
     - C48-1  ->  C49-1
-    - C51-1  ->  R61-2
+    - R61-2  ->  C51-1
     - C48-1  ->  R62-1
     - C49-1  ->  U7-8
   Net 'CONV_VC' (2 unrouted connections):
-    - via  ->  C48-2
+    - C48-2  ->  via
     - via  ->  R67-2
   Net 'CONV_CMP1' (1 unrouted connection):
-    - C49-2  ->  R67-1
+    - R67-1  ->  C49-2
   Net 'CONV_CMP2' (1 unrouted connection):
     - R68-1  ->  C51-2
   Net 'BTN_UP' (3 unrouted connections):
-    - R80-2  ->  C60-1
+    - C60-1  ->  R80-2
     - C60-1  ->  J6-7
     - C60-1  ->  R5-2
   Net 'BTN_DOWN' (2 unrouted connections):
-    - J6-8  ->  C61-1
-    - R81-2  ->  R6-2
+    - C61-1  ->  J6-8
+    - R6-2  ->  R81-2
   Net 'BTN_OK' (2 unrouted connections):
-    - J6-9  ->  R82-2
-    - R7-2  ->  J6-9
+    - R82-2  ->  J6-9
+    - J6-9  ->  R7-2
   Net 'BTN_BACK' (3 unrouted connections):
-    - C63-1  ->  R83-2
+    - R83-2  ->  C63-1
     - C63-1  ->  J6-5
-    - R8-2  ->  C63-1
+    - C63-1  ->  R8-2
   Net 'SW_CISZA' (2 unrouted connections):
     - R9-2  ->  J6-4
     - J6-4  ->  R16-2
@@ -289,53 +288,53 @@ The following connections could not be routed -- please review your design (e.g.
     - AN10-1  ->  D6-3
   Net 'V_AA_DIV' (2 unrouted connections):
     - R44-2  ->  D11-3
-    - R77-1  ->  D11-3
+    - D11-3  ->  R77-1
   Net 'Q5_G' (1 unrouted connection):
     - via  ->  Q5-1
   Net 'Q12_G' (1 unrouted connection):
     - R73-2  ->  D17-1
   Net 'PWR_PB_IN' (1 unrouted connection):
-    - J3-1  ->  D18-1
+    - D18-1  ->  J3-1
   Net '12V_IN' (1 unrouted connection):
-    - F1-1  ->  F1-1@1
+    - F1-1@1  ->  F1-1
   Net 'USB_VBUS' (2 unrouted connections):
     - J4-A9  ->  J4-B9
-    - J4-B9  ->  R73-1
+    - R73-1  ->  J4-B9
   Net 'USB_CC1' (1 unrouted connection):
     - R65-1  ->  J4-A5
   Net 'USB_CC2' (1 unrouted connection):
     - R66-1  ->  J4-B5
   Net 'BTN_PREP' (3 unrouted connections):
     - SW6-1@1  ->  SW6-1
-    - SW6-1  ->  J5-6
+    - J5-6  ->  SW6-1@1
     - R10-2  ->  J5-6
   Net 'LCD_CS' (2 unrouted connections):
-    - J7-3  ->  R13-1
-    - J5-7  ->  R13-1
+    - R13-1  ->  J7-3
+    - R13-1  ->  J5-7
   Net 'BUZZER' (1 unrouted connection):
-    - J5-8  ->  R3-1
+    - R3-1  ->  J5-8
   Net 'LCD_EXTCOMIN' (1 unrouted connection):
-    - J5-10  ->  J7-4
+    - J7-4  ->  J5-10
   Net 'LED_ALARM' (1 unrouted connection):
     - J5-11  ->  R1-1
   Net 'FRAM_CS' (2 unrouted connections):
     - R20-2  ->  U4-1
-    - J5-12  ->  R20-2
+    - R20-2  ->  J5-12
   Net 'USB_LAPTOP' (1 unrouted connection):
-    - J5-13  ->  Q12-3
+    - Q12-3  ->  J5-13
   Net 'DIV_EN' (1 unrouted connection):
     - J5-14  ->  Q7-1
   Net 'RF_RESET' (2 unrouted connections):
-    - R12-1  ->  J8-3
+    - J8-3  ->  R12-1
     - J5-15  ->  R12-1
   Net 'RF_CS' (1 unrouted connection):
     - J5-16  ->  R11-2
   Net 'SPI_MOSI' (3 unrouted connections):
     - J5-17  ->  U1-5
-    - J5-17  ->  J9-4
+    - J9-4  ->  J5-17
     - J5-17  ->  J7-2
   Net 'SPI_SCK_DEVKIT' (1 unrouted connection):
-    - R18-1  ->  J5-18
+    - J5-18  ->  R18-1
   Net 'SPI_MISO' (2 unrouted connections):
     - U1-2  ->  J5-19
     - J9-5  ->  J5-19
@@ -347,11 +346,11 @@ The following connections could not be routed -- please review your design (e.g.
   Net 'PWM_SYNC' (3 unrouted connections):
     - via  ->  U7-19
     - AN19-1  ->  R63-1
-    - J6-15  ->  via
+    - via  ->  J6-15
   Net 'RF_GPIO1' (1 unrouted connection):
-    - J6-18  ->  J8-1
+    - J8-1  ->  J6-18
   Net 'SPI_SCK' (2 unrouted connections):
-    - U1-6  ->  J9-6
+    - J9-6  ->  U1-6
     - J7-1  ->  U1-6
   Net 'BTN_UP_IN' (1 unrouted connection):
     - J10-1  ->  U9-1
@@ -369,7 +368,7 @@ The following connections could not be routed -- please review your design (e.g.
   Net 'V12_SW' (1 unrouted connection):
     - Q4-3  ->  AN9-1
   Net 'Q5_D' (1 unrouted connection):
-    - Q5-3  ->  AN8-1
+    - AN8-1  ->  Q5-3
   Net 'Q6_G' (2 unrouted connections):
     - Q6-1  ->  R41-2
     - Q6-1  ->  Q7-3
@@ -378,14 +377,14 @@ The following connections could not be routed -- please review your design (e.g.
   Net 'S12_SW' (1 unrouted connection):
     - U5-4  ->  R30-1
   Net 'S12_OV' (2 unrouted connections):
-    - R30-2  ->  R31-1
-    - R30-2  ->  U5-5
+    - R31-1  ->  R30-2
+    - U5-5  ->  R30-2
   Net 'CONV_RT' (1 unrouted connection):
     - R60-1  ->  U7-9
   Net 'FRAM_GUARD' (1 unrouted connection):
     - U4-2  ->  U3-1
-2026-11-29 10:16:23.612 INFO   [FD869E\97AFAD] Auto-routing stage completed: started with 376 unrouted nets, completed in 205.42 seconds, final score: 256.15 (258 unrouted and 423 violations), using 201.02 total CPU seconds, 178.50 GB total allocated, and 553.0 MB peak heap usage.
-2026-11-29 10:16:23.716 INFO   [FD869E\97AFAD] Skipping optimization stage: the board has 258 unrouted connection(s) (optimizer only runs on completely routed boards).
-2026-11-29 10:16:23.770 INFO   [FD869E\97AFAD] Job 'FD869E\97AFAD' finished with state: COMPLETED (elapsed: 3 minutes 25.92 seconds, finished at UTC: 2026-11-29T10:16:23.769102527Z).
-2026-11-29 10:16:23.780 INFO   Saving output file 'checks/routing.ses' (SES)...
-2026-11-29 10:16:23.782 INFO   Successfully saved output file 'checks/routing.ses' (58286 bytes).
+2026-11-29 18:55:46.270 INFO   [746FCD\A10606] Auto-routing stage completed: started with 377 unrouted nets, completed in 81.25 seconds, final score: 256.37 (258 unrouted and 432 violations), using 80.55 total CPU seconds, 177.46 GB total allocated, and 672.3 MB peak heap usage.
+2026-11-29 18:55:46.326 INFO   [746FCD\A10606] Skipping optimization stage: the board has 258 unrouted connection(s) (optimizer only runs on completely routed boards).
+2026-11-29 18:55:46.345 INFO   [746FCD\A10606] Job '746FCD\A10606' finished with state: COMPLETED (elapsed: 1 minute 21.49 seconds, finished at UTC: 2026-11-29T17:55:46.344701Z).
+2026-11-29 18:55:46.365 INFO   Saving output file 'checks/routing.ses' (SES)...
+2026-11-29 18:55:46.368 INFO   Successfully saved output file 'checks/routing.ses' (58472 bytes).

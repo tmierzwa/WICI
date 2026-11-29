@@ -9987,7 +9987,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "CY15B104QN-50SXI"
+    (property "Value" "CY15B104Q-SXI"
       (at 640.08 35.56 0)
       (effects
         (font
@@ -10758,13 +10758,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Taiyo Yuden"
+    (property "Manufacturer" "Samsung Electro-Mechanics"
       (at 640.08 231.14 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "LMK325ABJ107MM-P"
+    (property "MPN" "CL32A107MQVNNNE"
       (at 640.08 231.14 0)
       (effects
         (font
@@ -18713,7 +18713,7 @@
       (width 0)
       (type default))
     (uuid "12c9b67f-9ec7-55fc-8bd6-01e3b4054b30"))
-  (label "+3V3"
+  (label "EN_PU"
     (at 259.08 623.57 90)
     (effects
       (font
@@ -18735,6 +18735,88 @@
         (size 1.27 1.27))
       (justify left))
     (uuid "d72e004f-e951-55c7-802c-9b3219ac1610"))
+  (symbol
+    (lib_id "Device:D")
+    (at 259.08 655.32 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8567fec3-cb55-5183-a58d-b363511777ea")
+    (property "Reference" "D21"
+      (at 259.08 647.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BAS116H"
+      (at 259.08 650.24 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SOD-123F"
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Nexperia"
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "BAS116H,115"
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "e337107b-4961-5b88-8b3e-03f2065866f4"))
+    (pin "2"
+      (uuid "62ebf71f-cd86-5680-90bf-08c301d833ef"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "D21")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 255.27 655.32)
+      (xy 250.19 655.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "db51912b-790c-5d90-b8d5-6c06156c7403"))
+  (label "EN_PU"
+    (at 250.19 655.32 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "eae876a1-8bd8-50c3-9d25-6cef733f0c59"))
+  (wire
+    (pts
+      (xy 262.89 655.32)
+      (xy 267.97 655.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2e4857ce-5a4b-5c06-b862-4d127cae7ad8"))
+  (label "+3V3"
+    (at 267.97 655.32 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "18e9300e-5b95-527e-bd79-f51cd8fc3e06"))
   (symbol
     (lib_id "Device:D")
     (at 259.08 254.0 0)
@@ -19820,7 +19902,7 @@
     (uuid "ca1e5d1f-a143-5231-b687-7dba6460d4a8"))
   (symbol
     (lib_id "Device:R")
-    (at 259.08 675.64 0)
+    (at 259.08 690.88 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -19828,35 +19910,35 @@
     (dnp no)
     (uuid "c1ebfff1-2614-5868-bb95-b400137af5f9")
     (property "Reference" "R78"
-      (at 259.08 666.75 0)
+      (at 259.08 681.99 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "100k"
-      (at 259.08 669.29 0)
+      (at 259.08 684.53 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 259.08 675.64 0)
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 259.08 675.64 0)
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Manufacturer" "UNI-ROYAL"
-      (at 259.08 675.64 0)
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "MPN" "0805W8F1003T5E"
-      (at 259.08 675.64 0)
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -19872,14 +19954,14 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 259.08 671.83)
-      (xy 259.08 666.75))
+      (xy 259.08 687.07)
+      (xy 259.08 681.99))
     (stroke
       (width 0)
       (type default))
     (uuid "3bcdc46b-f876-5fc5-bd0b-8527db9bb45d"))
   (label "ON"
-    (at 259.08 666.75 90)
+    (at 259.08 681.99 90)
     (effects
       (font
         (size 1.27 1.27))
@@ -19887,14 +19969,14 @@
     (uuid "21d92766-929c-588c-b1f9-4b1be289400f"))
   (wire
     (pts
-      (xy 259.08 679.45)
-      (xy 259.08 684.53))
+      (xy 259.08 694.69)
+      (xy 259.08 699.77))
     (stroke
       (width 0)
       (type default))
     (uuid "9a619b87-a8a6-59d0-ae10-cd32039ce8c6"))
   (label "GND"
-    (at 259.08 684.53 270)
+    (at 259.08 699.77 270)
     (effects
       (font
         (size 1.27 1.27))
@@ -19902,7 +19984,7 @@
     (uuid "c178b998-f125-5c00-92cc-a7220df127fd"))
   (symbol
     (lib_id "Device:D_Zener")
-    (at 259.08 655.32 0)
+    (at 259.08 673.1 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -19910,35 +19992,35 @@
     (dnp no)
     (uuid "86db22c0-982b-5437-bfdd-e3b2ebe2511e")
     (property "Reference" "D12"
-      (at 259.08 647.7 0)
+      (at 259.08 665.48 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "BZT52C15"
-      (at 259.08 650.24 0)
+      (at 259.08 668.02 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Diode_SMD:D_SOD-123"
-      (at 259.08 655.32 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 259.08 655.32 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Manufacturer" "Diodes Incorporated"
-      (at 259.08 655.32 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "MPN" "BZT52C15-7-F"
-      (at 259.08 655.32 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -19954,14 +20036,14 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 255.27 655.32)
-      (xy 250.19 655.32))
+      (xy 255.27 673.1)
+      (xy 250.19 673.1))
     (stroke
       (width 0)
       (type default))
     (uuid "e53e1781-53ff-56f2-8b42-e1727d63e243"))
   (label "VCTL"
-    (at 250.19 655.32 180)
+    (at 250.19 673.1 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -19969,14 +20051,14 @@
     (uuid "bc8b0b59-d0a9-5e45-8693-be6e559e5668"))
   (wire
     (pts
-      (xy 262.89 655.32)
-      (xy 267.97 655.32))
+      (xy 262.89 673.1)
+      (xy 267.97 673.1))
     (stroke
       (width 0)
       (type default))
     (uuid "d2176ae9-4e6a-5a47-b602-ae0066872e89"))
   (label "Q8_G"
-    (at 267.97 655.32 0)
+    (at 267.97 673.1 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -22174,7 +22256,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "10u"
+    (property "Value" "22u"
       (at 335.28 255.27 0)
       (effects
         (font
@@ -22197,7 +22279,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21A106KAYNNNE"
+    (property "MPN" "CL21A226MAQNNNE"
       (at 335.28 261.62 0)
       (effects
         (font

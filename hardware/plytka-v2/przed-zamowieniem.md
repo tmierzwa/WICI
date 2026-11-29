@@ -243,8 +243,8 @@ Procedura podglądu: [README, „Sprawdzenie w podglądzie JLC”](README.md#spr
 - [ ] Montaż obu stron: SMD od góry, przewlekane od spodu i od góry (przycisk przygotowania SW6, zworka JP3, dioda alarmu D1, brzęczyk BZ1).
 
 **Stany magazynu JLC** (odczyt w dniu zamówienia, zapis stanu każdej części)
-- [ ] Mały stan: przetwornica 3,3 V (U7, LTC3115-1; 20 sztuk przy ostatnim odczycie), nadzorca napięcia FRAM (U3, TPS3840PH27DBVRQ1; 39), kondensator podtrzymania 3,3 V (C13, LMK325ABJ107MM-P; 20), brzęczyk (BZ1, CEM-1203(42); 58).
-- [ ] Nowe części z sesji 7: sterownik przycisku zasilania LTC2955ITS8-1, pamięć CY15B104Q-SXI, rezystor ARG05FTC4323N, tranzystor BSS138 i rezystor inwertera.
+- [ ] Mały stan: przetwornica 3,3 V (U7, LTC3115-1; 20 sztuk przy ostatnim odczycie), nadzorca napięcia FRAM (U3, TPS3840PH27DBVRQ1; 39), brzęczyk (BZ1, CEM-1203(42); 58).
+- [ ] Nowe części z sesji 7: sterownik przycisku zasilania LTC2955ITS8-1, pamięć CY15B104Q-SXI, rezystor ARG05FTC4323N, tranzystor BSS138 i rezystor inwertera; kondensator C13 CL32A107MQVNNNE (C49066). Dioda D21 i kondensator C47 są w liniach Basic albo już w wykazie.
 - [ ] Pozostałe z małym stanem z [Numerów LCSC](README.md#numery-lcsc): przetwornica ekranu (U2), dioda alarmu (D1), cewki przetwornic (L1, L2).
 - [ ] Zaliczone: każda linia ma stan na 2 płytki plus naddatek, który doliczy formularz. Brak w dniu zamówienia: zamówienie czeka, a sesja w repozytorium szuka zamiennika (jak przy trzech częściach z sesji 7) albo część trafia do lutowania ręcznego. **⚠ ZMIANA PŁYTKI**, jeśli zamiennik ma inny footprint.
 

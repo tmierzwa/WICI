@@ -555,6 +555,8 @@
             130800 -42450))
     (keepout "" (polygon F.Cu 0  56400 -63600  63312.5 -63600  63312.5 -66500  56400 -66500
             56400 -63600))
+    (keepout "" (polygon F.Cu 0  112900 -61600  124600 -61600  124600 -63000  112900 -63000
+            112900 -61600))
     (keepout "" (polygon F.Cu 0  150000 -33900  154000 -33900  154000 -34600  150000 -34600
             150000 -33900))
     (keepout "" (polygon F.Cu 0  150000 -37400  154000 -37400  154000 -38100  150000 -38100
@@ -637,7 +639,7 @@
       (place C37 152225 -30505 front 0 (PN 2u2))
       (place C38 184600 -108700 front 0 (PN 100n))
       (place C46 134900 -58800 front 0 (PN 100n))
-      (place C47 131199.999 -62400 front 0 (PN 10u))
+      (place C47 131199.999 -62400 front 0 (PN 22u))
     )
     (component HV:C_0805_2012Metric_C4
       (place C4 58005 -68725 front 90 (PN 10u))
@@ -709,6 +711,7 @@
     )
     (component "HV:D_SOD-123F_D8"
       (place D8 156680 -26230 front 90 (PN BAS116H))
+      (place D21 170800 -33500 front 90 (PN BAS116H))
     )
     (component "HV:D_SOD-123F_D9"
       (place D9 151770 -23175 front 0 (PN BAS116H))
@@ -878,7 +881,7 @@
       (place SW6 137750 -103750 front 0 (PN PRZYGOTOWANIE))
     )
     (component "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm"
-      (place U1 120175 -20029.999 front 0 (PN "CY15B104QN-50SXI"))
+      (place U1 120175 -20029.999 front 0 (PN "CY15B104Q-SXI"))
     )
     (component "Package_TO_SOT_SMD:SOT-23-6"
       (place U2 63000 -66000 front 0 (PN MCP1640))
@@ -2525,8 +2528,8 @@
         U3-3 U4-3 U5-7 U6-4 U7-1 U7-5 U7-6 U7-10 U7-11 U7-20 U7-21 U8-2 U9-2)
     )
     (net +3V3
-      (pins C3-1 C8-1 C11-1 C12-1 C13-1 C42-1 C43-1 D6-2 D11-2 J5-1 J5-2 JP3-1 L1-1
-        R5-1 R6-1 R7-1 R8-1 R9-1 R10-1 R11-1 R20-1 R47-1 R61-1 R68-2 R75-1 R87-1 U1-3
+      (pins C3-1 C8-1 C11-1 C12-1 C13-1 C42-1 C43-1 D6-2 D11-2 D21-2 J5-1 J5-2 JP3-1
+        L1-1 R5-1 R6-1 R7-1 R8-1 R9-1 R10-1 R11-1 R20-1 R47-1 R61-1 R68-2 R75-1 U1-3
         U1-7 U1-8 U2-3 U2-6 U3-2 U4-5 U7-4 U8-5)
     )
     (net +5V
@@ -2663,6 +2666,9 @@
     )
     (net SW_COM
       (pins D19-1 J11-1 R16-1)
+    )
+    (net EN_PU
+      (pins D21-1 R87-1)
     )
     (net 12V_IN
       (pins F1-1 F1-1@1 J2-1)
@@ -2808,8 +2814,8 @@
     (net FRAM_GUARD
       (pins U3-1 U4-2)
     )
-    (class kicad_default KILL_MCU PWR_EN PWR_INT PWR_KILL PWR_ON PWR_PB PWR_TMR
-      Q1_B Q9_G RUN S12_EN V_12_DIV
+    (class kicad_default EN_PU KILL_MCU PWR_EN PWR_INT PWR_KILL PWR_ON PWR_PB
+      PWR_TMR Q1_B Q9_G RUN S12_EN V_12_DIV
       (circuit
         (use_via "Via[0-3]_600:300_um")
       )
@@ -3170,7 +3176,6 @@
     (wire (path F.Cu 200  166562 -109250  167000 -110000)(net V12_MID)(type fix))
     (wire (path F.Cu 400  166900 -102488  166900 -101100)(net GND)(type fix))
     (wire (path F.Cu 200  167000 -110000  167400 -110900)(net V12_MID)(type fix))
-    (wire (path F.Cu 400  167500 -34412.5  167500 -35475)(net +3V3)(type fix))
     (wire (path F.Cu 600  167750 -111400  167750 -110250)(net V12_MID)(type fix))
     (wire (path B.Cu 200  169438 -103750  171900 -103750)(net S12_EN)(type fix))
     (wire (path B.Cu 200  169438 -105550  169438 -103750)(net S12_EN)(type fix))
@@ -3189,6 +3194,7 @@
     (wire (path F.Cu 200  170450 -105000  169900 -104500)(net S12_OV)(type fix))
     (wire (path F.Cu 200  170450 -106700  170450 -105000)(net S12_OV)(type fix))
     (wire (path F.Cu 300  170700 -110000  170700 -111000  176550 -111000)(net S12_DGATE)(type fix))
+    (wire (path F.Cu 400  170800 -32100  170800 -31000)(net +3V3)(type fix))
     (wire (path F.Cu 150  170900 -108290  172500 -108370)(net V12_MID)(type fix))
     (wire (path F.Cu 150  170900 -108980  172000 -109250)(net V12_F)(type fix))
     (wire (path F.Cu 200  171000 -102488  169500 -102488)(net S12_SW)(type fix))
@@ -3414,10 +3420,10 @@
     (via "Via[0-3]_600:300_um"  165500 -26025 (net GND)(type fix))
     (via "Via[0-3]_600:300_um"  166562 -105500 (net GND)(type fix))
     (via "Via[0-3]_600:300_um"  166900 -101100 (net GND)(type fix))
-    (via "Via[0-3]_600:300_um"  167500 -35475 (net +3V3)(type fix))
     (via "Via[0-3]_600:300_um"  167750 -110250 (net V12_MID)(type fix))
     (via "Via[0-3]_600:300_um"  169438 -105550 (net S12_EN)(type fix))
     (via "Via[0-3]_600:300_um"  17975 -74180 (net +3V3)(type fix))
+    (via "Via[0-3]_600:300_um"  170800 -31000 (net +3V3)(type fix))
     (via "Via[0-3]_600:300_um"  171900 -103750 (net S12_EN)(type fix))
     (via "Via[0-3]_600:300_um"  172000 -109250 (net V12_F)(type fix))
     (via "Via[0-3]_600:300_um"  173200 -100650 (net GND)(type fix))

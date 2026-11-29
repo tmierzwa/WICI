@@ -1075,6 +1075,10 @@ def export_dsn(stage, only=None):
     for i, (x0, y0, x1, y1) in enumerate(closed):
         Copper(board).zone(rect(x0 - SW_KEEP, y0 - SW_KEEP, x1 + SW_KEEP, y1 + SW_KEEP), None, F, keepout=True,
                            rule_name=f'węzeł przełączany {i + 1}')
+    # No router tracks on L1 along the FB bus of the LTC3115-1 (high-impedance node, about 300 kOhm): PWM_SYNC ran
+    # 6.5 mm beside it 0.28 mm away (review of 2026-11-29). The band covers the bus above the feedback row and ends
+    # 0.1 mm above its pads; other nets pass on L4, under the ground plane.
+    Copper(board).zone(rect(*rel(-15.7, 4.6), *rel(-4.0, 6.0)), None, F, keepout=True, rule_name='szyna FB')
     # U6: the router may reach its pins only through the hand-made escape tracks at their ends. Entering the top
     # or bottom pin from above or below, it laid a track that leaves the pin area 0.33 mm from the next pin.
     ux, uy = U6_AT

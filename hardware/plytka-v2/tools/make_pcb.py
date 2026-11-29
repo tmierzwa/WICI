@@ -204,9 +204,10 @@ Q13_TURN = 90
 # Q13 covers the old place of R50 and touches those of D8, Q11 and R72, so these and the resistors of the inverter
 # are fixed here too (2026-11-29): D8 and Q11 1.5 mm higher, the others in the free field right of U6, so that the
 # packed parts of the block keep the places they had on the routed board before.
+# D21 (in series with R87, 2026-11-29 after review) beside R87, in the same free field.
 U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'Q13': (7.6, -4.2, Q13_TURN),
             'D8': (4.68, -9.77, 90), 'Q11': (9.22, -9.55, 90), 'R72': (13.5, -8.0, 90),
-            'R50': (5.5, 5.5, 0), 'R86': (12.5, -2.5, 90), 'R87': (15.5, -2.5, 90)}
+            'R50': (5.5, 5.5, 0), 'R86': (12.5, -2.5, 90), 'R87': (15.5, -2.5, 90), 'D21': (18.8, -2.5, 90)}
 # FPC connector placed by its footprint origin, 13.8 mm below the panel glass as on v1.1
 # (hardware/dev-bench/tools/design.py: 9.4 mm glass to connector face plus 4.4 mm to the origin).
 J7_AT = (DISPLAY_CENTER[0], DISPLAY_CENTER[1] + DISPLAY_OUTLINE[1] / 2 + 13.8, 180)
