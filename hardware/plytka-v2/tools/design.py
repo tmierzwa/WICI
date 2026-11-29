@@ -208,7 +208,8 @@ cap('C7', '100n', 'LCD_DISP', 'GND', 'DISP panelu (zalecenie Sharp)', 'CL21B104K
 part('U1', 'Memory_NVRAM:MB85RS2MT', 'CY15B104QN-50SXI', 'Package_SO:SOIC-8_5.3x5.3mm_P1.27mm',
      {1: 'FRAM_CS_U1', 2: 'SPI_MISO', 3: '+3V3', 4: 'GND', 5: 'SPI_MOSI', 6: 'SPI_SCK', 7: '+3V3', 8: '+3V3'},
      mpn='CY15B104QN-50SXI', manufacturer='Infineon', spec='FRAM 4 Mbit SPI, 1,8–3,6 V, SOIC-8 208 mil',
-     note='w projekcie Infineon CY15B104QN-50SXI (LCSC C1349451, stan 0); montowany zamiennik RAMXEED o tych samych pinach')
+     note='w projekcie Infineon CY15B104QN-50SXI (stan 0); montowany CY15B104Q-SXI o tych samych pinach, 2,0–3,6 V '
+          '(MB85RS4MT 2026-11-29 też bez stanu)')
 part('U3', 'WICI:TPS3840PH', 'TPS3840PH27', 'Package_TO_SOT_SMD:SOT-23-5',
      {1: 'FRAM_GUARD', 2: '+3V3', 3: 'GND'}, mpn='TPS3840PH27DBVR', manufacturer='Texas Instruments',
      spec='nadzorca napięcia 2,7 V, wyjście aktywne stanem wysokim, SOT-23-5', note='ochrona CS FRAM jak w v1.1')
@@ -470,12 +471,19 @@ part('U6', 'WICI:LTC2955-1', 'LTC2955ITS8-1', 'Package_TO_SOT_SMD:TSOT-23-8',
 #   (R85 || (R49 + R50)), as -2 did with its 0.45-1.35 MOhm, against the 1.1 V minimum threshold of BSS84AK;
 # - U6 below its undervoltage lockout (VCTL < 1.0-1.3 V): EN is not driven, R86 holds the gate of Q13 low. R86 costs
 #   0.3-0.43 uA of the 1.2 uA minimum EN current only while on, nothing while off.
+# - R87 (470 kOhm from +3V3, about 7 uA) holds EN high while the station runs: the 1.2 uA source alone would leave
+#   about 0.8 uA of margin against leakage on PWR_EN (condensation or flux residue of about 5 MOhm would turn the
+#   station off with no INT and no save). The data sheet allows a pull-up of EN to any voltage below 36 V that
+#   sources less than 1 mA (p. 14). +3V3 exists only while the station is on, so R87 costs nothing while off;
+#   at turn-off U6 pulls EN low (>= 1 mA) against it.
 part('Q13', 'Transistor_FET:BSS138', 'BSS138', SOT23, {1: 'PWR_EN', 2: 'GND', 3: 'PWR_ENB'},
      mpn='BSS138LT1G', manufacturer='onsemi', spec='N-MOSFET 50 V, IDSS ≤0,5 µA, SOT-23',
      note='inwerter EN U6 (LTC2955-1) na EN̄: włączona stacja ściąga PWR_ENB do masy', lcsc='C82045')
 res('R85', '1M', 'VCTL', 'PWR_ENB', 'PWR_ENB wysoki przy wyłączonej stacji (zamiast 900 kΩ w LTC2955-2) mimo upływu Q13',
     'RC0805FR-071ML')
 res('R86', '10M', 'PWR_EN', 'GND', 'bramka Q13 niska, gdy U6 bez zasilania (VCTL poniżej UVLO)', 'RC0805FR-0710ML')
+res('R87', '470k', '+3V3', 'PWR_EN', 'EN wysoki przy pracy mimo upływu na PWR_EN (samo źródło 1,2 µA w U6 to za mało)',
+    'RC0805FR-07470KL')
 # Automatic start from 12 V (elektronika.md, "Stany zasilania 12 V"): a rising edge on ON (0.76-0.84 V)
 # turns the station on; in TS8 the falling edge does nothing, and a steady high ON does not restart it
 # after a manual off. D13 (BAS116H) in series blocks the reversed input, so ON stays at about 0 V (leakage

@@ -231,7 +231,7 @@ REGIONS = [
     # Parts of the 12 V side stand WIDE_GAP apart (list WIDE), so a track or a via passes between them with the
     # high-voltage spacing.
     ('T', 137, 21, 172, 50, (152, 36), ['C37', 'R71', 'C53', 'D8', 'D9', 'R47', 'R48', 'D16', 'Q11', 'R72', 'Q8',
-                                        'R49', 'R50', 'R85', 'R86', 'D12', 'R78']),
+                                        'R49', 'R50', 'R85', 'R86', 'R87', 'D12', 'R78']),
     ('T', 137, 21, 172, 50, (142, 46), ['Q9', 'R51', 'Q10', 'R53', 'R54', 'D14', 'R55']),
     # UV divider with its switch and the divider of the automatic start, right of the EN3 notch under the OK hole;
     # the fused 12 V passes below them on L4.
