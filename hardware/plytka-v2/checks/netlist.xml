@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>cad/plytka-v2.kicad_sch</source>
-    <date>2026-11-29T10:21:19</date>
+    <date>2026-11-29T18:21:41</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -2055,14 +2055,14 @@
         <unit name="A">
           <pins>
             <pin num="SH"/>
-            <pin num="B1"/>
-            <pin num="B12"/>
             <pin num="A1"/>
             <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B12"/>
+            <pin num="A4"/>
             <pin num="A9"/>
             <pin num="B4"/>
             <pin num="B9"/>
-            <pin num="A4"/>
             <pin num="A5"/>
             <pin num="B5"/>
             <pin num="A7"/>
