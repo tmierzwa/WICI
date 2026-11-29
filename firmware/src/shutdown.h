@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Wyłączanie stacji przez sterownik wyłącznika LTC2955-2 na płytce v2 (docs/spec/elektronika.md, „sterownik
+// Wyłączanie stacji przez sterownik wyłącznika LTC2955 na płytce v2 (docs/spec/elektronika.md, „sterownik
 // wyłącznika”; hardware/r02/zasilanie.md, „Przerwanie i KILL”). Tu są tylko reguły; piny, zapis i ekran obsługuje
 // main.cpp.
 //

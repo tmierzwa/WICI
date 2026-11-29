@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>cad/plytka-v2.kicad_sch</source>
-    <date>2026-11-10T00:23:49</date>
+    <date>2026-11-29T19:06:49</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -12,7 +12,7 @@
         <date>2026-10-31</date>
         <source>plytka-v2.kicad_sch</source>
         <comment number="1" value="ESP32-S3-DevKitC-1 v1.1 przez piny 3V3, Wio SX1262 na listwach, USB-C bez VBUS."/>
-        <comment number="2" value="Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-2, LTC3115-1."/>
+        <comment number="2" value="Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-1, LTC3115-1."/>
         <comment number="3" value="Generowane z tools/design.py; nie edytować ręcznie. Nie zamawiać: schemat wstępny."/>
         <comment number="4" value=""/>
         <comment number="5" value=""/>
@@ -57,14 +57,14 @@
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21A106KAYNNNG</field>
+        <field name="MPN">CL21A106KAYNNNE</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21A106KAYNNNG"/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -84,15 +84,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -112,15 +112,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -141,14 +141,14 @@
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21A106KAYNNNG</field>
+        <field name="MPN">CL21A106KAYNNNE</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21A106KAYNNNG"/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -168,15 +168,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -196,15 +196,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -225,14 +225,14 @@
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21A106KAYNNNG</field>
+        <field name="MPN">CL21A106KAYNNNE</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21A106KAYNNNG"/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -253,14 +253,14 @@
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21A106KAYNNNG</field>
+        <field name="MPN">CL21A106KAYNNNE</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21A106KAYNNNG"/>
+      <property name="MPN" value="CL21A106KAYNNNE"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -308,15 +308,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -336,15 +336,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -364,15 +364,15 @@
       <value>100u</value>
       <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
       <fields>
-        <field name="Manufacturer">Taiyo Yuden</field>
-        <field name="MPN">LMK325ABJ107MM-P</field>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL32A107MQVNNNE</field>
         <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Taiyo Yuden"/>
-      <property name="MPN" value="LMK325ABJ107MM-P"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL32A107MQVNNNE"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -420,15 +420,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -448,15 +448,15 @@
       <value>27n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B273KBANNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB273</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B273KBANNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB273"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -476,15 +476,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -504,15 +504,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -560,15 +560,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -603,6 +603,62 @@
       <property name="ki_fp_filters" value="C_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>130c4965-7896-502d-8a24-1717d3c7356e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C38">
+      <value>100n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL21B104KCFNNNE</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL21B104KCFNNNE"/>
+      <property name="Sheetname" value="plytka-v2"/>
+      <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa2105a1-a38f-5264-8b98-1a5aadb10251</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C39">
+      <value>10n</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">Samsung Electro-Mechanics</field>
+        <field name="MPN">CL21B103KBANNNC</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
+      <property name="MPN" value="CL21B103KBANNNC"/>
+      <property name="Sheetname" value="plytka-v2"/>
+      <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de0e51ad-d07f-5945-9a22-7f6d1e2b5d22</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -728,15 +784,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -756,15 +812,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -784,15 +840,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -809,18 +865,18 @@
       </units>
     </comp>
     <comp ref="C47">
-      <value>10u</value>
+      <value>22u</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21A106KAYNNNE</field>
+        <field name="MPN">CL21A226MAQNNNE</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21A106KAYNNNE"/>
+      <property name="MPN" value="CL21A226MAQNNNE"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -840,15 +896,15 @@
       <value>82p</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21C820JBANNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805JRNPO9BN820</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21C820JBANNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805JRNPO9BN820"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -868,15 +924,15 @@
       <value>3n9</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B392KBANNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB392</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B392KBANNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB392"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -896,15 +952,15 @@
       <value>100u 25V</value>
       <footprint>Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</footprint>
       <fields>
-        <field name="Manufacturer"/>
-        <field name="MPN"/>
+        <field name="Manufacturer">SamYoung</field>
+        <field name="MPN">PXB 25V100 8*11.5</field>
         <field name="Footprint">Capacitor_THT:CP_Radial_D8.0mm_P3.50mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C_Polarized" description="Polarized capacitor"/>
-      <property name="Manufacturer" value=""/>
-      <property name="MPN" value=""/>
+      <property name="Manufacturer" value="SamYoung"/>
+      <property name="MPN" value="PXB 25V100 8*11.5"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -924,15 +980,15 @@
       <value>82p</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21C820JBANNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805JRNPO9BN820</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21C820JBANNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805JRNPO9BN820"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -953,14 +1009,14 @@
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
         <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B102KBANNNC</field>
+        <field name="MPN">CL21B102KBCNNNC</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
       <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B102KBANNNC"/>
+      <property name="MPN" value="CL21B102KBCNNNC"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1008,15 +1064,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1036,15 +1092,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1064,15 +1120,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1092,15 +1148,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1120,15 +1176,15 @@
       <value>100n</value>
       <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Samsung Electro-Mechanics</field>
-        <field name="MPN">CL21B104KBCNNNC</field>
+        <field name="Manufacturer">Yageo</field>
+        <field name="MPN">CC0805KRX7R9BB104</field>
         <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="Manufacturer" value="Samsung Electro-Mechanics"/>
-      <property name="MPN" value="CL21B104KBCNNNC"/>
+      <property name="Manufacturer" value="Yageo"/>
+      <property name="MPN" value="CC0805KRX7R9BB104"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1204,15 +1260,15 @@
       <value>1N4148W</value>
       <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Manufacturer">Diodes Incorporated</field>
-        <field name="MPN">1N4148W-7-F</field>
+        <field name="Manufacturer">ST (Semtech)</field>
+        <field name="MPN">1N4148W</field>
         <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="D" description="Diode"/>
-      <property name="Manufacturer" value="Diodes Incorporated"/>
-      <property name="MPN" value="1N4148W-7-F"/>
+      <property name="Manufacturer" value="ST (Semtech)"/>
+      <property name="MPN" value="1N4148W"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="diode"/>
@@ -1401,15 +1457,15 @@
       <value>BZT52C33</value>
       <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Manufacturer">Diodes Incorporated</field>
-        <field name="MPN">BZT52C33-7-F</field>
+        <field name="Manufacturer">Hongjiacheng</field>
+        <field name="MPN">BZT52C33</field>
         <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="D_Zener" description="Zener diode"/>
-      <property name="Manufacturer" value="Diodes Incorporated"/>
-      <property name="MPN" value="BZT52C33-7-F"/>
+      <property name="Manufacturer" value="Hongjiacheng"/>
+      <property name="MPN" value="BZT52C33"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="diode"/>
@@ -1570,15 +1626,15 @@
       <value>BZT52C5V1</value>
       <footprint>Diode_SMD:D_SOD-123</footprint>
       <fields>
-        <field name="Manufacturer">Diodes Incorporated</field>
-        <field name="MPN">BZT52C5V1-7-F</field>
+        <field name="Manufacturer">Hongjiacheng</field>
+        <field name="MPN">BZT52C5V1</field>
         <field name="Footprint">Diode_SMD:D_SOD-123</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="D_Zener" description="Zener diode"/>
-      <property name="Manufacturer" value="Diodes Incorporated"/>
-      <property name="MPN" value="BZT52C5V1-7-F"/>
+      <property name="Manufacturer" value="Hongjiacheng"/>
+      <property name="MPN" value="BZT52C5V1"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="diode"/>
@@ -1669,6 +1725,64 @@
       <property name="ki_fp_filters" value="Texas*DPY0002A*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>9a4df7cd-9ff3-57b0-b18e-4b6253a92d4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D20">
+      <value>SMBJ33CA</value>
+      <footprint>Diode_SMD:D_SMB</footprint>
+      <fields>
+        <field name="Manufacturer">Hongjiacheng (R+O)</field>
+        <field name="MPN">SMBJ33CA</field>
+        <field name="Footprint">Diode_SMD:D_SMB</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D_TVS" description="Bidirectional transient-voltage-suppression diode"/>
+      <property name="Manufacturer" value="Hongjiacheng (R+O)"/>
+      <property name="MPN" value="SMBJ33CA"/>
+      <property name="Sheetname" value="plytka-v2"/>
+      <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a616300-623a-516a-8d63-479d24c5f757</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D21">
+      <value>BAS116H</value>
+      <footprint>Diode_SMD:D_SOD-123F</footprint>
+      <fields>
+        <field name="Manufacturer">Nexperia</field>
+        <field name="MPN">BAS116H,115</field>
+        <field name="Footprint">Diode_SMD:D_SOD-123F</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="D" description="Diode"/>
+      <property name="Manufacturer" value="Nexperia"/>
+      <property name="MPN" value="BAS116H,115"/>
+      <property name="Sheetname" value="plytka-v2"/>
+      <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
+      <property name="ki_keywords" value="diode"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8567fec3-cb55-5183-a58d-b363511777ea</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -1993,15 +2107,15 @@
       <value>DEVKITC J1</value>
       <footprint>Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical</footprint>
       <fields>
-        <field name="Manufacturer">Sullins</field>
-        <field name="MPN">PPTC221LFBN-RC</field>
+        <field name="Manufacturer">Hong Cheng</field>
+        <field name="MPN">HC-PM254-8.5H-1x22PZ</field>
         <field name="Footprint">Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Connector_Generic" part="Conn_01x22" description="Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="Sullins"/>
-      <property name="MPN" value="PPTC221LFBN-RC"/>
+      <property name="Manufacturer" value="Hong Cheng"/>
+      <property name="MPN" value="HC-PM254-8.5H-1x22PZ"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -2041,15 +2155,15 @@
       <value>DEVKITC J3</value>
       <footprint>Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical</footprint>
       <fields>
-        <field name="Manufacturer">Sullins</field>
-        <field name="MPN">PPTC221LFBN-RC</field>
+        <field name="Manufacturer">Hong Cheng</field>
+        <field name="MPN">HC-PM254-8.5H-1x22PZ</field>
         <field name="Footprint">Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Connector_Generic" part="Conn_01x22" description="Generic connector, single row, 01x22, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="Sullins"/>
-      <property name="MPN" value="PPTC221LFBN-RC"/>
+      <property name="Manufacturer" value="Hong Cheng"/>
+      <property name="MPN" value="HC-PM254-8.5H-1x22PZ"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -2126,15 +2240,15 @@
       <value>WIO J1</value>
       <footprint>Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical</footprint>
       <fields>
-        <field name="Manufacturer">Sullins</field>
-        <field name="MPN">PPTC071LFBN-RC</field>
+        <field name="Manufacturer">hanxia</field>
+        <field name="MPN">HX PM2.54-1x7P ZC-Y</field>
         <field name="Footprint">Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Connector_Generic" part="Conn_01x07" description="Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="Sullins"/>
-      <property name="MPN" value="PPTC071LFBN-RC"/>
+      <property name="Manufacturer" value="hanxia"/>
+      <property name="MPN" value="HX PM2.54-1x7P ZC-Y"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -2159,15 +2273,15 @@
       <value>WIO J2</value>
       <footprint>Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical</footprint>
       <fields>
-        <field name="Manufacturer">Sullins</field>
-        <field name="MPN">PPTC071LFBN-RC</field>
+        <field name="Manufacturer">hanxia</field>
+        <field name="MPN">HX PM2.54-1x7P ZC-Y</field>
         <field name="Footprint">Connector_PinSocket_2.54mm:PinSocket_1x07_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Connector_Generic" part="Conn_01x07" description="Generic connector, single row, 01x07, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
-      <property name="Manufacturer" value="Sullins"/>
-      <property name="MPN" value="PPTC071LFBN-RC"/>
+      <property name="Manufacturer" value="hanxia"/>
+      <property name="MPN" value="HX PM2.54-1x7P ZC-Y"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -2335,15 +2449,15 @@
       <value>MMBT3904</value>
       <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
       <fields>
-        <field name="Manufacturer">onsemi</field>
-        <field name="MPN">MMBT3904LT1G</field>
+        <field name="Manufacturer">Jiangsu Changjing</field>
+        <field name="MPN">MMBT3904</field>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Transistor_BJT" part="MMBT3904" description="0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"/>
-      <property name="Manufacturer" value="onsemi"/>
-      <property name="MPN" value="MMBT3904LT1G"/>
+      <property name="Manufacturer" value="Jiangsu Changjing"/>
+      <property name="MPN" value="MMBT3904"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="NPN Transistor"/>
@@ -2685,19 +2799,48 @@
         </unit>
       </units>
     </comp>
+    <comp ref="Q13">
+      <value>BSS138</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        <field name="Manufacturer">onsemi</field>
+        <field name="MPN">BSS138LT1G</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Transistor_FET" part="BSS138" description="50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"/>
+      <property name="Manufacturer" value="onsemi"/>
+      <property name="MPN" value="BSS138LT1G"/>
+      <property name="Sheetname" value="plytka-v2"/>
+      <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
+      <property name="ki_keywords" value="N-Channel MOSFET"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9d28bea7-4019-5675-8da8-6f202572d471</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="R1">
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2717,15 +2860,15 @@
       <value>22R</value>
       <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC1206FR-0722RL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">1206W4F220JT5E</field>
         <field name="Footprint">Resistor_SMD:R_1206_3216Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC1206FR-0722RL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="1206W4F220JT5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2745,15 +2888,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2773,15 +2916,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2801,15 +2944,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2829,15 +2972,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2857,15 +3000,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2885,15 +3028,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2913,15 +3056,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2941,15 +3084,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2969,15 +3112,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2997,15 +3140,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3025,15 +3168,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3053,15 +3196,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3081,15 +3224,15 @@
       <value>33R</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0733RL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F330JT5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0733RL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F330JT5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3109,15 +3252,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3137,15 +3280,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3165,15 +3308,15 @@
       <value>1M</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071ML</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1004T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071ML"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1004T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3193,15 +3336,15 @@
       <value>309k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07309KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F3093T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07309KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F3093T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3277,15 +3420,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3305,15 +3448,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3333,15 +3476,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3361,15 +3504,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3389,15 +3532,15 @@
       <value>1M</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071ML</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1004T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071ML"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1004T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3417,15 +3560,15 @@
       <value>221k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RT0805BRD07221KL</field>
+        <field name="Manufacturer">Viking Tech</field>
+        <field name="MPN">AR05BTCW2213</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RT0805BRD07221KL"/>
+      <property name="Manufacturer" value="Viking Tech"/>
+      <property name="MPN" value="AR05BTCW2213"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3529,15 +3672,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3557,15 +3700,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3585,15 +3728,15 @@
       <value>39k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RT0805BRD0739KL</field>
+        <field name="Manufacturer">Viking Tech</field>
+        <field name="MPN">ARG05BTC3902</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RT0805BRD0739KL"/>
+      <property name="Manufacturer" value="Viking Tech"/>
+      <property name="MPN" value="ARG05BTC3902"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3669,15 +3812,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3697,15 +3840,15 @@
       <value>470k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07470KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F4703T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07470KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F4703T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3722,18 +3865,18 @@
       </units>
     </comp>
     <comp ref="R49">
-      <value>1M</value>
+      <value>470k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071ML</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F4703T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071ML"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F4703T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3750,18 +3893,18 @@
       </units>
     </comp>
     <comp ref="R50">
-      <value>100k</value>
+      <value>47k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F4702T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F4702T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3781,15 +3924,15 @@
       <value>220k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07220KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2203T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07220KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2203T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3809,15 +3952,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3837,15 +3980,15 @@
       <value>1M</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071ML</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1004T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071ML"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1004T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3865,15 +4008,15 @@
       <value>220k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07220KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2203T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07220KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2203T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3921,15 +4064,15 @@
       <value>1M</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071ML</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1004T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071ML"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1004T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3949,15 +4092,15 @@
       <value>432k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07432KL</field>
+        <field name="Manufacturer">Viking Tech</field>
+        <field name="MPN">ARG05FTC4323N</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07432KL"/>
+      <property name="Manufacturer" value="Viking Tech"/>
+      <property name="MPN" value="ARG05FTC4323N"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3977,15 +4120,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4005,15 +4148,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4033,15 +4176,15 @@
       <value>5k1</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-075K1L</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F5101T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-075K1L"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F5101T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4061,15 +4204,15 @@
       <value>5k1</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-075K1L</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F5101T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-075K1L"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F5101T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4089,15 +4232,15 @@
       <value>20k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0720KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0720KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4117,15 +4260,15 @@
       <value>20k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0720KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F2002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0720KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F2002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4201,15 +4344,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4229,15 +4372,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4257,15 +4400,15 @@
       <value>1M</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071ML</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1004T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071ML"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1004T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4285,15 +4428,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4313,15 +4456,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4341,15 +4484,15 @@
       <value>10k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-0710KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1002T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-0710KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1002T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4369,15 +4512,15 @@
       <value>100k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-07100KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1003T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-07100KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1003T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4397,15 +4540,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4425,15 +4568,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4453,15 +4596,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4481,15 +4624,15 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -4509,21 +4652,77 @@
       <value>1k</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
       <fields>
-        <field name="Manufacturer">Yageo</field>
-        <field name="MPN">RC0805FR-071KL</field>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1001T5E</field>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer" value="Yageo"/>
-      <property name="MPN" value="RC0805FR-071KL"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1001T5E"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/" tstamps="/"/>
       <tstamps>12d64e94-ddb6-5e21-9f8a-4b4ed862be60</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R86">
+      <value>10M</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F1005T5E</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F1005T5E"/>
+      <property name="Sheetname" value="plytka-v2"/>
+      <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d9d9f85-0e2b-5689-b4fe-cd6b73b83215</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R87">
+      <value>470k</value>
+      <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
+      <fields>
+        <field name="Manufacturer">UNI-ROYAL</field>
+        <field name="MPN">0805W8F4703T5E</field>
+        <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer" value="UNI-ROYAL"/>
+      <property name="MPN" value="0805W8F4703T5E"/>
+      <property name="Sheetname" value="plytka-v2"/>
+      <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4d0a9e2-4c6a-5138-b2bd-46470b864d30</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4561,18 +4760,18 @@
       </units>
     </comp>
     <comp ref="U1">
-      <value>CY15B104QN-50SXI</value>
+      <value>CY15B104Q-SXI</value>
       <footprint>Package_SO:SOIC-8_5.3x5.3mm_P1.27mm</footprint>
       <fields>
         <field name="Manufacturer">Infineon</field>
-        <field name="MPN">CY15B104QN-50SXI</field>
+        <field name="MPN">CY15B104Q-SXI</field>
         <field name="Footprint">Package_SO:SOIC-8_5.3x5.3mm_P1.27mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="Memory_NVRAM" part="MB85RS2MT" description="FeRAM memory with SPI interface, 2Mbit (256K x 8), 1.8V to 3.6V supply, DIP-8 / SOIC-8 (SOP-8, 208 mil)"/>
       <property name="Manufacturer" value="Infineon"/>
-      <property name="MPN" value="CY15B104QN-50SXI"/>
+      <property name="MPN" value="CY15B104Q-SXI"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <property name="ki_keywords" value="FRAM Ferroelectric-RAM 3.3V 2-Mbit MB85RS2MTPH MB85RS2MTPF Fujitsu Obsolete"/>
@@ -4631,14 +4830,14 @@
       <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
       <fields>
         <field name="Manufacturer">Texas Instruments</field>
-        <field name="MPN">TPS3840PH27DBVR</field>
+        <field name="MPN">TPS3840PH27DBVRQ1</field>
         <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="WICI" part="TPS3840PH" description="Supervisor, push-pull active-high RESET, SOT-23-5"/>
       <property name="Manufacturer" value="Texas Instruments"/>
-      <property name="MPN" value="TPS3840PH27DBVR"/>
+      <property name="MPN" value="TPS3840PH27DBVRQ1"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -4724,18 +4923,18 @@
       </units>
     </comp>
     <comp ref="U6">
-      <value>LTC2955ITS8-2</value>
+      <value>LTC2955ITS8-1</value>
       <footprint>Package_TO_SOT_SMD:TSOT-23-8</footprint>
       <fields>
         <field name="Manufacturer">Analog Devices</field>
-        <field name="MPN">LTC2955ITS8-2#TRPBF</field>
+        <field name="MPN">LTC2955ITS8-1#TRMPBF</field>
         <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-8</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="WICI" part="LTC2955-2" description="Pushbutton on/off controller, active-low enable, TSOT-23-8"/>
+      <libsource lib="WICI" part="LTC2955-1" description="Pushbutton on/off controller, active-high enable, TSOT-23-8"/>
       <property name="Manufacturer" value="Analog Devices"/>
-      <property name="MPN" value="LTC2955ITS8-2#TRPBF"/>
+      <property name="MPN" value="LTC2955ITS8-1#TRMPBF"/>
       <property name="Sheetname" value="plytka-v2"/>
       <property name="Sheetfile" value="plytka-v2.kicad_sch"/>
       <sheetpath names="/" tstamps="/"/>
@@ -5508,14 +5707,14 @@
         <pin num="13" name="RTN" type="passive"/>
       </pins>
     </libpart>
-    <libpart lib="WICI" part="LTC2955-2">
-      <description>Pushbutton on/off controller, active-low enable, TSOT-23-8</description>
+    <libpart lib="WICI" part="LTC2955-1">
+      <description>Pushbutton on/off controller, active-high enable, TSOT-23-8</description>
       <fields>
         <field name="Reference">U</field>
-        <field name="Value">LTC2955-2</field>
+        <field name="Value">LTC2955-1</field>
         <field name="Footprint">Package_TO_SOT_SMD:TSOT-23-8</field>
         <field name="Datasheet"/>
-        <field name="Description">Pushbutton on/off controller, active-low enable, TSOT-23-8</field>
+        <field name="Description">Pushbutton on/off controller, active-high enable, TSOT-23-8</field>
       </fields>
       <pins>
         <pin num="1" name="ON" type="input"/>
@@ -5524,7 +5723,7 @@
         <pin num="4" name="GND" type="power_in"/>
         <pin num="5" name="PB" type="input"/>
         <pin num="6" name="VIN" type="power_in"/>
-        <pin num="7" name="~{EN}" type="output"/>
+        <pin num="7" name="EN" type="output"/>
         <pin num="8" name="INT" type="output"/>
       </pins>
     </libpart>
@@ -5653,6 +5852,7 @@
       <node ref="C43" pin="1" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="D11" pin="2" pinfunction="K_2" pintype="passive"/>
+      <node ref="D21" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D6" pin="2" pinfunction="K_2" pintype="passive"/>
       <node ref="J5" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -5839,20 +6039,24 @@
       <node ref="Q7" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R43" pin="1" pintype="passive"/>
     </net>
-    <net code="32" name="/FRAM_CS" class="Default">
+    <net code="32" name="/EN_PU" class="Default">
+      <node ref="D21" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="R87" pin="1" pintype="passive"/>
+    </net>
+    <net code="33" name="/FRAM_CS" class="Default">
       <node ref="J5" pin="12" pinfunction="Pin_12_12" pintype="passive"/>
       <node ref="R20" pin="2" pintype="passive"/>
       <node ref="U4" pin="1" pintype="input"/>
     </net>
-    <net code="33" name="/FRAM_CS_U1" class="Default">
+    <net code="34" name="/FRAM_CS_U1" class="Default">
       <node ref="U1" pin="1" pinfunction="~{CS}_1" pintype="input"/>
       <node ref="U4" pin="4" pintype="output"/>
     </net>
-    <net code="34" name="/FRAM_GUARD" class="Default">
+    <net code="35" name="/FRAM_GUARD" class="Default">
       <node ref="U3" pin="1" pinfunction="RESET_1" pintype="output"/>
       <node ref="U4" pin="2" pintype="input"/>
     </net>
-    <net code="35" name="/GND" class="Default">
+    <net code="36" name="/GND" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
       <node ref="C12" pin="2" pintype="passive"/>
@@ -5866,6 +6070,8 @@
       <node ref="C35" pin="2" pintype="passive"/>
       <node ref="C36" pin="2" pintype="passive"/>
       <node ref="C37" pin="2" pintype="passive"/>
+      <node ref="C38" pin="2" pintype="passive"/>
+      <node ref="C39" pin="2" pintype="passive"/>
       <node ref="C4" pin="2" pintype="passive"/>
       <node ref="C40" pin="2" pintype="passive"/>
       <node ref="C41" pin="2" pintype="passive"/>
@@ -5895,6 +6101,7 @@
       <node ref="D17" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="D18" pin="2" pinfunction="GND_2" pintype="power_in"/>
       <node ref="D19" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="D20" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="D4" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="D6" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -5919,6 +6126,7 @@
       <node ref="Q10" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="Q11" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="Q12" pin="2" pinfunction="S_2" pintype="passive"/>
+      <node ref="Q13" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="Q5" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="Q7" pin="2" pinfunction="S_2" pintype="passive"/>
       <node ref="R12" pin="2" pintype="passive"/>
@@ -5943,6 +6151,7 @@
       <node ref="R72" pin="2" pintype="passive"/>
       <node ref="R74" pin="2" pintype="passive"/>
       <node ref="R78" pin="2" pintype="passive"/>
+      <node ref="R86" pin="2" pintype="passive"/>
       <node ref="SW6" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="U1" pin="4" pinfunction="GND_4" pintype="power_in"/>
       <node ref="U2" pin="2" pinfunction="GND_2" pintype="power_in"/>
@@ -5960,261 +6169,270 @@
       <node ref="U8" pin="2" pinfunction="GND_2" pintype="passive"/>
       <node ref="U9" pin="2" pinfunction="GND_2" pintype="passive"/>
     </net>
-    <net code="36" name="/KILL_MCU" class="Default">
+    <net code="37" name="/KILL_MCU" class="Default">
       <node ref="J6" pin="17" pinfunction="Pin_17_17" pintype="passive"/>
       <node ref="Q11" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R72" pin="1" pintype="passive"/>
     </net>
-    <net code="37" name="/LCD_CS" class="Default">
+    <net code="38" name="/LCD_CS" class="Default">
       <node ref="J5" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="J7" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="R13" pin="1" pintype="passive"/>
     </net>
-    <net code="38" name="/LCD_DISP" class="Default">
+    <net code="39" name="/LCD_DISP" class="Default">
       <node ref="C7" pin="1" pintype="passive"/>
       <node ref="J5" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
       <node ref="J7" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="R19" pin="1" pintype="passive"/>
     </net>
-    <net code="39" name="/LCD_EXTCOMIN" class="Default">
+    <net code="40" name="/LCD_EXTCOMIN" class="Default">
       <node ref="J5" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
       <node ref="J7" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
     </net>
-    <net code="40" name="/LED_A" class="Default">
+    <net code="41" name="/LED_A" class="Default">
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R1" pin="2" pintype="passive"/>
     </net>
-    <net code="41" name="/LED_ALARM" class="Default">
+    <net code="42" name="/LED_ALARM" class="Default">
       <node ref="J5" pin="11" pinfunction="Pin_11_11" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
     </net>
-    <net code="42" name="/ON" class="Default">
+    <net code="43" name="/ON" class="Default">
       <node ref="Q8" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R35" pin="1" pintype="passive"/>
       <node ref="R53" pin="1" pintype="passive"/>
       <node ref="R78" pin="1" pintype="passive"/>
     </net>
-    <net code="43" name="/ON_DIV" class="Default">
+    <net code="44" name="/ON_DIV" class="Default">
       <node ref="D13" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R70" pin="1" pintype="passive"/>
     </net>
-    <net code="44" name="/PWM_SYNC" class="Default">
+    <net code="45" name="/PWM_SYNC" class="Default">
       <node ref="J6" pin="15" pinfunction="Pin_15_15" pintype="passive"/>
       <node ref="R63" pin="1" pintype="passive"/>
       <node ref="U7" pin="19" pinfunction="PWM/SYNC_19" pintype="input"/>
     </net>
-    <net code="45" name="/PWR_ENB" class="Default">
-      <node ref="R50" pin="2" pintype="passive"/>
-      <node ref="U6" pin="7" pinfunction="~{EN}_7" pintype="output"/>
+    <net code="46" name="/PWR_EN" class="Default">
+      <node ref="Q13" pin="1" pinfunction="G_1" pintype="input"/>
+      <node ref="R86" pin="1" pintype="passive"/>
+      <node ref="R87" pin="2" pintype="passive"/>
+      <node ref="U6" pin="7" pinfunction="EN_7" pintype="output"/>
     </net>
-    <net code="46" name="/PWR_INT" class="Default">
+    <net code="47" name="/PWR_ENB" class="Default">
+      <node ref="Q13" pin="3" pinfunction="D_3" pintype="passive"/>
+      <node ref="R50" pin="2" pintype="passive"/>
+    </net>
+    <net code="48" name="/PWR_INT" class="Default">
       <node ref="J6" pin="16" pinfunction="Pin_16_16" pintype="passive"/>
       <node ref="R47" pin="2" pintype="passive"/>
       <node ref="U6" pin="8" pinfunction="INT_8" pintype="output"/>
     </net>
-    <net code="47" name="/PWR_KILL" class="Default">
+    <net code="49" name="/PWR_KILL" class="Default">
       <node ref="D16" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="Q11" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R48" pin="2" pintype="passive"/>
       <node ref="U6" pin="2" pinfunction="KILL_2" pintype="input"/>
     </net>
-    <net code="48" name="/PWR_ON" class="Default">
+    <net code="50" name="/PWR_ON" class="Default">
       <node ref="C53" pin="1" pintype="passive"/>
       <node ref="R70" pin="2" pintype="passive"/>
       <node ref="R71" pin="1" pintype="passive"/>
       <node ref="U6" pin="1" pinfunction="ON_1" pintype="input"/>
     </net>
-    <net code="49" name="/PWR_PB" class="Default">
+    <net code="51" name="/PWR_PB" class="Default">
       <node ref="C65" pin="1" pintype="passive"/>
       <node ref="R84" pin="2" pintype="passive"/>
       <node ref="U6" pin="5" pinfunction="PB_5" pintype="input"/>
     </net>
-    <net code="50" name="/PWR_PB_IN" class="Default">
+    <net code="52" name="/PWR_PB_IN" class="Default">
       <node ref="D18" pin="1" pinfunction="I/O_1" pintype="passive"/>
       <node ref="J3" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R84" pin="1" pintype="passive"/>
     </net>
-    <net code="51" name="/PWR_TMR" class="Default">
+    <net code="53" name="/PWR_TMR" class="Default">
       <node ref="C37" pin="1" pintype="passive"/>
       <node ref="U6" pin="3" pinfunction="TMR_3" pintype="passive"/>
     </net>
-    <net code="52" name="/Q1_B" class="Default">
+    <net code="54" name="/Q1_B" class="Default">
       <node ref="Q1" pin="1" pinfunction="B_1" pintype="input"/>
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
     </net>
-    <net code="53" name="/Q4_G" class="Default">
+    <net code="55" name="/Q4_G" class="Default">
       <node ref="D5" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="Q4" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R33" pin="2" pintype="passive"/>
       <node ref="R34" pin="1" pintype="passive"/>
     </net>
-    <net code="54" name="/Q5_D" class="Default">
+    <net code="56" name="/Q5_D" class="Default">
       <node ref="Q5" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R34" pin="2" pintype="passive"/>
     </net>
-    <net code="55" name="/Q5_G" class="Default">
+    <net code="57" name="/Q5_G" class="Default">
       <node ref="D15" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="Q5" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R35" pin="2" pintype="passive"/>
       <node ref="R36" pin="1" pintype="passive"/>
     </net>
-    <net code="56" name="/Q6_G" class="Default">
+    <net code="58" name="/Q6_G" class="Default">
       <node ref="Q6" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="Q7" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R41" pin="2" pintype="passive"/>
     </net>
-    <net code="57" name="/Q8_G" class="Default">
+    <net code="59" name="/Q8_G" class="Default">
       <node ref="D12" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="Q8" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R49" pin="2" pintype="passive"/>
       <node ref="R50" pin="1" pintype="passive"/>
     </net>
-    <net code="58" name="/Q9_G" class="Default">
+    <net code="60" name="/Q9_G" class="Default">
       <node ref="Q10" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="Q9" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R51" pin="2" pintype="passive"/>
     </net>
-    <net code="59" name="/Q10_G" class="Default">
+    <net code="61" name="/Q10_G" class="Default">
       <node ref="D14" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="Q10" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R53" pin="2" pintype="passive"/>
       <node ref="R54" pin="1" pintype="passive"/>
     </net>
-    <net code="60" name="/Q12_G" class="Default">
+    <net code="62" name="/Q12_G" class="Default">
       <node ref="D17" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="Q12" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R73" pin="2" pintype="passive"/>
       <node ref="R74" pin="1" pintype="passive"/>
     </net>
-    <net code="61" name="/RF_CS" class="Default">
+    <net code="63" name="/RF_CS" class="Default">
       <node ref="J5" pin="16" pinfunction="Pin_16_16" pintype="passive"/>
       <node ref="J8" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
     </net>
-    <net code="62" name="/RF_GPIO0" class="Default">
+    <net code="64" name="/RF_GPIO0" class="Default">
       <node ref="J5" pin="20" pinfunction="Pin_20_20" pintype="passive"/>
       <node ref="J8" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="63" name="/RF_GPIO1" class="Default">
+    <net code="65" name="/RF_GPIO1" class="Default">
       <node ref="J6" pin="18" pinfunction="Pin_18_18" pintype="passive"/>
       <node ref="J8" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
-    <net code="64" name="/RF_GPIO3" class="Default">
+    <net code="66" name="/RF_GPIO3" class="Default">
       <node ref="J6" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="J8" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="R64" pin="1" pintype="passive"/>
     </net>
-    <net code="65" name="/RF_RESET" class="Default">
+    <net code="67" name="/RF_RESET" class="Default">
       <node ref="J5" pin="15" pinfunction="Pin_15_15" pintype="passive"/>
       <node ref="J8" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="R12" pin="1" pintype="passive"/>
     </net>
-    <net code="66" name="/RUN" class="Default">
+    <net code="68" name="/RUN" class="Default">
       <node ref="C52" pin="1" pintype="passive"/>
       <node ref="Q9" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R55" pin="1" pintype="passive"/>
       <node ref="U7" pin="2" pinfunction="RUN_2" pintype="input"/>
     </net>
-    <net code="67" name="/S12_CAP" class="Default">
+    <net code="69" name="/S12_CAP" class="Default">
       <node ref="C31" pin="1" pintype="passive"/>
       <node ref="U5" pin="11" pinfunction="CAP_11" pintype="passive"/>
     </net>
-    <net code="68" name="/S12_DGATE" class="Default">
+    <net code="70" name="/S12_DGATE" class="Default">
       <node ref="Q2" pin="4" pinfunction="G_4" pintype="input"/>
       <node ref="U5" pin="1" pinfunction="DGATE_1" pintype="output"/>
     </net>
-    <net code="69" name="/S12_DVDT" class="Default">
+    <net code="71" name="/S12_DVDT" class="Default">
       <node ref="C32" pin="1" pintype="passive"/>
       <node ref="R32" pin="2" pintype="passive"/>
     </net>
-    <net code="70" name="/S12_EN" class="Default">
+    <net code="72" name="/S12_EN" class="Default">
+      <node ref="C39" pin="1" pintype="passive"/>
       <node ref="R37" pin="2" pintype="passive"/>
       <node ref="R38" pin="1" pintype="passive"/>
       <node ref="U5" pin="6" pinfunction="EN/UVLO_6" pintype="input"/>
     </net>
-    <net code="71" name="/S12_HGATE" class="Default">
+    <net code="73" name="/S12_HGATE" class="Default">
       <node ref="Q3" pin="4" pinfunction="G_4" pintype="input"/>
       <node ref="R32" pin="1" pintype="passive"/>
       <node ref="U5" pin="8" pinfunction="HGATE_8" pintype="output"/>
     </net>
-    <net code="72" name="/S12_OV" class="Default">
+    <net code="74" name="/S12_OV" class="Default">
       <node ref="R30" pin="2" pintype="passive"/>
       <node ref="R31" pin="1" pintype="passive"/>
       <node ref="U5" pin="5" pinfunction="OV_5" pintype="input"/>
     </net>
-    <net code="73" name="/S12_SW" class="Default">
+    <net code="75" name="/S12_SW" class="Default">
       <node ref="R30" pin="1" pintype="passive"/>
       <node ref="U5" pin="4" pinfunction="SW_4" pintype="passive"/>
     </net>
-    <net code="74" name="/SPI_MISO" class="Default">
+    <net code="76" name="/SPI_MISO" class="Default">
       <node ref="J5" pin="19" pinfunction="Pin_19_19" pintype="passive"/>
       <node ref="J9" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="SO_2" pintype="output"/>
     </net>
-    <net code="75" name="/SPI_MOSI" class="Default">
+    <net code="77" name="/SPI_MOSI" class="Default">
       <node ref="J5" pin="17" pinfunction="Pin_17_17" pintype="passive"/>
       <node ref="J7" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J9" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U1" pin="5" pinfunction="SI_5" pintype="input"/>
     </net>
-    <net code="76" name="/SPI_SCK" class="Default">
+    <net code="78" name="/SPI_SCK" class="Default">
       <node ref="J7" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J9" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="R18" pin="2" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="SCK_6" pintype="input"/>
     </net>
-    <net code="77" name="/SPI_SCK_DEVKIT" class="Default">
+    <net code="79" name="/SPI_SCK_DEVKIT" class="Default">
       <node ref="J5" pin="18" pinfunction="Pin_18_18" pintype="passive"/>
       <node ref="R18" pin="1" pintype="passive"/>
     </net>
-    <net code="78" name="/SW_CISZA" class="Default">
+    <net code="80" name="/SW_CISZA" class="Default">
       <node ref="C64" pin="1" pintype="passive"/>
       <node ref="J6" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="R16" pin="2" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
     </net>
-    <net code="79" name="/SW_COM" class="Default">
+    <net code="81" name="/SW_COM" class="Default">
       <node ref="D19" pin="1" pinfunction="I/O_1" pintype="passive"/>
       <node ref="J11" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="R16" pin="1" pintype="passive"/>
     </net>
-    <net code="80" name="/USB_CC1" class="Default">
+    <net code="82" name="/USB_CC1" class="Default">
       <node ref="J4" pin="A5" pinfunction="CC1_A5" pintype="bidirectional"/>
       <node ref="R65" pin="1" pintype="passive"/>
     </net>
-    <net code="81" name="/USB_CC2" class="Default">
+    <net code="83" name="/USB_CC2" class="Default">
       <node ref="J4" pin="B5" pinfunction="CC2_B5" pintype="bidirectional"/>
       <node ref="R66" pin="1" pintype="passive"/>
     </net>
-    <net code="82" name="/USB_DN" class="Default">
+    <net code="84" name="/USB_DN" class="Default">
       <node ref="J4" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
       <node ref="J4" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
       <node ref="J6" pin="20" pinfunction="Pin_20_20" pintype="passive"/>
       <node ref="U8" pin="3" pinfunction="I/O2_3" pintype="passive"/>
       <node ref="U8" pin="4" pinfunction="I/O2_4" pintype="passive"/>
     </net>
-    <net code="83" name="/USB_DP" class="Default">
+    <net code="85" name="/USB_DP" class="Default">
       <node ref="J4" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
       <node ref="J4" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
       <node ref="J6" pin="19" pinfunction="Pin_19_19" pintype="passive"/>
       <node ref="U8" pin="1" pinfunction="I/O1_1" pintype="passive"/>
       <node ref="U8" pin="6" pinfunction="I/O1_6" pintype="passive"/>
     </net>
-    <net code="84" name="/USB_LAPTOP" class="Default">
+    <net code="86" name="/USB_LAPTOP" class="Default">
       <node ref="J5" pin="13" pinfunction="Pin_13_13" pintype="passive"/>
       <node ref="Q12" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R75" pin="2" pintype="passive"/>
     </net>
-    <net code="85" name="/USB_VBUS" class="Default">
+    <net code="87" name="/USB_VBUS" class="Default">
       <node ref="J4" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
       <node ref="J4" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
       <node ref="J4" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
       <node ref="J4" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
       <node ref="R73" pin="1" pintype="passive"/>
     </net>
-    <net code="86" name="/V12_F" class="Default">
+    <net code="88" name="/V12_F" class="Default">
+      <node ref="C38" pin="1" pintype="passive"/>
       <node ref="D13" pin="2" pinfunction="A_2" pintype="passive"/>
+      <node ref="D20" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="D4" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="D5" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="F1" pin="2" pintype="passive"/>
@@ -6225,13 +6443,13 @@
       <node ref="R33" pin="1" pintype="passive"/>
       <node ref="U5" pin="2" pinfunction="A_2" pintype="passive"/>
     </net>
-    <net code="87" name="/V12_FLT" class="Default">
+    <net code="89" name="/V12_FLT" class="Default">
       <node ref="C35" pin="1" pintype="passive"/>
       <node ref="D10" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D9" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R46" pin="2" pintype="passive"/>
     </net>
-    <net code="88" name="/V12_MID" class="Default">
+    <net code="90" name="/V12_MID" class="Default">
       <node ref="C30" pin="1" pintype="passive"/>
       <node ref="C31" pin="2" pintype="passive"/>
       <node ref="Q2" pin="5" pinfunction="D_5" pintype="passive"/>
@@ -6247,15 +6465,15 @@
       <node ref="U5" pin="12" pinfunction="C_12" pintype="passive"/>
       <node ref="U5" pin="3" pinfunction="VSNS_3" pintype="passive"/>
     </net>
-    <net code="89" name="/V12_SW" class="Default">
+    <net code="91" name="/V12_SW" class="Default">
       <node ref="Q4" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R37" pin="1" pintype="passive"/>
     </net>
-    <net code="90" name="/VAA_SW" class="Default">
+    <net code="92" name="/VAA_SW" class="Default">
       <node ref="Q6" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R44" pin="1" pintype="passive"/>
     </net>
-    <net code="91" name="/VCTL" class="Default">
+    <net code="93" name="/VCTL" class="Default">
       <node ref="C36" pin="1" pintype="passive"/>
       <node ref="D12" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D8" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -6265,7 +6483,7 @@
       <node ref="R49" pin="1" pintype="passive"/>
       <node ref="U6" pin="6" pinfunction="VIN_6" pintype="power_in"/>
     </net>
-    <net code="92" name="/VSYS" class="Default">
+    <net code="94" name="/VSYS" class="Default">
       <node ref="C40" pin="1" pintype="passive"/>
       <node ref="C41" pin="1" pintype="passive"/>
       <node ref="C46" pin="1" pintype="passive"/>
@@ -6280,83 +6498,83 @@
       <node ref="U7" pin="13" pinfunction="VIN_13" pintype="power_in"/>
       <node ref="U7" pin="17" pinfunction="PVIN_17" pintype="power_in"/>
     </net>
-    <net code="93" name="/V_12_ADC" class="Default">
+    <net code="95" name="/V_12_ADC" class="Default">
       <node ref="C33" pin="1" pintype="passive"/>
       <node ref="J5" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="R76" pin="2" pintype="passive"/>
     </net>
-    <net code="94" name="/V_12_DIV" class="Default">
+    <net code="96" name="/V_12_DIV" class="Default">
       <node ref="D6" pin="3" pinfunction="COM_3" pintype="passive"/>
       <node ref="R38" pin="2" pintype="passive"/>
       <node ref="R39" pin="1" pintype="passive"/>
       <node ref="R76" pin="1" pintype="passive"/>
     </net>
-    <net code="95" name="/V_AA_ADC" class="Default">
+    <net code="97" name="/V_AA_ADC" class="Default">
       <node ref="C34" pin="1" pintype="passive"/>
       <node ref="J5" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="R77" pin="2" pintype="passive"/>
     </net>
-    <net code="96" name="/V_AA_DIV" class="Default">
+    <net code="98" name="/V_AA_DIV" class="Default">
       <node ref="D11" pin="3" pinfunction="COM_3" pintype="passive"/>
       <node ref="R44" pin="2" pintype="passive"/>
       <node ref="R45" pin="1" pintype="passive"/>
       <node ref="R77" pin="1" pintype="passive"/>
     </net>
-    <net code="97" name="unconnected-(J4-SBU1-PadA8)" class="Default">
+    <net code="99" name="unconnected-(J4-SBU1-PadA8)" class="Default">
       <node ref="J4" pin="A8" pinfunction="SBU1_A8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="98" name="unconnected-(J4-SBU2-PadB8)" class="Default">
+    <net code="100" name="unconnected-(J4-SBU2-PadB8)" class="Default">
       <node ref="J4" pin="B8" pinfunction="SBU2_B8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="99" name="unconnected-(J5-Pin_3-Pad3)" class="Default">
+    <net code="101" name="unconnected-(J5-Pin_3-Pad3)" class="Default">
       <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive+no_connect"/>
     </net>
-    <net code="100" name="unconnected-(J5-Pin_21-Pad21)" class="Default">
+    <net code="102" name="unconnected-(J5-Pin_21-Pad21)" class="Default">
       <node ref="J5" pin="21" pinfunction="Pin_21_21" pintype="passive+no_connect"/>
     </net>
-    <net code="101" name="unconnected-(J6-Pin_2-Pad2)" class="Default">
+    <net code="103" name="unconnected-(J6-Pin_2-Pad2)" class="Default">
       <node ref="J6" pin="2" pinfunction="Pin_2_2" pintype="passive+no_connect"/>
     </net>
-    <net code="102" name="unconnected-(J6-Pin_3-Pad3)" class="Default">
+    <net code="104" name="unconnected-(J6-Pin_3-Pad3)" class="Default">
       <node ref="J6" pin="3" pinfunction="Pin_3_3" pintype="passive+no_connect"/>
     </net>
-    <net code="103" name="unconnected-(J6-Pin_10-Pad10)" class="Default">
+    <net code="105" name="unconnected-(J6-Pin_10-Pad10)" class="Default">
       <node ref="J6" pin="10" pinfunction="Pin_10_10" pintype="passive+no_connect"/>
     </net>
-    <net code="104" name="unconnected-(J6-Pin_11-Pad11)" class="Default">
+    <net code="106" name="unconnected-(J6-Pin_11-Pad11)" class="Default">
       <node ref="J6" pin="11" pinfunction="Pin_11_11" pintype="passive+no_connect"/>
     </net>
-    <net code="105" name="unconnected-(J6-Pin_12-Pad12)" class="Default">
+    <net code="107" name="unconnected-(J6-Pin_12-Pad12)" class="Default">
       <node ref="J6" pin="12" pinfunction="Pin_12_12" pintype="passive+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(J6-Pin_13-Pad13)" class="Default">
+    <net code="108" name="unconnected-(J6-Pin_13-Pad13)" class="Default">
       <node ref="J6" pin="13" pinfunction="Pin_13_13" pintype="passive+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(J6-Pin_14-Pad14)" class="Default">
+    <net code="109" name="unconnected-(J6-Pin_14-Pad14)" class="Default">
       <node ref="J6" pin="14" pinfunction="Pin_14_14" pintype="passive+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(J8-Pin_6-Pad6)" class="Default">
+    <net code="110" name="unconnected-(J8-Pin_6-Pad6)" class="Default">
       <node ref="J8" pin="6" pinfunction="Pin_6_6" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(J8-Pin_7-Pad7)" class="Default">
+    <net code="111" name="unconnected-(J8-Pin_7-Pad7)" class="Default">
       <node ref="J8" pin="7" pinfunction="Pin_7_7" pintype="passive+no_connect"/>
     </net>
-    <net code="110" name="unconnected-(J9-Pin_1-Pad1)" class="Default">
+    <net code="112" name="unconnected-(J9-Pin_1-Pad1)" class="Default">
       <node ref="J9" pin="1" pinfunction="Pin_1_1" pintype="passive+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(J9-Pin_7-Pad7)" class="Default">
+    <net code="113" name="unconnected-(J9-Pin_7-Pad7)" class="Default">
       <node ref="J9" pin="7" pinfunction="Pin_7_7" pintype="passive+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U3-CT-Pad5)" class="Default">
+    <net code="114" name="unconnected-(U3-CT-Pad5)" class="Default">
       <node ref="U3" pin="5" pinfunction="CT_5" pintype="passive+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U3-MR-Pad4)" class="Default">
+    <net code="115" name="unconnected-(U3-MR-Pad4)" class="Default">
       <node ref="U3" pin="4" pinfunction="MR_4" pintype="input+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U5-RTN-Pad13)" class="Default">
+    <net code="116" name="unconnected-(U5-RTN-Pad13)" class="Default">
       <node ref="U5" pin="13" pinfunction="RTN_13" pintype="passive+no_connect"/>
     </net>
-    <net code="115" name="unconnected-(U9-IO4-Pad5)" class="Default">
+    <net code="117" name="unconnected-(U9-IO4-Pad5)" class="Default">
       <node ref="U9" pin="5" pinfunction="IO4_5" pintype="passive+no_connect"/>
     </net>
   </nets>

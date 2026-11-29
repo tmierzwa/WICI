@@ -86,7 +86,7 @@ constexpr uint8_t BATTERY_DIV_EN = 46;  // J5.14; pin konfiguracji startu, R43 1
 // wymusza tryb do pomiarów.
 constexpr uint8_t CONVERTER_PWM = 45;  // J6.15; pin konfiguracji startu, R63 100 kΩ do masy (niski przy resecie)
 
-// Sterownik wyłącznika U6 (LTC2955-2): INT to otwarty dren z R47 10 kΩ do 3,3 V, niski przy naciśniętym
+// Sterownik wyłącznika U6 (LTC2955-1 z inwerterem Q13 na EN): INT to otwarty dren z R47 10 kΩ do 3,3 V, niski przy naciśniętym
 // wyłączniku (19–45 ms po naciśnięciu, do puszczenia; 2 s odmierza program, shutdown.h). KILL_MCU wysoki otwiera Q11, który ściąga KILL i wyłącza stację; R72 100 kΩ do masy trzyma Q11
 // wyłączony przy resecie i bez sterowania.
 constexpr uint8_t POWER_INT = 48;   // J6.16

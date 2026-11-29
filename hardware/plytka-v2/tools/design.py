@@ -15,13 +15,98 @@ XH2 = 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical'
 
 PARTS = []
 
+# Part in the JLC/LCSC catalogue for each design part: design MPN -> (LCSC number, manufacturer, MPN); None keeps the
+# design manufacturer and MPN. Checked in the JLC parts catalogue on 2026-11-10 (class and stock in the comments).
+# Rule: a Basic or Preferred part in stock where one has the same value, tolerance, voltage, dielectric and
+# package; otherwise the design part itself as Extended. Generic passives take the Basic part, so that a larger
+# batch does not hang on one manufacturer; the parts whose data-sheet figures the design relies on (leakage,
+# 0.1% dividers, 100 V, pulse rating) stay with the named manufacturer.
+JLC = {
+    # 0805 1% thick film, 125 mW
+    'RC0805FR-0733RL': ('C17634', 'UNI-ROYAL', '0805W8F330JT5E'),       # Basic, 1.2 M
+    'RC0805FR-0710KL': ('C17414', 'UNI-ROYAL', '0805W8F1002T5E'),       # Basic, 49 M
+    'RC0805FR-071KL': ('C17513', 'UNI-ROYAL', '0805W8F1001T5E'),        # Basic, 40 M
+    'RC0805FR-075K1L': ('C27834', 'UNI-ROYAL', '0805W8F5101T5E'),       # Basic, 2.5 M
+    'RC0805FR-07100KL': ('C149504', 'UNI-ROYAL', '0805W8F1003T5E'),     # Basic, 2.5 M
+    'RC0805FR-071ML': ('C17514', 'UNI-ROYAL', '0805W8F1004T5E'),        # Basic, 1.6 M
+    'RC0805FR-07470KL': ('C17709', 'UNI-ROYAL', '0805W8F4703T5E'),      # Basic, 330 k
+    'RC0805FR-0747KL': ('C17713', 'UNI-ROYAL', '0805W8F4702T5E'),       # Basic, 1.6 M
+    'RC0805FR-07220KL': ('C17556', 'UNI-ROYAL', '0805W8F2203T5E'),      # Basic, 490 k
+    'RC0805FR-0720KL': ('C4328', 'UNI-ROYAL', '0805W8F2002T5E'),        # Basic, 2.0 M
+    'RC0805FR-07309KL': ('C57148', 'UNI-ROYAL', '0805W8F3093T5E'),      # Extended, 10 k (Yageo: 681)
+    'RC0805FR-07432KL': ('C218577', 'Viking Tech', 'ARG05FTC4323N'),    # Extended, 107 on 2026-11-29 (UNI-ROYAL: 16,
+                                                                        # Yageo: 0); thin film 1% 25 ppm/K
+    'RC0805FR-0710ML': ('C26108', 'UNI-ROYAL', '0805W8F1005T5E'),       # Preferred, 87 k; 10 MOhm 1%
+    'RC0805FR-0747K5L': ('C137519', None, None),                        # Extended, 5.4 k
+    'RC1206FR-0722RL': ('C17958', 'UNI-ROYAL', '1206W4F220JT5E'),       # Basic, 590 k; 1206 250 mW
+    'RC2512FK-071RL': ('C181756', None, None),                          # Extended, 5.2 k
+    'RC2512FK-071KL': ('C189504', None, None),                          # Extended, 11 k
+    # 0805 0.1% 25 ppm/K thin film (dividers of the thresholds and of the ADC)
+    'RT0805BRD07102KL': ('C865126', None, None),                        # Extended, 8.2 k
+    'RT0805BRD078K06L': ('C865685', None, None),                        # Extended, 5.2 k
+    'RT0805BRD07221KL': ('C2984388', 'Viking Tech', 'AR05BTCW2213'),    # Extended, 4.1 k (Yageo: 0); 0.1% 25 ppm/K
+    'RT0805BRD0710KL': ('C110775', None, None),                         # Extended, 670 k
+    'RT0805BRD0715K4L': ('C865207', None, None),                        # Extended, 3.7 k
+    'RT0805BRD0739KL': ('C2828718', 'Viking Tech', 'ARG05BTC3902'),     # Extended, 14 k (Yageo: 0); 0.1% 25 ppm/K
+    'RT0805BRD07280KL': ('C865351', None, None),                        # Extended, 4.4 k
+    'RT0805BRD0730K1L': ('C865392', None, None),                        # Extended, 3.3 k
+    # ceramic capacitors
+    'CL21A106KAYNNNG': ('C15850', 'Samsung Electro-Mechanics', 'CL21A106KAYNNNE'),   # Basic, 8.5 M; 10 uF 25 V X5R
+    'CL21A106KAYNNNE': ('C15850', None, None),
+    'CL21B104KBCNNNC': ('C49678', 'Yageo', 'CC0805KRX7R9BB104'),        # Basic, 26 M; 100 nF 50 V X7R
+    'CL21B104KCFNNNE': ('C28233', None, None),                          # Basic, 3.1 M; 100 nF 100 V X7R
+    'CL21B103KBANNNC': ('C1710', None, None),                           # Basic, 2.0 M
+    'CL21B105KBFNNNE': ('C28323', None, None),                          # Basic, 3.9 M
+    'CL21B474KBFNNNE': ('C13967', None, None),                          # Basic, 820 k
+    'CL21C101JBANNNC': ('C1790', None, None),                           # Basic, 740 k
+    'CL21B225KAFNNNE': ('C19110', None, None),                          # Extended, 460 k
+    'CL21B102KBANNNC': ('C46653', 'Samsung Electro-Mechanics', 'CL21B102KBCNNNC'),   # Basic, 1.3 M; 1 nF 50 V X7R
+    'CL21B273KBANNNC': ('C113860', 'Yageo', 'CC0805KRX7R9BB273'),       # Extended, 9.1 k (Samsung: not listed)
+    'CL21B392KBANNNC': ('C113861', 'Yageo', 'CC0805KRX7R9BB392'),       # Extended, 3.2 k (Samsung: not listed)
+    'CL21C820JBANNNC': ('C113833', 'Yageo', 'CC0805JRNPO9BN820'),       # Extended, 14 k (Samsung: 0); 82 pF 50 V NP0 5%
+    'CL32A107MQVNNNE': ('C49066', None, None),                          # Extended, 132 k on 2026-11-29 (LMK325ABJ107MM-P: 20)
+    'CL21A226MAQNNNE': ('C45783', None, None),                          # Basic, 4.3 M
+    'CC1210KKX7R9BB106': ('C596319', None, None),                       # Extended, 100 k
+    'CS3225X5R226K160NRL': ('C2918506', None, None),                    # Extended, 28 k
+    # semiconductors and the rest of the SMT parts
+    '1N4148W-7-F': ('C81598', 'ST (Semtech)', '1N4148W'),               # Basic, 3.5 M; clamp diode of the buzzer
+    'MMBT3904LT1G': ('C20526', 'Jiangsu Changjing', 'MMBT3904'),        # Basic, 4.3 M; buzzer switch
+    'BZT52C33-7-F': ('C19077419', 'Hongjiacheng', 'BZT52C33'),          # Preferred, 210 k; 31.35-34.65 V, 100 nA
+    'BZT52C5V1-7-F': ('C19077401', 'Hongjiacheng', 'BZT52C5V1'),        # Preferred, 2.2 M (Diodes Inc.: 3)
+    'TPS3840PH27DBVR': ('C1849503', 'Texas Instruments', 'TPS3840PH27DBVRQ1'),   # Extended, 45 (DBVR: 6); same part, AEC-Q100
+    'SN74LVC1G32DBVR': ('C10096', None, None),                          # Extended, 150 k
+    'MCP1640T-I/CHY': ('C44365', None, None),                           # Extended, 516
+    '744031004': ('C2649331', None, None),                              # Extended, 899
+    'LTC2955ITS8-1#TRMPBF': ('C473668', None, None),                    # Extended, 695 on 2026-11-29 (-2: 0 at JLC and LCSC)
+    'FH12-10S-0.5SH(55)': ('C506791', None, None),                      # Extended, 1.9 k
+    # No stock of the design part at JLC on 2026-11-10: an equivalent that is in stock (owner's decision of
+    # 2026-11-10: JLC fits every part, through-hole too).
+    'CY15B104Q-SXI': ('C2759922', None, None),                          # Extended, 80 on 2026-11-29 (QN: 0, MB85RS4MT: 0)
+    'PPTC221LFBN-RC': ('C41376161', 'Hong Cheng', 'HC-PM254-8.5H-1x22PZ'),   # Extended, 18 k (Sullins: 0); 8.5 mm high
+    'PPTC071LFBN-RC': ('C22438157', 'hanxia', 'HX PM2.54-1x7P ZC-Y'),        # Extended, 23 k (Sullins: 0); 8.5 mm high
+    'UKL1E101MPD': ('C350221', 'SamYoung', 'PXB 25V100 8*11.5'),             # Extended, 2.9 k (Nichicon UKL: 0)
+    # through-hole parts with stock
+    '61300211121': ('C2915055', None, None), 'B5B-XH-A(LF)(SN)': ('C157991', None, None),
+    'B2B-XH-A(LF)(SN)': ('C158012', None, None), 'B3F-1000': ('C93157', None, None),
+    'WP7113ID': ('C6926004', None, None), 'CEM-1203(42)': ('C3812098', None, None),      # buzzer: 103 in stock
+    '01110501Z': ('C151075', None, None),
+}
+# Parts JLC does not fit (soldered by hand): none since 2026-11-10.
+HAND = {}
 
-def part(ref, lib_id, value, footprint, nets, *, mpn='', manufacturer='', spec='', note='', lcsc='', qty=1, bom=True):
+
+def part(ref, lib_id, value, footprint, nets, *, mpn='', manufacturer='', spec='', note='', lcsc='', qty=1, bom=True, dnp=False):
     """Record one board item; nets maps pin number to net name, lcsc is the LCSC/JLC part number and qty the
-    number of pieces bought for this item (two clips for one fuse holder)."""
+    number of pieces bought for this item (two clips for one fuse holder). dnp: footprint and symbol only, the
+    part is not fitted and not in the BOM."""
+    if mpn in JLC:
+        number, maker, model = JLC[mpn]
+        assert not lcsc or lcsc == number, (ref, lcsc, number)
+        lcsc, manufacturer, mpn = number, maker or manufacturer, model or mpn
+    hand = ref in HAND
     PARTS.append(dict(ref=ref, lib_id=lib_id, value=value, footprint=footprint,
                       nets={str(k): v for k, v in nets.items()}, mpn=mpn, manufacturer=manufacturer,
-                      spec=spec, note=note, lcsc=lcsc, qty=qty, bom=bom))
+                      spec=spec, note=note, lcsc=lcsc, qty=qty, bom=bom and not dnp, dnp=dnp, hand=hand))
 
 
 def res(ref, value, a, b, note, mpn='', spec='', footprint=R0805, lcsc=''):
@@ -48,7 +133,7 @@ def precise(value, mpn):
 # New signals use GPIO45/46 (strapping, held low by pull-downs, which is their default boot level) and
 # GPIO47/48 (3.3 V on WROOM-1 N8R8; RGB LED of v1.1 is on GPIO38).
 DEVKIT = dict(mpn='PPTC221LFBN-RC', manufacturer='Sullins', spec='gniazdo żeńskie 1x22, 2,54 mm, proste, THT',
-              note='ESP32-S3-DevKitC-1 v1.1 (N8R8) wpina się od góry; pin 1 od strony anteny')
+              note='ESP32-S3-DevKitC-1 v1.1 (N8R8) wpina się od spodu płytki; pin 1 od strony anteny')
 part('J5', 'Connector_Generic:Conn_01x22', 'DEVKITC J1',
      'Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical',
      {1: '+3V3', 2: '+3V3', 4: 'V_AA_ADC', 5: 'V_12_ADC', 6: 'BTN_PREP', 7: 'LCD_CS', 8: 'BUZZER',
@@ -121,10 +206,10 @@ cap('C4', '10u', '+5V', 'GND', 'VDD panelu', 'CL21A106KAYNNNG', spec='10 µF 25 
 cap('C6', '100n', '+5V', 'GND', 'VDDA panelu', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C7', '100n', 'LCD_DISP', 'GND', 'DISP panelu (zalecenie Sharp)', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 
-part('U1', 'Memory_NVRAM:MB85RS2MT', 'CY15B104QN-50SXI', 'Package_SO:SOIC-8_5.3x5.3mm_P1.27mm',
+part('U1', 'Memory_NVRAM:MB85RS2MT', 'CY15B104Q-SXI', 'Package_SO:SOIC-8_5.3x5.3mm_P1.27mm',
      {1: 'FRAM_CS_U1', 2: 'SPI_MISO', 3: '+3V3', 4: 'GND', 5: 'SPI_MOSI', 6: 'SPI_SCK', 7: '+3V3', 8: '+3V3'},
-     mpn='CY15B104QN-50SXI', manufacturer='Infineon', spec='FRAM 4 Mbit SPI, 1,8–3,6 V, SOIC-8 208 mil',
-     note='zamiennik: RAMXEED MB85RS4MTPF-G-BCERE1')
+     mpn='CY15B104Q-SXI', manufacturer='Infineon', spec='FRAM 4 Mbit SPI, 2,0–3,6 V, SOIC-8 208 mil',
+     note='karta 001-94240 rew. *E; CY15B104QN-50SXI i MB85RS4MT (te same piny) 2026-11-29 bez stanu w JLC i LCSC')
 part('U3', 'WICI:TPS3840PH', 'TPS3840PH27', 'Package_TO_SOT_SMD:SOT-23-5',
      {1: 'FRAM_GUARD', 2: '+3V3', 3: 'GND'}, mpn='TPS3840PH27DBVR', manufacturer='Texas Instruments',
      spec='nadzorca napięcia 2,7 V, wyjście aktywne stanem wysokim, SOT-23-5', note='ochrona CS FRAM jak w v1.1')
@@ -136,8 +221,13 @@ res('R20', '10k', '+3V3', 'FRAM_CS', 'FRAM niewybrana przed startem MCU', 'RC080
 cap('C3', '100n', '+3V3', 'GND', 'przy FRAM U1', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C11', '100n', '+3V3', 'GND', 'przy bramce U4', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C12', '100n', '+3V3', 'GND', 'przy nadzorcy U3', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
-cap('C13', '100u', '+3V3', 'GND', 'podtrzymanie +3V3 przez czas reakcji U3 (budżet z v1.1)', 'LMK325ABJ107MM-P',
-    manufacturer='Taiyo Yuden', spec='100 µF 10 V X5R 1210', footprint=C1210)
+# C13: about 23 uF effective are needed (150 mA for 60 us over 0.39 V, hardware/dev-bench/plytka-nosna.md); the
+# 6.3 V part is assumed to keep about 35-45 % at 3.3 V (no DC-bias curve from Samsung), with -20 % tolerance about
+# 28-32 uF; with C42, C43, C8 and C1 about 65 uF against about 38-46 uF at the v2 peak of 250-300 mA (measured on the
+# first boards, README "Na pierwszych sztukach v2").
+# Taiyo Yuden LMK325ABJ107MM-P (10 V) had 20 pieces at JLC on 2026-11-29.
+cap('C13', '100u', '+3V3', 'GND', 'podtrzymanie +3V3 przez czas reakcji U3 (budżet z v1.1)', 'CL32A107MQVNNNE',
+    spec='100 µF 6,3 V X5R 1210', footprint=C1210)
 
 # Panel (front variant 2, 2026-11-09): GÓRA, DÓŁ, OK, WSTECZ are E-Switch PV6 in the front, like the main switch,
 # wired to J10; CISZA is a panel toggle under the GT-4R guard, wired to J11. Every line from a panel wire has its ESD
@@ -223,11 +313,18 @@ part('J2', 'Connector_Generic:Conn_01x02', '12V', XH2, {1: '12V_IN', 2: 'GND'}, 
 part('F1', 'Device:Fuse', 'T1A', 'Fuse:Fuseholder_Clip-5x20mm_Bel_FC-203-22_Lateral_P17.80x5.00mm_D1.17mm_Horizontal',
      {1: '12V_IN', 2: 'V12_F'}, mpn='01110501Z', manufacturer='Littelfuse',
      spec='zacisk bezpiecznika 5x20 mm do druku (seria 111 501), 10 A, około 7 mm nad płytką',
-     note='2 zaciski na F1; od spodu płytki, lutowane ręcznie; bezpiecznik T1A osobno (poniżej)', lcsc='C151075',
+     note='2 zaciski na F1; od spodu płytki, montuje JLC; bezpiecznik T1A osobno (poniżej)', lcsc='C151075',
      qty=2)
 part('D4', 'Device:D_TVS', 'SMBJ33CA', 'Diode_SMD:D_SMB', {1: 'V12_F', 2: 'GND'}, mpn='SMBJ33CA',
      manufacturer='Hongjiacheng (R+O)', spec='TVS dwukierunkowy 33 V, ograniczenie 53,3 V, SMB',
      note='pula promocyjna JLC; zapasowo Littelfuse SMBJ33CA (LCSC C83325)', lcsc='C19077587')
+# Place for a second TVS at the sources of Q2, not fitted (decided after the second review, 2026-11-10): D4 stands 105 mm away at
+# the input. It is fitted only if the peak measured at C38 on the first units is above 65 V (README, input
+# protection at the switch).
+part('D20', 'Device:D_TVS', 'SMBJ33CA', 'Diode_SMD:D_SMB', {1: 'V12_F', 2: 'GND'}, mpn='SMBJ33CA',
+     manufacturer='Hongjiacheng (R+O)', spec='TVS dwukierunkowy 33 V, ograniczenie 53,3 V, SMB',
+     note='NIE MONTOWAĆ: miejsce na drugi TVS przy łączniku; montaż po pomiarze na pierwszych sztukach',
+     lcsc='C19077587', dnp=True)
 part('U5', 'WICI:LM74800-Q1', 'LM74800-Q1', 'Package_SON:WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm',
      {1: 'S12_DGATE', 2: 'V12_F', 3: 'V12_MID', 4: 'S12_SW', 5: 'S12_OV', 6: 'S12_EN', 7: 'GND',
       8: 'S12_HGATE', 9: 'VSYS', 10: 'V12_MID', 11: 'S12_CAP', 12: 'V12_MID'},
@@ -242,6 +339,11 @@ part('Q3', 'WICI:NMOS_SO8', 'AO4292E', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
      {1: 'VSYS', 2: 'VSYS', 3: 'VSYS', 4: 'S12_HGATE', 5: 'V12_MID', 6: 'V12_MID', 7: 'V12_MID',
       8: 'V12_MID'}, note='łącznik do VSYS (HGATE), odcina przy OVP i UV', lcsc='C176743', **NMOS100)
 cap('C30', '100n', 'V12_MID', 'GND', 'VS U5 (karta: 100 nF)', 'CL21B104KCFNNNE', spec='100 nF 100 V X7R 0805')
+# Input capacitor at the switch (LM7480-Q1 SNOSD95C: 7.3 "A to GND" 0.1 uF minimum, 10.2.3.3, 11.1): the TVS D4
+# stands at the connector, about 105 mm of track away, so the capacitor takes the spike of that track when the
+# MOSFETs open: V = I x sqrt(L / C), under 1 V at 1 A with 0.1 uH (README, "Ścieżki").
+cap('C38', '100n', 'V12_F', 'GND', 'kondensator wejściowy U5 przy źródle Q2 (karta: min. 100 nF na A)', 'CL21B104KCFNNNE',
+    spec='100 nF 100 V X7R 0805')
 cap('C31', '100n', 'S12_CAP', 'V12_MID', 'pompa ładunkowa U5, CAP–VS (karta: 100 nF)', 'CL21B104KBCNNNC',
     spec='100 nF 50 V X7R 0805')
 # OVP 102k / 8.06k: 1.231 V x 13.66 = 16.81 V rising (16.32-17.30 V), 15.4 V falling. Below 120 kOhm in total
@@ -282,6 +384,10 @@ res('R36', '1M', 'Q5_G', 'GND', 'Q5 wyłączony bez ON; 91% ON na bramce także 
 zener15('D15', 'Q5_G', 'GND', 'VGS Q5 ≤15 V przy ON do około 35 V')
 res('R37', '221k', 'V12_SW', 'S12_EN', 'dzielnik UV: włączenie 11,94 V (11,59–12,29 V), wyłączenie 10,98 V (10,58–11,24 V)',
     **precise('221 kΩ', 'RT0805BRD07221KL'))
+# The divider stands about 110 mm from U5, so EN/UVLO gets a capacitor at its pin: 10 nF with the 22.8 kOhm of
+# the ladder is 0.23 ms, which does not move the thresholds.
+cap('C39', '10n', 'S12_EN', 'GND', 'filtr EN/UVLO przy U5 (dzielnik jest około 110 mm dalej); 0,23 ms z dzielnikiem',
+    'CL21B103KBANNNC', spec='10 nF 50 V X7R 0805')
 res('R38', '10k', 'S12_EN', 'V_12_DIV', 'dzielnik UV i pomiaru 12 V', **precise('10,0 kΩ', 'RT0805BRD0710KL'))
 res('R39', '15k4', 'V_12_DIV', 'GND', 'pomiar 12 V: 0,0625 × V12', **precise('15,4 kΩ', 'RT0805BRD0715K4L'))
 cap('C33', '100n', 'V_12_ADC', 'GND', 'filtr wejścia ADC 12 V za R76 (karta ESP32-S3, 5.5: 100 nF przy ADC)', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
@@ -337,7 +443,7 @@ part('D11', 'Diode:BAT54S', 'BAV199', SOT23, {1: 'GND', 2: '+3V3', 3: 'V_AA_DIV'
 res('R77', '10k', 'V_AA_DIV', 'V_AA_ADC', 'szeregowo do GPIO4 (przed C34): prąd do pinu przy ogniwach odwrotnie ≤40 µA; pomiar ≥20 ms po DIV_EN',
     'RC0805FR-0710KL')
 
-# --- Power button controller: LTC2955-2 on the diode sum of the cells and 12 V --------------------------
+# --- Power button controller: LTC2955-1 on the diode sum of the cells and 12 V --------------------------
 # 12 V side through 1 kOhm / 1 uF (data sheet: VIN > 20 V through 1 kOhm) and a 33 V Zener, because the
 # common drain follows the input up to 33 V and the TVS clamp (53.3 V); LTC2955 works to 36 V.
 part('D8', 'Device:D', 'BAS116H', 'Diode_SMD:D_SOD-123F', {1: 'VCTL', 2: 'BAT_R'}, mpn='BAS116H,115',
@@ -350,12 +456,47 @@ res('R46', '1k', 'V12_MID', 'V12_FLT', 'filtr 12 V przed sumą (Z14); ze wspóln
 cap('C35', '1u', 'V12_FLT', 'GND', 'filtr 12 V przed sumą (Z14)', 'CL21B105KBFNNNE', spec='1 µF 50 V X7R 0805')
 part('D10', 'Device:D_Zener', 'BZT52C33', 'Diode_SMD:D_SOD-123', {1: 'V12_FLT', 2: 'GND'},
      mpn='BZT52C33-7-F', manufacturer='Diodes Incorporated', spec='Zener 33 V (31–35 V), SOD-123',
-     note='VIN LTC2955 ≤35 V (praca do 36 V); przy 24–28,8 V nie przewodzi', lcsc='C260938')
+     note='VIN LTC2955 ≤35 V (praca do 36 V); przy 24–28,8 V nie przewodzi')
 cap('C36', '100n', 'VCTL', 'GND', 'VIN U6', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
-part('U6', 'WICI:LTC2955-2', 'LTC2955ITS8-2', 'Package_TO_SOT_SMD:TSOT-23-8',
-     {1: 'PWR_ON', 2: 'PWR_KILL', 3: 'PWR_TMR', 4: 'GND', 5: 'PWR_PB', 6: 'VCTL', 7: 'PWR_ENB', 8: 'PWR_INT'},
-     mpn='LTC2955ITS8-2#TRPBF', manufacturer='Analog Devices', spec='sterownik przycisku zasilania 1,5–36 V, TSOT-23-8',
-     note='włączenie przyciskiem albo zboczem narastającym ON (powrót 12 V); pinout TS8 z karty rew. A, s. 3')
+part('U6', 'WICI:LTC2955-1', 'LTC2955ITS8-1', 'Package_TO_SOT_SMD:TSOT-23-8',
+     {1: 'PWR_ON', 2: 'PWR_KILL', 3: 'PWR_TMR', 4: 'GND', 5: 'PWR_PB', 6: 'VCTL', 7: 'PWR_EN', 8: 'PWR_INT'},
+     mpn='LTC2955ITS8-1#TRMPBF', manufacturer='Analog Devices', spec='sterownik przycisku zasilania 1,5–36 V, TSOT-23-8',
+     note='włączenie przyciskiem albo zboczem narastającym ON (powrót 12 V); pinout TS8 z karty rew. A, s. 3; '
+          'wersja -1 (EN aktywne wysokim) z inwerterem Q13, bo -2 nie ma w JLC ani w LCSC (2026-11-29)')
+# LTC2955-2 (EN-bar, active low: pulled to GND when on, to VIN through 0.45-1.35 MOhm when off) is out of stock at JLC
+# and LCSC on 2026-11-29; LTC2955-1 is the same die with EN active high. EN of -1 (rev. A, p. 3 and 12): when on, a
+# 1.2-2.8 uA current source from the internal LDO, VOH typically 4.3 V with VIN > 5 V and VIN - 0.5 V below (at least
+# 1.5 V at -0.5 uA over temperature); when off, pulled to GND by an internal N-MOSFET. Q13 turns it back into EN-bar
+# on the same net PWR_ENB, so D12 and Q8 stay as they were and R49, R50 keep their ratio:
+# - on: VGS of Q13 = VOH, about 3.1 V at VCTL 3.6 V (weak cells) and 4.3 V above 5 V, against its threshold of
+#   0.5-1.5 V at 1 mA; it sinks VCTL / 517 kOhm (R49 + R50), at most about 70 uA at 35 V, plus up to about 0.43 mA
+#   through D12 above 15 V (as EN-bar of -2 did, which had to sink up to 1 mA);
+# - off: EN low, Q13 off, no current but leakage. Inside -2 a 0.45-1.35 MOhm pull-up to VIN held EN-bar high; here
+#   only R49 + R50 do, so they are halved (1 MOhm / 100 kOhm before 2026-11-29, same 91 % on the gate): drain leakage
+#   of Q13 (BSS138, <= 0.5 uA at 25 C, about 1 uA at 60 C estimated) gives about 0.47 V on the gate of Q8 (R49),
+#   as -2 did, against the 1.1 V minimum threshold of BSS84AK. A separate 1 MOhm from VCTL to PWR_ENB (R85 in the
+#   first draft of 2026-11-29) does the same, but the router found no way for VCTL to it in this crowded block;
+# - U6 below its undervoltage lockout (VCTL < 1.0-1.3 V): EN is not driven, R86 holds the gate of Q13 low. R86 costs
+#   0.3-0.43 uA of the 1.2 uA minimum EN current only while on, nothing while off.
+# - R87 (470 kOhm from +3V3 through D21, about 6 uA) holds EN high while the station runs: the 1.2 uA source
+#   alone would leave about 0.8 uA of margin against leakage on PWR_EN (condensation or flux residue of about 5 MOhm would turn the
+#   station off with no INT and no save). The data sheet allows a pull-up of EN to any voltage below 36 V that
+#   sources less than 1 mA (p. 14). +3V3 is driven only while U6 is on, so R87 costs nothing while off; the
+#   back-feed of +3V3 through the 12 V divider (README, "Na pierwszych sztukach v2") needs Q4, i.e. U6 on, and
+#   whenever U6 has VIN it pulls EN low (>= 1 mA) against R87 (<= 4 uA at 1.8 V); at turn-off likewise.
+part('Q13', 'Transistor_FET:BSS138', 'BSS138', SOT23, {1: 'PWR_EN', 2: 'GND', 3: 'PWR_ENB'},
+     mpn='BSS138LT1G', manufacturer='onsemi', spec='N-MOSFET 50 V, IDSS ≤0,5 µA, SOT-23',
+     note='inwerter EN U6 (LTC2955-1) na EN̄: włączona stacja ściąga PWR_ENB do masy', lcsc='C82045')
+res('R86', '10M', 'PWR_EN', 'GND', 'bramka Q13 niska, gdy U6 bez zasilania (VCTL poniżej UVLO)', 'RC0805FR-0710ML')
+# D21: without it R87 tied EN to +3V3 while +3V3 is still at 0 V, i.e. at every turn-on (the converter starts only
+# after Q13, Q8, Q10 and Q9): the 1.2-2.8 uA of EN into R87 || R86 (449 kOhm) gave 0.54-1.26 V, against the 0.5-1.5 V
+# threshold of Q13, and the station might not start (review of 2026-11-29). With D21 a dead +3V3 does not load EN
+# (BAS116H <= 5 nA reverse), EN rises to VOH and Q13 turns on; once +3V3 is up, R87 holds EN at about 2.6 V or more.
+res('R87', '470k', 'EN_PU', 'PWR_EN', 'EN wysoki przy pracy mimo upływu na PWR_EN (samo źródło 1,2 µA w U6 to za mało)',
+    'RC0805FR-07470KL')
+part('D21', 'Device:D', 'BAS116H', 'Diode_SMD:D_SOD-123F', {1: 'EN_PU', 2: '+3V3'}, mpn='BAS116H,115',
+     manufacturer='Nexperia', spec='dioda 75 V, ≤5 nA, SOD-123F',
+     note='R87 tylko przy zasilonym +3V3: martwe +3V3 przy starcie nie ściąga EN U6', lcsc='C74210')
 # Automatic start from 12 V (elektronika.md, "Stany zasilania 12 V"): a rising edge on ON (0.76-0.84 V)
 # turns the station on; in TS8 the falling edge does nothing, and a steady high ON does not restart it
 # after a manual off. D13 (BAS116H) in series blocks the reversed input, so ON stays at about 0 V (leakage
@@ -387,8 +528,9 @@ cap('C65', '10n', 'PWR_PB', 'GND', 'wyłącznik: filtr RC przy J3', 'CL21B103KBA
 res('R47', '10k', '+3V3', 'PWR_INT', 'podciągnięcie INT (otwarty dren)', 'RC0805FR-0710KL')
 part('Q8', 'Transistor_FET:BSS84', 'BSS84AK', SOT23, {1: 'Q8_G', 2: 'VCTL', 3: 'ON'},
      mpn='BSS84AK,215', manufacturer='Nexperia', spec='P-MOSFET −50 V, SOT-23', note='szyna ON z sumy diodowej', lcsc='C127273')
-res('R49', '1M', 'VCTL', 'Q8_G', 'bramka Q8 do źródła; wyłączony EN̄ i tak wisi na VIN przez 900 kΩ w U6', 'RC0805FR-071ML')
-res('R50', '100k', 'Q8_G', 'PWR_ENB', 'EN̄ do bramki Q8: |VGS| = 91% VCTL, około 3 V przy ogniwach 4 V', 'RC0805FR-07100KL')
+res('R49', '470k', 'VCTL', 'Q8_G', 'bramka Q8 do źródła; przy wyłączonej stacji trzyma PWR_ENB przy VCTL mimo upływu Q13 '
+    '(zamiast 900 kΩ w LTC2955-2)', 'RC0805FR-07470KL')
+res('R50', '47k', 'Q8_G', 'PWR_ENB', 'Q13 do bramki Q8: |VGS| = 91% VCTL, około 3 V przy ogniwach 4 V', 'RC0805FR-0747KL')
 # R78 holds the ON rail down while the station is off. Without it only the gate dividers load the rail
 # (1.1 MOhm || 1.1 MOhm = 550 kOhm), and the drain leakage of Q8 (BSS84AK: <= 1 uA at 25 C, <= 2 uA at 150 C,
 # about 1.2 uA at 60 C estimated) would lift ON to about 0.66 V and the gates of Q5 and Q10 to about 0.6 V, close
@@ -408,7 +550,7 @@ zener15('D12', 'VCTL', 'Q8_G', '|VGS| Q8 ≤15 V przy VCTL do około 35 V')
 # and up to about 5 uA from the cells while the station is off.
 res('R48', '470k', 'VCTL', 'PWR_KILL', 'KILL wysoki z VCTL, niezależnie od 3V3, szyny ON i MCU', 'RC0805FR-07470KL')
 part('D16', 'Device:D_Zener', 'BZT52C5V1', 'Diode_SMD:D_SOD-123', {1: 'PWR_KILL', 2: 'GND'}, mpn='BZT52C5V1-7-F',
-     manufacturer='Diodes Incorporated', spec='Zener 5,1 V, SOD-123', note='KILL ≤6 V (karta) przy VCTL do około 35 V', lcsc='C151588')
+     manufacturer='Diodes Incorporated', spec='Zener 5,1 V, SOD-123', note='KILL ≤6 V (karta) przy VCTL do około 35 V; pierwotnie Diodes Inc. BZT52C5V1-7-F (LCSC C151588, 3 szt. w magazynie)')
 part('Q11', 'Transistor_FET:BSS138', 'BSS138', SOT23, {1: 'KILL_MCU', 2: 'GND', 3: 'PWR_KILL'},
      mpn='BSS138LT1G', manufacturer='onsemi', spec='N-MOSFET 50 V, IDSS ≤0,5 µA, SOT-23',
      note='MCU wyłącza stację; GPIO nie widzi napięcia KILL; upływ w 60 °C około 1 µA wobec granicy KILL 5,8 µA',
@@ -437,8 +579,11 @@ cap('C52', '1n', 'RUN', 'GND', 'filtr RUN (karta LTC3115-1: 1000 pF, nie więcej
 
 # --- VSYS and the 3V3 converter: LTC3115-1, values of the JLC test board (hardware/przetwornica-3v3) ---------
 part('C50', 'Device:C_Polarized', '100u 25V', 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm', {1: 'VSYS', 2: 'GND'},
-     spec='elektrolit o małym upływie 100 µF 25 V (np. Nichicon UKL)',
-     note='kondensator szyny: przełączenie 12 V ↔ ogniwa bez restartu; wartość i część z próby toru ogniw')
+     mpn='UKL1E101MPD', manufacturer='Nichicon',
+     spec='elektrolit 100 µF 25 V ±20%, 8 × 11,5 mm, raster 3,5 mm, −40…+125 °C, 3000 h w 125 °C, tętnienia 325 mA',
+     note='kondensator szyny: przełączenie 12 V ↔ ogniwa bez restartu; pojemność do potwierdzenia w próbie toru ogniw; '
+          'w projekcie Nichicon UKL1E101MPD o małym upływie (brak w JLC), montowany zwykły elektrolit: upływ do sprawdzenia '
+          'w pomiarze prądu w stanie wyłączonym')
 part('U7', 'WICI:LTC3115-1', 'LTC3115-1', 'WICI:LTC3115-1_FE20_CA',
      {1: 'GND', 2: 'RUN', 3: 'CONV_SW2', 4: '+3V3', 5: 'GND', 6: 'GND', 7: 'CONV_VC', 8: 'CONV_FB', 9: 'CONV_RT',
       10: 'GND', 11: 'GND', 12: 'CONV_VCC', 13: 'VSYS', 14: 'CONV_VCC', 15: 'CONV_BST2', 16: 'CONV_BST1',
@@ -456,7 +601,9 @@ for ref in ('C42', 'C43'):
 cap('C44', '100n', 'CONV_BST1', 'CONV_SW1', 'bootstrap BST1', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C45', '100n', 'CONV_BST2', 'CONV_SW2', 'bootstrap BST2', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
 cap('C46', '100n', 'VSYS', 'GND', 'pin VIN (13) U7', 'CL21B104KBCNNNC', spec='100 nF 50 V X7R 0805')
-cap('C47', '10u', 'CONV_VCC', 'GND', 'VCC U7 (karta: ≥4,7 µF skutecznie)', 'CL21A106KAYNNNE', spec='10 µF 25 V X5R 0805')
+# C47: 10 uF 25 V 0805 keeps about 5-6 uF at 4.45 V, close to the 4.7 uF minimum (LTC3115-1 data sheet, VCC pin); 22 uF
+# keeps about 10 uF.
+cap('C47', '22u', 'CONV_VCC', 'GND', 'VCC U7 (karta: ≥4,7 µF skutecznie)', 'CL21A226MAQNNNE', spec='22 µF 25 V X5R 0805')
 res('R60', '47k5', 'CONV_RT', 'GND', 'R_T: 750 kHz', 'RC0805FR-0747K5L')
 res('R61', '1M', '+3V3', 'CONV_FB', 'dzielnik FB: 3,31 V', 'RC0805FR-071ML')
 res('R62', '432k', 'CONV_FB', 'GND', 'dzielnik FB', 'RC0805FR-07432KL')
@@ -493,6 +640,10 @@ EXTRAS = [
     ('ekran w J7', 1, 'Sharp', 'LS027B7DH01A', 'panel pamięciowy LCD 2,7 cala, 400 × 240', 'ekranem do góry'),
     ('J8, J9', 1, 'Seeed', '102010611 (Wio z zestawu)', 'moduł Wio SX1262 z listwami 1x7', 'antena przez u.FL i przewód do SMA'),
     ('J5, J6', 1, 'Espressif', 'ESP32-S3-DevKitC-1-N8R8', 'płytka MCU v1.1', 'zasilana przez piny 3V3'),
+    ('D20', 2, 'Hongjiacheng (R+O)', 'SMBJ33CA (LCSC C19077587)', 'TVS dwukierunkowy 33 V, SMB',
+     'do ręcznego montażu D20 na jednym z dwóch prototypów: 1 sztuka i 1 zapasowa; JLC go nie montuje'),
+    ('C50', 2, 'Nichicon', 'UKL1E101MPD', 'elektrolit o małym upływie 100 µF 25 V, 8 × 11,5 mm, raster 3,5 mm',
+     'na zapas: do wymiany C50, gdyby pomiar prądu w stanie wyłączonym na pierwszych sztukach wyszedł za duży'),
     ('F1', 1, 'Schurter', '0001.2504', 'bezpiecznik T1A 5x20 mm', 'wkładany w zaciski F1; drugi: Littelfuse 0477001'),
 ]
 

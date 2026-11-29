@@ -8,7 +8,7 @@
     (date "2026-10-31")
     (rev "v2-wstępny")
     (comment 1 "ESP32-S3-DevKitC-1 v1.1 przez piny 3V3, Wio SX1262 na listwach, USB-C bez VBUS.")
-    (comment 2 "Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-2, LTC3115-1.")
+    (comment 2 "Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-1, LTC3115-1.")
     (comment 3 "Generowane z tools/design.py; nie edytować ręcznie. Nie zamawiać: schemat wstępny."))
   (lib_symbols
     (symbol "74xGxx:74LVC1G32"
@@ -6044,7 +6044,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "WICI:LTC2955-2"
+    (symbol "WICI:LTC2955-1"
       (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
@@ -6054,7 +6054,7 @@
           (font
             (size 1.27 1.27))
           (justify left)))
-      (property "Value" "LTC2955-2"
+      (property "Value" "LTC2955-1"
         (at -7.62 -7.619999999999999 0)
         (effects
           (font
@@ -6072,13 +6072,13 @@
           (font
             (size 1.27 1.27))
           (hide yes)))
-      (property "Description" "Pushbutton on/off controller, active-low enable, TSOT-23-8"
+      (property "Description" "Pushbutton on/off controller, active-high enable, TSOT-23-8"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27))
           (hide yes)))
-      (symbol "LTC2955-2_0_1"
+      (symbol "LTC2955-1_0_1"
         (rectangle
           (start -7.62 6.35)
           (end 7.62 -6.35)
@@ -6087,7 +6087,7 @@
             (type default))
           (fill
             (type background))))
-      (symbol "LTC2955-2_1_1"
+      (symbol "LTC2955-1_1_1"
         (pin input line
           (at -10.16 3.81 0)
           (length 2.54)
@@ -6135,7 +6135,7 @@
         (pin output line
           (at 10.16 3.81 180)
           (length 2.54)
-          (name "~{EN}"
+          (name "EN"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -6799,13 +6799,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Sullins"
+    (property "Manufacturer" "Hong Cheng"
       (at 487.67999999999995 63.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "PPTC221LFBN-RC"
+    (property "MPN" "HC-PM254-8.5H-1x22PZ"
       (at 487.67999999999995 63.5 0)
       (effects
         (font
@@ -7197,13 +7197,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Sullins"
+    (property "Manufacturer" "Hong Cheng"
       (at 487.67999999999995 132.08 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "PPTC221LFBN-RC"
+    (property "MPN" "HC-PM254-8.5H-1x22PZ"
       (at 487.67999999999995 132.08 0)
       (effects
         (font
@@ -7535,13 +7535,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 487.67999999999995 180.34 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0733RL"
+    (property "MPN" "0805W8F330JT5E"
       (at 487.67999999999995 180.34 0)
       (effects
         (font
@@ -7617,13 +7617,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Sullins"
+    (property "Manufacturer" "hanxia"
       (at 487.67999999999995 208.28 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "PPTC071LFBN-RC"
+    (property "MPN" "HX PM2.54-1x7P ZC-Y"
       (at 487.67999999999995 208.28 0)
       (effects
         (font
@@ -7760,13 +7760,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Sullins"
+    (property "Manufacturer" "hanxia"
       (at 487.67999999999995 238.76 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "PPTC071LFBN-RC"
+    (property "MPN" "HX PM2.54-1x7P ZC-Y"
       (at 487.67999999999995 238.76 0)
       (effects
         (font
@@ -7991,7 +7991,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21A106KAYNNNG"
+    (property "MPN" "CL21A106KAYNNNE"
       (at 487.67999999999995 287.02 0)
       (effects
         (font
@@ -8067,13 +8067,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 487.67999999999995 309.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 487.67999999999995 309.88 0)
       (effects
         (font
@@ -8149,13 +8149,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 487.67999999999995 332.74 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 487.67999999999995 332.74 0)
       (effects
         (font
@@ -8231,13 +8231,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 487.67999999999995 355.6 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 487.67999999999995 355.6 0)
       (effects
         (font
@@ -8313,13 +8313,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 487.67999999999995 378.46 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 487.67999999999995 378.46 0)
       (effects
         (font
@@ -8618,13 +8618,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 279.4 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-075K1L"
+    (property "MPN" "0805W8F5101T5E"
       (at 411.47999999999996 279.4 0)
       (effects
         (font
@@ -8700,13 +8700,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 302.26 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-075K1L"
+    (property "MPN" "0805W8F5101T5E"
       (at 411.47999999999996 302.26 0)
       (effects
         (font
@@ -8782,13 +8782,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 350.52 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 411.47999999999996 350.52 0)
       (effects
         (font
@@ -8864,13 +8864,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 373.38 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071ML"
+    (property "MPN" "0805W8F1004T5E"
       (at 411.47999999999996 373.38 0)
       (effects
         (font
@@ -9127,13 +9127,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 441.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 411.47999999999996 441.96 0)
       (effects
         (font
@@ -9594,13 +9594,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 563.88 154.94 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 563.88 154.94 0)
       (effects
         (font
@@ -9676,13 +9676,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 563.88 177.8 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 563.88 177.8 0)
       (effects
         (font
@@ -9764,7 +9764,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21A106KAYNNNG"
+    (property "MPN" "CL21A106KAYNNNE"
       (at 563.88 86.36 0)
       (effects
         (font
@@ -9840,13 +9840,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 563.88 109.22 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 563.88 109.22 0)
       (effects
         (font
@@ -9922,13 +9922,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 563.88 132.08 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 563.88 132.08 0)
       (effects
         (font
@@ -9987,7 +9987,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "CY15B104QN-50SXI"
+    (property "Value" "CY15B104Q-SXI"
       (at 640.08 35.56 0)
       (effects
         (font
@@ -10010,7 +10010,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CY15B104QN-50SXI"
+    (property "MPN" "CY15B104Q-SXI"
       (at 640.08 45.72 0)
       (effects
         (font
@@ -10194,7 +10194,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "TPS3840PH27DBVR"
+    (property "MPN" "TPS3840PH27DBVRQ1"
       (at 640.08 182.88 0)
       (effects
         (font
@@ -10430,13 +10430,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 640.08 99.06 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 640.08 99.06 0)
       (effects
         (font
@@ -10512,13 +10512,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 640.08 76.2 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 640.08 76.2 0)
       (effects
         (font
@@ -10594,13 +10594,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 640.08 157.48 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 640.08 157.48 0)
       (effects
         (font
@@ -10676,13 +10676,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 640.08 208.28 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 640.08 208.28 0)
       (effects
         (font
@@ -10758,13 +10758,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Taiyo Yuden"
+    (property "Manufacturer" "Samsung Electro-Mechanics"
       (at 640.08 231.14 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "LMK325ABJ107MM-P"
+    (property "MPN" "CL32A107MQVNNNE"
       (at 640.08 231.14 0)
       (effects
         (font
@@ -11193,13 +11193,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 91.44 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 716.2800000000001 91.44 0)
       (effects
         (font
@@ -11275,13 +11275,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 716.2800000000001 182.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 716.2800000000001 182.88 0)
       (effects
         (font
@@ -11357,13 +11357,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 114.3 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 716.2800000000001 114.3 0)
       (effects
         (font
@@ -11439,13 +11439,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 716.2800000000001 205.74 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 716.2800000000001 205.74 0)
       (effects
         (font
@@ -11521,13 +11521,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 137.16 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 716.2800000000001 137.16 0)
       (effects
         (font
@@ -11603,13 +11603,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 716.2800000000001 228.6 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 716.2800000000001 228.6 0)
       (effects
         (font
@@ -11685,13 +11685,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 160.02 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 716.2800000000001 160.02 0)
       (effects
         (font
@@ -11767,13 +11767,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 716.2800000000001 251.46 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 716.2800000000001 251.46 0)
       (effects
         (font
@@ -11931,13 +11931,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 716.2800000000001 340.36 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 716.2800000000001 340.36 0)
       (effects
         (font
@@ -12095,13 +12095,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 381.0 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 716.2800000000001 381.0 0)
       (effects
         (font
@@ -12177,13 +12177,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 403.86 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 716.2800000000001 403.86 0)
       (effects
         (font
@@ -12259,13 +12259,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 426.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 716.2800000000001 426.72 0)
       (effects
         (font
@@ -12341,13 +12341,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 449.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 716.2800000000001 449.58 0)
       (effects
         (font
@@ -12423,13 +12423,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 472.44 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 716.2800000000001 472.44 0)
       (effects
         (font
@@ -12505,13 +12505,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 495.3 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 716.2800000000001 495.3 0)
       (effects
         (font
@@ -12587,13 +12587,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 716.2800000000001 317.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 716.2800000000001 317.5 0)
       (effects
         (font
@@ -12751,13 +12751,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 792.4800000000001 60.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 792.4800000000001 60.96 0)
       (effects
         (font
@@ -12915,13 +12915,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 792.4800000000001 101.6 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC1206FR-0722RL"
+    (property "MPN" "1206W4F220JT5E"
       (at 792.4800000000001 101.6 0)
       (effects
         (font
@@ -12997,13 +12997,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Diodes Incorporated"
+    (property "Manufacturer" "ST (Semtech)"
       (at 792.4800000000001 121.92 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "1N4148W-7-F"
+    (property "MPN" "1N4148W"
       (at 792.4800000000001 121.92 0)
       (effects
         (font
@@ -13079,13 +13079,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "onsemi"
+    (property "Manufacturer" "Jiangsu Changjing"
       (at 792.4800000000001 142.24 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "MMBT3904LT1G"
+    (property "MPN" "MMBT3904"
       (at 792.4800000000001 142.24 0)
       (effects
         (font
@@ -13178,13 +13178,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 792.4800000000001 167.64 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 792.4800000000001 167.64 0)
       (effects
         (font
@@ -13260,13 +13260,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 792.4800000000001 190.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 792.4800000000001 190.5 0)
       (effects
         (font
@@ -13580,7 +13580,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21A106KAYNNNG"
+    (property "MPN" "CL21A106KAYNNNE"
       (at 563.88 251.46 0)
       (effects
         (font
@@ -13662,7 +13662,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21A106KAYNNNG"
+    (property "MPN" "CL21A106KAYNNNE"
       (at 563.88 274.32 0)
       (effects
         (font
@@ -13738,13 +13738,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 563.88 297.18 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071ML"
+    (property "MPN" "0805W8F1004T5E"
       (at 563.88 297.18 0)
       (effects
         (font
@@ -13820,13 +13820,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 563.88 320.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07309KL"
+    (property "MPN" "0805W8F3093T5E"
       (at 563.88 320.04 0)
       (effects
         (font
@@ -14199,6 +14199,88 @@
         (size 1.27 1.27))
       (justify left))
     (uuid "d04aeaa6-265a-56be-87d9-dd7b1b768c36"))
+  (symbol
+    (lib_id "Device:D_TVS")
+    (at 30.48 375.92 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp yes)
+    (uuid "3a616300-623a-516a-8d63-479d24c5f757")
+    (property "Reference" "D20"
+      (at 30.48 368.3 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SMBJ33CA"
+      (at 30.48 370.84 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SMB"
+      (at 30.48 375.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 30.48 375.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Hongjiacheng (R+O)"
+      (at 30.48 375.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "SMBJ33CA"
+      (at 30.48 375.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "daa1cc6a-26b7-5768-97d4-1318b586122f"))
+    (pin "2"
+      (uuid "7704615f-be02-55aa-8775-bbb3c046f263"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "D20")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 26.67 375.92)
+      (xy 21.59 375.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "53baaa03-c0d9-591c-9c90-a437313d1963"))
+  (label "V12_F"
+    (at 21.59 375.92 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "beb9a703-962e-51b3-b83d-fb51ebd63594"))
+  (wire
+    (pts
+      (xy 34.29 375.92)
+      (xy 39.37 375.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f7830f18-b6be-523b-92e9-80eb6a2325d8"))
+  (label "GND"
+    (at 39.37 375.92 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "5036539f-e5f3-5dbc-ba65-1e85fc8ff106"))
   (symbol
     (lib_id "WICI:LM74800-Q1")
     (at 30.48 104.14 0)
@@ -14908,6 +14990,88 @@
     (uuid "3e66cb3e-a0cd-5f9c-9e36-8bde7e91c969"))
   (symbol
     (lib_id "Device:C")
+    (at 30.48 330.2 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fa2105a1-a38f-5264-8b98-1a5aadb10251")
+    (property "Reference" "C38"
+      (at 30.48 321.31 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100n"
+      (at 30.48 323.85 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 30.48 330.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 30.48 330.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Samsung Electro-Mechanics"
+      (at 30.48 330.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "CL21B104KCFNNNE"
+      (at 30.48 330.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "3cd4d0be-6a63-5c6b-afca-b54b882d2a92"))
+    (pin "2"
+      (uuid "ccc493ec-25b2-5dc6-8c42-00c6a3f1c04c"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "C38")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 30.48 326.39)
+      (xy 30.48 321.31))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "fd4fff4b-e2e8-54fa-a988-6003b71fb923"))
+  (label "V12_F"
+    (at 30.48 321.31 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "bcb81027-e1da-5ba3-b399-f58c82dbb27f"))
+  (wire
+    (pts
+      (xy 30.48 334.01)
+      (xy 30.48 339.09))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e9c306a5-501c-5889-b0e2-87836bd46550"))
+  (label "GND"
+    (at 30.48 339.09 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1f357925-7c1c-50b3-a161-b04fa20cc632"))
+  (symbol
+    (lib_id "Device:C")
     (at 30.48 215.9 0)
     (unit 1)
     (exclude_from_sim no)
@@ -14937,13 +15101,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 30.48 215.9 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 30.48 215.9 0)
       (effects
         (font
@@ -15183,13 +15347,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 30.48 307.34 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B273KBANNNC"
+    (property "MPN" "CC0805KRX7R9BB273"
       (at 30.48 307.34 0)
       (effects
         (font
@@ -15265,13 +15429,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 30.48 284.48 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 30.48 284.48 0)
       (effects
         (font
@@ -15446,13 +15610,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 106.68 66.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 106.68 66.04 0)
       (effects
         (font
@@ -15610,13 +15774,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 106.68 106.68 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 106.68 106.68 0)
       (effects
         (font
@@ -15791,13 +15955,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 106.68 157.48 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 106.68 157.48 0)
       (effects
         (font
@@ -15873,13 +16037,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 106.68 180.34 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071ML"
+    (property "MPN" "0805W8F1004T5E"
       (at 106.68 180.34 0)
       (effects
         (font
@@ -16037,13 +16201,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "Viking Tech"
       (at 106.68 223.52 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RT0805BRD07221KL"
+    (property "MPN" "AR05BTCW2213"
       (at 106.68 223.52 0)
       (effects
         (font
@@ -16088,6 +16252,88 @@
         (size 1.27 1.27))
       (justify left))
     (uuid "b76aee9d-899f-5a37-9866-efd65903eb76"))
+  (symbol
+    (lib_id "Device:C")
+    (at 30.48 353.06 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "de0e51ad-d07f-5945-9a22-7f6d1e2b5d22")
+    (property "Reference" "C39"
+      (at 30.48 344.17 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10n"
+      (at 30.48 346.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+      (at 30.48 353.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 30.48 353.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Samsung Electro-Mechanics"
+      (at 30.48 353.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "CL21B103KBANNNC"
+      (at 30.48 353.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "847d7bdd-039d-5a2b-8b38-d49f89190625"))
+    (pin "2"
+      (uuid "fc6f8504-7278-5a23-8770-41fcca7a39e3"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "C39")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 30.48 349.25)
+      (xy 30.48 344.17))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4edeb8a4-e54d-5ee4-8c57-5d4db78b8daa"))
+  (label "S12_EN"
+    (at 30.48 344.17 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "1a944407-fd6c-570a-8b2f-93f37d3e68c3"))
+  (wire
+    (pts
+      (xy 30.48 356.87)
+      (xy 30.48 361.95))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d0b8bc0d-d629-53eb-85de-576f00ec3c48"))
+  (label "GND"
+    (at 30.48 361.95 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a1c8ad4b-2e11-58ba-a963-95681d375443"))
   (symbol
     (lib_id "Device:R")
     (at 106.68 246.38 0)
@@ -16283,13 +16529,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 106.68 292.1 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 106.68 292.1 0)
       (effects
         (font
@@ -16464,13 +16710,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 106.68 340.36 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 106.68 340.36 0)
       (effects
         (font
@@ -16891,13 +17137,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 182.88 124.46 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 182.88 124.46 0)
       (effects
         (font
@@ -17072,13 +17318,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 182.88 172.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 182.88 172.72 0)
       (effects
         (font
@@ -17154,13 +17400,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "Viking Tech"
       (at 182.88 195.58 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RT0805BRD0739KL"
+    (property "MPN" "ARG05BTC3902"
       (at 182.88 195.58 0)
       (effects
         (font
@@ -17318,13 +17564,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 182.88 241.3 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 182.88 241.3 0)
       (effects
         (font
@@ -17499,13 +17745,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 182.88 289.56 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 182.88 289.56 0)
       (effects
         (font
@@ -17909,13 +18155,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Diodes Incorporated"
+    (property "Manufacturer" "Hongjiacheng"
       (at 259.08 355.6 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "BZT52C33-7-F"
+    (property "MPN" "BZT52C33"
       (at 259.08 355.6 0)
       (effects
         (font
@@ -17991,13 +18237,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 259.08 375.92 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 259.08 375.92 0)
       (effects
         (font
@@ -18043,7 +18289,7 @@
       (justify left))
     (uuid "317d5c97-46e2-50bd-9b5d-2c7d17a5d6be"))
   (symbol
-    (lib_id "WICI:LTC2955-2")
+    (lib_id "WICI:LTC2955-1")
     (at 259.08 45.72 0)
     (unit 1)
     (exclude_from_sim no)
@@ -18056,7 +18302,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "LTC2955ITS8-2"
+    (property "Value" "LTC2955ITS8-1"
       (at 259.08 34.29 0)
       (effects
         (font
@@ -18079,7 +18325,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "LTC2955ITS8-2#TRPBF"
+    (property "MPN" "LTC2955ITS8-1#TRMPBF"
       (at 259.08 45.72 0)
       (effects
         (font
@@ -18174,7 +18420,7 @@
       (width 0)
       (type default))
     (uuid "82bfa18c-b3cf-5ab7-b8f6-be65fc10c975"))
-  (label "PWR_ENB"
+  (label "PWR_EN"
     (at 274.32 41.91 0)
     (effects
       (font
@@ -18226,6 +18472,351 @@
         (size 1.27 1.27))
       (justify left))
     (uuid "9a5636b0-cb37-5fdb-8175-b61e5aa99260"))
+  (symbol
+    (lib_id "Transistor_FET:BSS138")
+    (at 259.08 584.2 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9d28bea7-4019-5675-8da8-6f202572d471")
+    (property "Reference" "Q13"
+      (at 259.08 574.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BSS138"
+      (at 259.08 576.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "onsemi"
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "BSS138LT1G"
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "8bfa9d43-7b91-5e05-949a-c39d4b134d76"))
+    (pin "2"
+      (uuid "7eb54235-d616-57c9-ba7c-c0f30bbeada0"))
+    (pin "3"
+      (uuid "4f9c2172-7100-55a1-8976-bc5f11018c39"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "Q13")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 254.0 584.2)
+      (xy 248.92 584.2))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4d474cd3-fc4f-54df-b9e3-1aa84271e716"))
+  (label "PWR_EN"
+    (at 248.92 584.2 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "67e3895e-cb21-5e80-91b2-58fc2e9b1f77"))
+  (wire
+    (pts
+      (xy 261.62 589.28)
+      (xy 261.62 594.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ec1dd3f8-84af-51f7-8665-89ebf4a9ed00"))
+  (label "GND"
+    (at 261.62 594.36 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "c22cc46a-ce07-5e80-97a1-555f37f2c603"))
+  (wire
+    (pts
+      (xy 261.62 579.12)
+      (xy 261.62 574.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6d57bc5f-0504-5552-b093-2ec3c1ac51af"))
+  (label "PWR_ENB"
+    (at 261.62 574.04 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d4ce5de6-5cd3-556e-8b91-f81fdbb289dd"))
+  (symbol
+    (lib_id "Device:R")
+    (at 259.08 609.6 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1d9d9f85-0e2b-5689-b4fe-cd6b73b83215")
+    (property "Reference" "R86"
+      (at 259.08 600.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10M"
+      (at 259.08 603.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0805W8F1005T5E"
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "b1134db5-01f6-54bd-bd3b-3a0a0ef3ccb5"))
+    (pin "2"
+      (uuid "70221ca1-6fe1-5e16-b694-1ab2336fe80a"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "R86")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 259.08 605.79)
+      (xy 259.08 600.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f2f6acb1-4203-5a0a-9cb3-da2932c8a5cf"))
+  (label "PWR_EN"
+    (at 259.08 600.71 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8f71518c-34a7-550d-a2f7-c2d7a0fadc59"))
+  (wire
+    (pts
+      (xy 259.08 613.41)
+      (xy 259.08 618.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "01584fb3-e03d-5e9c-83d2-765159250e3c"))
+  (label "GND"
+    (at 259.08 618.49 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "9c8f6639-9ea7-5875-9428-9fbe1f3baf94"))
+  (symbol
+    (lib_id "Device:R")
+    (at 259.08 632.46 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e4d0a9e2-4c6a-5138-b2bd-46470b864d30")
+    (property "Reference" "R87"
+      (at 259.08 623.57 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "470k"
+      (at 259.08 626.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0805W8F4703T5E"
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "468a0942-dd6c-5067-8b73-4f8f23cbc60e"))
+    (pin "2"
+      (uuid "69602778-38b9-5a54-a670-36761ce238a9"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "R87")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 259.08 628.65)
+      (xy 259.08 623.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "12c9b67f-9ec7-55fc-8bd6-01e3b4054b30"))
+  (label "EN_PU"
+    (at 259.08 623.57 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "388eaa45-4be2-5490-bf33-a70607715f51"))
+  (wire
+    (pts
+      (xy 259.08 636.27)
+      (xy 259.08 641.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "899e02bc-b826-5641-aa3e-962e13265cdb"))
+  (label "PWR_EN"
+    (at 259.08 641.35 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d72e004f-e951-55c7-802c-9b3219ac1610"))
+  (symbol
+    (lib_id "Device:D")
+    (at 259.08 655.32 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8567fec3-cb55-5183-a58d-b363511777ea")
+    (property "Reference" "D21"
+      (at 259.08 647.7 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BAS116H"
+      (at 259.08 650.24 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Diode_SMD:D_SOD-123F"
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Nexperia"
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "BAS116H,115"
+      (at 259.08 655.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "e337107b-4961-5b88-8b3e-03f2065866f4"))
+    (pin "2"
+      (uuid "62ebf71f-cd86-5680-90bf-08c301d833ef"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "D21")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 255.27 655.32)
+      (xy 250.19 655.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "db51912b-790c-5d90-b8d5-6c06156c7403"))
+  (label "EN_PU"
+    (at 250.19 655.32 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "eae876a1-8bd8-50c3-9d25-6cef733f0c59"))
+  (wire
+    (pts
+      (xy 262.89 655.32)
+      (xy 267.97 655.32))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "2e4857ce-5a4b-5c06-b862-4d127cae7ad8"))
+  (label "+3V3"
+    (at 267.97 655.32 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "18e9300e-5b95-527e-bd79-f51cd8fc3e06"))
   (symbol
     (lib_id "Device:D")
     (at 259.08 254.0 0)
@@ -18831,13 +19422,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 259.08 116.84 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071KL"
+    (property "MPN" "0805W8F1001T5E"
       (at 259.08 116.84 0)
       (effects
         (font
@@ -18995,13 +19586,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 259.08 398.78 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0710KL"
+    (property "MPN" "0805W8F1002T5E"
       (at 259.08 398.78 0)
       (effects
         (font
@@ -19159,7 +19750,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "1M"
+    (property "Value" "470k"
       (at 259.08 532.13 0)
       (effects
         (font
@@ -19176,13 +19767,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 259.08 538.48 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071ML"
+    (property "MPN" "0805W8F4703T5E"
       (at 259.08 538.48 0)
       (effects
         (font
@@ -19241,7 +19832,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "100k"
+    (property "Value" "47k"
       (at 259.08 554.99 0)
       (effects
         (font
@@ -19258,13 +19849,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 259.08 561.34 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F4702T5E"
       (at 259.08 561.34 0)
       (effects
         (font
@@ -19311,7 +19902,7 @@
     (uuid "ca1e5d1f-a143-5231-b687-7dba6460d4a8"))
   (symbol
     (lib_id "Device:R")
-    (at 259.08 599.44 0)
+    (at 259.08 690.88 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -19319,35 +19910,35 @@
     (dnp no)
     (uuid "c1ebfff1-2614-5868-bb95-b400137af5f9")
     (property "Reference" "R78"
-      (at 259.08 590.55 0)
+      (at 259.08 681.99 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "100k"
-      (at 259.08 593.09 0)
+      (at 259.08 684.53 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 259.08 599.44 0)
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 259.08 599.44 0)
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
-      (at 259.08 599.44 0)
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
-      (at 259.08 599.44 0)
+    (property "MPN" "0805W8F1003T5E"
+      (at 259.08 690.88 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -19363,14 +19954,14 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 259.08 595.63)
-      (xy 259.08 590.55))
+      (xy 259.08 687.07)
+      (xy 259.08 681.99))
     (stroke
       (width 0)
       (type default))
     (uuid "3bcdc46b-f876-5fc5-bd0b-8527db9bb45d"))
   (label "ON"
-    (at 259.08 590.55 90)
+    (at 259.08 681.99 90)
     (effects
       (font
         (size 1.27 1.27))
@@ -19378,14 +19969,14 @@
     (uuid "21d92766-929c-588c-b1f9-4b1be289400f"))
   (wire
     (pts
-      (xy 259.08 603.25)
-      (xy 259.08 608.33))
+      (xy 259.08 694.69)
+      (xy 259.08 699.77))
     (stroke
       (width 0)
       (type default))
     (uuid "9a619b87-a8a6-59d0-ae10-cd32039ce8c6"))
   (label "GND"
-    (at 259.08 608.33 270)
+    (at 259.08 699.77 270)
     (effects
       (font
         (size 1.27 1.27))
@@ -19393,7 +19984,7 @@
     (uuid "c178b998-f125-5c00-92cc-a7220df127fd"))
   (symbol
     (lib_id "Device:D_Zener")
-    (at 259.08 581.66 0)
+    (at 259.08 673.1 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -19401,35 +19992,35 @@
     (dnp no)
     (uuid "86db22c0-982b-5437-bfdd-e3b2ebe2511e")
     (property "Reference" "D12"
-      (at 259.08 574.04 0)
+      (at 259.08 665.48 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "BZT52C15"
-      (at 259.08 576.58 0)
+      (at 259.08 668.02 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Diode_SMD:D_SOD-123"
-      (at 259.08 581.66 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 259.08 581.66 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Manufacturer" "Diodes Incorporated"
-      (at 259.08 581.66 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "MPN" "BZT52C15-7-F"
-      (at 259.08 581.66 0)
+      (at 259.08 673.1 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -19445,14 +20036,14 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 255.27 581.66)
-      (xy 250.19 581.66))
+      (xy 255.27 673.1)
+      (xy 250.19 673.1))
     (stroke
       (width 0)
       (type default))
     (uuid "e53e1781-53ff-56f2-8b42-e1727d63e243"))
   (label "VCTL"
-    (at 250.19 581.66 180)
+    (at 250.19 673.1 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -19460,14 +20051,14 @@
     (uuid "bc8b0b59-d0a9-5e45-8693-be6e559e5668"))
   (wire
     (pts
-      (xy 262.89 581.66)
-      (xy 267.97 581.66))
+      (xy 262.89 673.1)
+      (xy 267.97 673.1))
     (stroke
       (width 0)
       (type default))
     (uuid "d2176ae9-4e6a-5a47-b602-ae0066872e89"))
   (label "Q8_G"
-    (at 267.97 581.66 0)
+    (at 267.97 673.1 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -19504,13 +20095,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 259.08 421.64 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07470KL"
+    (property "MPN" "0805W8F4703T5E"
       (at 259.08 421.64 0)
       (effects
         (font
@@ -19586,13 +20177,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Diodes Incorporated"
+    (property "Manufacturer" "Hongjiacheng"
       (at 259.08 441.96 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "BZT52C5V1-7-F"
+    (property "MPN" "BZT52C5V1"
       (at 259.08 441.96 0)
       (effects
         (font
@@ -19767,13 +20358,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 259.08 487.68 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 259.08 487.68 0)
       (effects
         (font
@@ -19948,13 +20539,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 66.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07220KL"
+    (property "MPN" "0805W8F2203T5E"
       (at 411.47999999999996 66.04 0)
       (effects
         (font
@@ -20129,13 +20720,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 116.84 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 411.47999999999996 116.84 0)
       (effects
         (font
@@ -20211,13 +20802,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 139.7 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071ML"
+    (property "MPN" "0805W8F1004T5E"
       (at 411.47999999999996 139.7 0)
       (effects
         (font
@@ -20375,13 +20966,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 411.47999999999996 180.34 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07220KL"
+    (property "MPN" "0805W8F2203T5E"
       (at 411.47999999999996 180.34 0)
       (effects
         (font
@@ -20463,7 +21054,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B102KBANNNC"
+    (property "MPN" "CL21B102KBCNNNC"
       (at 411.47999999999996 203.2 0)
       (effects
         (font
@@ -20539,13 +21130,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" ""
+    (property "Manufacturer" "SamYoung"
       (at 182.88 312.42 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" ""
+    (property "MPN" "PXB 25V100 8*11.5"
       (at 182.88 312.42 0)
       (effects
         (font
@@ -21436,13 +22027,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 335.28 193.04 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 335.28 193.04 0)
       (effects
         (font
@@ -21518,13 +22109,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 335.28 215.9 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 335.28 215.9 0)
       (effects
         (font
@@ -21600,13 +22191,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 335.28 238.76 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B104KBCNNNC"
+    (property "MPN" "CC0805KRX7R9BB104"
       (at 335.28 238.76 0)
       (effects
         (font
@@ -21665,7 +22256,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "10u"
+    (property "Value" "22u"
       (at 335.28 255.27 0)
       (effects
         (font
@@ -21688,7 +22279,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21A106KAYNNNE"
+    (property "MPN" "CL21A226MAQNNNE"
       (at 335.28 261.62 0)
       (effects
         (font
@@ -21846,13 +22437,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 335.28 307.34 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-071ML"
+    (property "MPN" "0805W8F1004T5E"
       (at 335.28 307.34 0)
       (effects
         (font
@@ -21928,13 +22519,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "Viking Tech"
       (at 335.28 330.2 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07432KL"
+    (property "MPN" "ARG05FTC4323N"
       (at 335.28 330.2 0)
       (effects
         (font
@@ -22010,13 +22601,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 335.28 353.06 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21C820JBANNNC"
+    (property "MPN" "CC0805JRNPO9BN820"
       (at 335.28 353.06 0)
       (effects
         (font
@@ -22092,13 +22683,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 335.28 375.92 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21B392KBANNNC"
+    (property "MPN" "CC0805KRX7R9BB392"
       (at 335.28 375.92 0)
       (effects
         (font
@@ -22174,13 +22765,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 335.28 398.78 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0720KL"
+    (property "MPN" "0805W8F2002T5E"
       (at 335.28 398.78 0)
       (effects
         (font
@@ -22256,13 +22847,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Samsung Electro-Mechanics"
+    (property "Manufacturer" "Yageo"
       (at 335.28 421.64 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "CL21C820JBANNNC"
+    (property "MPN" "CC0805JRNPO9BN820"
       (at 335.28 421.64 0)
       (effects
         (font
@@ -22338,13 +22929,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 335.28 444.5 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-0720KL"
+    (property "MPN" "0805W8F2002T5E"
       (at 335.28 444.5 0)
       (effects
         (font
@@ -22420,13 +23011,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "Yageo"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 335.28 467.36 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "RC0805FR-07100KL"
+    (property "MPN" "0805W8F1003T5E"
       (at 335.28 467.36 0)
       (effects
         (font
