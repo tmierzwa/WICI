@@ -47,6 +47,14 @@ void startRxTask();        // po start(), przed odbiorem stosu
 // uśpienia) i powrót z uśpienia (sx1262_link.h, LinkDriver::resumed). Układy P1: false i nic.
 bool rxPending();
 void resumed(uint32_t nowMs);
+#if defined(WICI_V2)
+// Przetwornica 3,3 V w PWM na czas dźwięku brzęczyka (converter.h, tylko płytka v2): sound przed tone() (ms = 0
+// przy noTone), pollSound w każdym obiegu pętli kończy potrzebę po terminie, soundUntilMs to termin dla planu
+// czuwania (converter::NEVER bez dźwięku).
+void sound(uint32_t nowMs, uint32_t ms);
+void pollSound(uint32_t nowMs);
+uint32_t soundUntilMs(uint32_t nowMs);
+#endif
 // Odbiór stosu uzbrojony (rxArmed): pętla ustala go w każdym obiegu przed kontrolą radia (Bench::stackRxArmed
 // i stos pracuje; polecenia diagnostyczne, tryb przygotowania i halt go kasują). Steruje tylko alarmem
 // i kontrolą trybu; zadanie odbioru obsługuje układ zawsze, gdy sterownik jest w odbiorze.
