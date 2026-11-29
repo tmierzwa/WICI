@@ -135,6 +135,8 @@ Pytanie: czy przetwornica 3,3 V (U7) w Burst Mode od startu utrzyma napięcie pr
 
 ## Sesja 4: pobór DevKitC przez pin 3V3 bez USB (1,5 h)
 
+**Decyzja właściciela z 2026-11-29: ten pomiar robi się na zmontowanej v2, nie przed zamówieniem.** Procedura zostaje jako opis pomiaru; na v2 DevKitC jest zasilana z płytki tak samo, przez pin 3V3 bez USB.
+
 Zakres: [proby.md](proby.md#przed-płytką-v2), wiersz 3, i [elektronika, punkt 1](../../docs/spec/elektronika.md#zasilanie-stacji). Przekazanie sesji „v2-pomiar-3v3” ma ten pomiar jako ostatni krok, bez procedury, więc całość jest **(do uzgodnienia)**. Dowód: `evidence/devkitc-pobor-RRRR-MM-DD.md`.
 
 4.1. **Przygotowanie.**
