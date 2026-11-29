@@ -31,7 +31,7 @@ W, H, NOTCH, RADIUS = 200.0, 120.0, 12.0, 4.0
 LID_OFFSET = 10.0
 GAP = 0.6  # clearance between packed bodies, mm
 WIDE_GAP = 1.3  # between the bodies of parts on the 12 V side (IPC-2221B spacing needs room between their pads)
-WIDE = {'U6', 'C36', 'D13', 'D8', 'D9', 'R48', 'D16', 'Q8', 'R49', 'R50', 'Q13', 'R85', 'D12', 'R78', 'R70', 'Q4', 'R33', 'D5',
+WIDE = {'U6', 'C36', 'D13', 'D8', 'D9', 'R48', 'D16', 'Q8', 'R49', 'R50', 'Q13', 'D12', 'R78', 'R70', 'Q4', 'R33', 'D5',
         'R34', 'Q5', 'R35', 'R36', 'D15', 'R37', 'Q10', 'R53', 'R54', 'D14'}
 # More room for the escape tracks of route_pcb.py: fan-out on both sides of U6, 0.5 mm beyond the SOT-23 pads.
 EXTRA_GAP = {'U6': 2.6, 'Q4': 1.7, 'Q5': 1.7, 'Q8': 1.7, 'Q10': 1.7}
@@ -206,7 +206,7 @@ Q13_TURN = 90
 # packed parts of the block keep the places they had on the routed board before.
 U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'Q13': (7.6, -4.2, Q13_TURN),
             'D8': (4.68, -9.77, 90), 'Q11': (9.22, -9.55, 90), 'R72': (13.5, -8.0, 90),
-            'R50': (5.5, 5.5, 0), 'R85': (10.5, 5.5, 0), 'R86': (12.5, -2.5, 90), 'R87': (15.5, -2.5, 90)}
+            'R50': (5.5, 5.5, 0), 'R86': (12.5, -2.5, 90), 'R87': (15.5, -2.5, 90)}
 # FPC connector placed by its footprint origin, 13.8 mm below the panel glass as on v1.1
 # (hardware/dev-bench/tools/design.py: 9.4 mm glass to connector face plus 4.4 mm to the origin).
 J7_AT = (DISPLAY_CENTER[0], DISPLAY_CENTER[1] + DISPLAY_OUTLINE[1] / 2 + 13.8, 180)

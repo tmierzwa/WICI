@@ -748,6 +748,10 @@ def escapes(c):
         assert px > ex and k.ToMM(box.GetTop()) < ey - (px - ex) < k.ToMM(box.GetBottom()), \
             'Q13: gate pad must face pin 7 of U6'
         c.track([(ex, ey), (px, ey - (px - ex)), (px, py)], 'PWR_EN', 0.25)
+        # R86 and R87 join PWR_EN elsewhere: Freerouting cannot branch off a fixed track, only off a via or a pad
+        assert via_fits(c, ex, ey, 'PWR_EN'), 'no room for the PWR_EN via at pin 7 of U6'
+        c.via(ex, ey, 'PWR_EN')
+        c.anchor(ex, ey, 'PWR_EN', 0.25)
     # A via at the end of each escape track (not for GND and +3V3: plane_vias() adds theirs): Freerouting joins a
     # fixed track only at a via or a pad, and from a via it can go on on either layer.
     for (ref, pad), (ex, ey, _, _) in sorted(ends.items()):
