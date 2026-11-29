@@ -30,6 +30,7 @@ JLC = {
     'RC0805FR-07100KL': ('C149504', 'UNI-ROYAL', '0805W8F1003T5E'),     # Basic, 2.5 M
     'RC0805FR-071ML': ('C17514', 'UNI-ROYAL', '0805W8F1004T5E'),        # Basic, 1.6 M
     'RC0805FR-07470KL': ('C17709', 'UNI-ROYAL', '0805W8F4703T5E'),      # Basic, 330 k
+    'RC0805FR-0747KL': ('C17713', 'UNI-ROYAL', '0805W8F4702T5E'),       # Basic, 1.6 M
     'RC0805FR-07220KL': ('C17556', 'UNI-ROYAL', '0805W8F2203T5E'),      # Basic, 490 k
     'RC0805FR-0720KL': ('C4328', 'UNI-ROYAL', '0805W8F2002T5E'),        # Basic, 2.0 M
     'RC0805FR-07309KL': ('C57148', 'UNI-ROYAL', '0805W8F3093T5E'),      # Extended, 10 k (Yageo: 681)
@@ -462,13 +463,15 @@ part('U6', 'WICI:LTC2955-1', 'LTC2955ITS8-1', 'Package_TO_SOT_SMD:TSOT-23-8',
 # and LCSC on 2026-11-29; LTC2955-1 is the same die with EN active high. EN of -1 (rev. A, p. 3 and 12): when on, a
 # 1.2-2.8 uA current source from the internal LDO, VOH typically 4.3 V with VIN > 5 V and VIN - 0.5 V below (at least
 # 1.5 V at -0.5 uA over temperature); when off, pulled to GND by an internal N-MOSFET. Q13 turns it back into EN-bar
-# on the same net PWR_ENB, so R49, R50, D12 and Q8 stay as they were:
+# on the same net PWR_ENB, so D12 and Q8 stay as they were and R49, R50 keep their ratio:
 # - on: VGS of Q13 = VOH, about 3.1 V at VCTL 3.6 V (weak cells) and 4.3 V above 5 V, against its threshold of
-#   0.5-1.5 V at 1 mA; it sinks VCTL / 1 MOhm (R85) + VCTL / 1.1 MOhm (R49 + R50), at most about 70 uA at 35 V, plus
-#   about 0.2 mA through D12 above 15 V (as EN-bar of -2 did, which had to sink up to 1 mA);
-# - off: EN low, Q13 off, no current but leakage. R85 takes the place of the 900 kOhm pull-up inside -2: drain
-#   leakage of Q13 (BSS138, <= 0.5 uA at 25 C, about 1 uA at 60 C estimated) gives about 0.48 V on the gate of Q8
-#   (R85 || (R49 + R50)), as -2 did with its 0.45-1.35 MOhm, against the 1.1 V minimum threshold of BSS84AK;
+#   0.5-1.5 V at 1 mA; it sinks VCTL / 517 kOhm (R49 + R50), at most about 70 uA at 35 V, plus up to about 0.43 mA
+#   through D12 above 15 V (as EN-bar of -2 did, which had to sink up to 1 mA);
+# - off: EN low, Q13 off, no current but leakage. Inside -2 a 0.45-1.35 MOhm pull-up to VIN held EN-bar high; here
+#   only R49 + R50 do, so they are halved (1 MOhm / 100 kOhm before 2026-11-29, same 91 % on the gate): drain leakage
+#   of Q13 (BSS138, <= 0.5 uA at 25 C, about 1 uA at 60 C estimated) gives about 0.47 V on the gate of Q8 (R49),
+#   as -2 did, against the 1.1 V minimum threshold of BSS84AK. A separate 1 MOhm from VCTL to PWR_ENB (R85 in the
+#   first draft of 2026-11-29) does the same, but the router found no way for VCTL to it in this crowded block;
 # - U6 below its undervoltage lockout (VCTL < 1.0-1.3 V): EN is not driven, R86 holds the gate of Q13 low. R86 costs
 #   0.3-0.43 uA of the 1.2 uA minimum EN current only while on, nothing while off.
 # - R87 (470 kOhm from +3V3, about 7 uA) holds EN high while the station runs: the 1.2 uA source alone would leave
@@ -479,8 +482,6 @@ part('U6', 'WICI:LTC2955-1', 'LTC2955ITS8-1', 'Package_TO_SOT_SMD:TSOT-23-8',
 part('Q13', 'Transistor_FET:BSS138', 'BSS138', SOT23, {1: 'PWR_EN', 2: 'GND', 3: 'PWR_ENB'},
      mpn='BSS138LT1G', manufacturer='onsemi', spec='N-MOSFET 50 V, IDSS ≤0,5 µA, SOT-23',
      note='inwerter EN U6 (LTC2955-1) na EN̄: włączona stacja ściąga PWR_ENB do masy', lcsc='C82045')
-res('R85', '1M', 'VCTL', 'PWR_ENB', 'PWR_ENB wysoki przy wyłączonej stacji (zamiast 900 kΩ w LTC2955-2) mimo upływu Q13',
-    'RC0805FR-071ML')
 res('R86', '10M', 'PWR_EN', 'GND', 'bramka Q13 niska, gdy U6 bez zasilania (VCTL poniżej UVLO)', 'RC0805FR-0710ML')
 res('R87', '470k', '+3V3', 'PWR_EN', 'EN wysoki przy pracy mimo upływu na PWR_EN (samo źródło 1,2 µA w U6 to za mało)',
     'RC0805FR-07470KL')
@@ -515,8 +516,9 @@ cap('C65', '10n', 'PWR_PB', 'GND', 'wyłącznik: filtr RC przy J3', 'CL21B103KBA
 res('R47', '10k', '+3V3', 'PWR_INT', 'podciągnięcie INT (otwarty dren)', 'RC0805FR-0710KL')
 part('Q8', 'Transistor_FET:BSS84', 'BSS84AK', SOT23, {1: 'Q8_G', 2: 'VCTL', 3: 'ON'},
      mpn='BSS84AK,215', manufacturer='Nexperia', spec='P-MOSFET −50 V, SOT-23', note='szyna ON z sumy diodowej', lcsc='C127273')
-res('R49', '1M', 'VCTL', 'Q8_G', 'bramka Q8 do źródła; przy wyłączonej stacji PWR_ENB wisi na VCTL przez R85', 'RC0805FR-071ML')
-res('R50', '100k', 'Q8_G', 'PWR_ENB', 'EN̄ do bramki Q8: |VGS| = 91% VCTL, około 3 V przy ogniwach 4 V', 'RC0805FR-07100KL')
+res('R49', '470k', 'VCTL', 'Q8_G', 'bramka Q8 do źródła; przy wyłączonej stacji trzyma PWR_ENB przy VCTL mimo upływu Q13 '
+    '(zamiast 900 kΩ w LTC2955-2)', 'RC0805FR-07470KL')
+res('R50', '47k', 'Q8_G', 'PWR_ENB', 'Q13 do bramki Q8: |VGS| = 91% VCTL, około 3 V przy ogniwach 4 V', 'RC0805FR-0747KL')
 # R78 holds the ON rail down while the station is off. Without it only the gate dividers load the rail
 # (1.1 MOhm || 1.1 MOhm = 550 kOhm), and the drain leakage of Q8 (BSS84AK: <= 1 uA at 25 C, <= 2 uA at 150 C,
 # about 1.2 uA at 60 C estimated) would lift ON to about 0.66 V and the gates of Q5 and Q10 to about 0.6 V, close
