@@ -197,11 +197,11 @@ BOOST_AT = (63.0, 66.0)
 BOOST = {'U2': (0.0, 0.0, 0), 'L1': (-5.15, -2.7, 0), 'C8': (-0.3, -3.55, 0), 'C9': (4.45, 0.0, 0),
          'R22': (-1.4, 4.1, 270), 'R21': (1.2, 4.1, 90), 'C10': (3.85, 4.1, 90)}
 U6_AT = (152.0, 36.0)
-Q13_TURN = 0
+Q13_TURN = 90
 # Q13 (inverter of EN, LTC2955-1) stands at pin 7 (PWR_EN) with its gate towards it and is joined to it by hand: the
 # router kept closing that pin in between the VCTL tracks of pin 6 (it did so for R50, which stood here for EN-bar of
 # LTC2955-2).
-U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'Q13': (5.6, -3.2, Q13_TURN)}
+U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'Q13': (7.6, -4.2, Q13_TURN)}
 # FPC connector placed by its footprint origin, 13.8 mm below the panel glass as on v1.1
 # (hardware/dev-bench/tools/design.py: 9.4 mm glass to connector face plus 4.4 mm to the origin).
 J7_AT = (DISPLAY_CENTER[0], DISPLAY_CENTER[1] + DISPLAY_OUTLINE[1] / 2 + 13.8, 180)
