@@ -8,6 +8,7 @@
 | [polaczenia.md](polaczenia.md) | sygnały MCU i wszystkie sieci |
 | [uruchomienie.md](uruchomienie.md) | pierwsze uruchomienie zmontowanego prototypu krok po kroku, z warunkami przerwania |
 | [proby.md](proby.md) | plan prób pierwszych sztuk: program zasilania, stałe szacunku, T6 |
+| [przed-zamowieniem.md](przed-zamowieniem.md) | praca przy biurku przed zamówieniem prototypów: pomiary przetwornicy i DevKitC, przymiarka, zakupy, dzień zamówienia w JLC |
 | [bom.csv](bom.csv) | lista części z producentami, numerami i numerami LCSC, tam gdzie są już wybrane |
 | `cad/plytka-v2.kicad_sch`, `cad/plytka-v2.kicad_pcb`, `cad/plytka-v2.kicad_dru` | projekt KiCad 10.0.6: schemat, płytka 4-warstwowa ze ścieżkami i reguły projektu |
 | `checks/erc.json`, `checks/netlist.xml`, `checks/drc.json` | ERC (0 naruszeń), lista połączeń i DRC (0 naruszeń poza sitodrukiem, 0 niepołączonych; [Ścieżki](#ścieżki-2026-11-10)) |
