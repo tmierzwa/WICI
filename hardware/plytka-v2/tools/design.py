@@ -477,8 +477,9 @@ part('U6', 'WICI:LTC2955-1', 'LTC2955ITS8-1', 'Package_TO_SOT_SMD:TSOT-23-8',
 # - R87 (470 kOhm from +3V3, about 7 uA) holds EN high while the station runs: the 1.2 uA source alone would leave
 #   about 0.8 uA of margin against leakage on PWR_EN (condensation or flux residue of about 5 MOhm would turn the
 #   station off with no INT and no save). The data sheet allows a pull-up of EN to any voltage below 36 V that
-#   sources less than 1 mA (p. 14). +3V3 exists only while the station is on, so R87 costs nothing while off;
-#   at turn-off U6 pulls EN low (>= 1 mA) against it.
+#   sources less than 1 mA (p. 14). +3V3 is driven only while U6 is on, so R87 costs nothing while off; the
+#   back-feed of +3V3 through the 12 V divider (README, "Na pierwszych sztukach v2") needs Q4, i.e. U6 on, and
+#   whenever U6 has VIN it pulls EN low (>= 1 mA) against R87 (<= 4 uA at 1.8 V); at turn-off likewise.
 part('Q13', 'Transistor_FET:BSS138', 'BSS138', SOT23, {1: 'PWR_EN', 2: 'GND', 3: 'PWR_ENB'},
      mpn='BSS138LT1G', manufacturer='onsemi', spec='N-MOSFET 50 V, IDSS ≤0,5 µA, SOT-23',
      note='inwerter EN U6 (LTC2955-1) na EN̄: włączona stacja ściąga PWR_ENB do masy', lcsc='C82045')
