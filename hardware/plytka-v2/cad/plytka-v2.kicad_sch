@@ -8,7 +8,7 @@
     (date "2026-10-31")
     (rev "v2-wstępny")
     (comment 1 "ESP32-S3-DevKitC-1 v1.1 przez piny 3V3, Wio SX1262 na listwach, USB-C bez VBUS.")
-    (comment 2 "Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-2, LTC3115-1.")
+    (comment 2 "Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-1, LTC3115-1.")
     (comment 3 "Generowane z tools/design.py; nie edytować ręcznie. Nie zamawiać: schemat wstępny."))
   (lib_symbols
     (symbol "74xGxx:74LVC1G32"
@@ -6044,7 +6044,7 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
-    (symbol "WICI:LTC2955-2"
+    (symbol "WICI:LTC2955-1"
       (exclude_from_sim no)
       (in_bom yes)
       (on_board yes)
@@ -6054,7 +6054,7 @@
           (font
             (size 1.27 1.27))
           (justify left)))
-      (property "Value" "LTC2955-2"
+      (property "Value" "LTC2955-1"
         (at -7.62 -7.619999999999999 0)
         (effects
           (font
@@ -6072,13 +6072,13 @@
           (font
             (size 1.27 1.27))
           (hide yes)))
-      (property "Description" "Pushbutton on/off controller, active-low enable, TSOT-23-8"
+      (property "Description" "Pushbutton on/off controller, active-high enable, TSOT-23-8"
         (at 0 0 0)
         (effects
           (font
             (size 1.27 1.27))
           (hide yes)))
-      (symbol "LTC2955-2_0_1"
+      (symbol "LTC2955-1_0_1"
         (rectangle
           (start -7.62 6.35)
           (end 7.62 -6.35)
@@ -6087,7 +6087,7 @@
             (type default))
           (fill
             (type background))))
-      (symbol "LTC2955-2_1_1"
+      (symbol "LTC2955-1_1_1"
         (pin input line
           (at -10.16 3.81 0)
           (length 2.54)
@@ -6135,7 +6135,7 @@
         (pin output line
           (at 10.16 3.81 180)
           (length 2.54)
-          (name "~{EN}"
+          (name "EN"
             (effects
               (font
                 (size 1.27 1.27))))
@@ -10004,13 +10004,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "RAMXEED"
+    (property "Manufacturer" "Infineon"
       (at 640.08 45.72 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "MB85RS4MTPF-G-BCERE1"
+    (property "MPN" "CY15B104Q-SXI"
       (at 640.08 45.72 0)
       (effects
         (font
@@ -18289,7 +18289,7 @@
       (justify left))
     (uuid "317d5c97-46e2-50bd-9b5d-2c7d17a5d6be"))
   (symbol
-    (lib_id "WICI:LTC2955-2")
+    (lib_id "WICI:LTC2955-1")
     (at 259.08 45.72 0)
     (unit 1)
     (exclude_from_sim no)
@@ -18302,7 +18302,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "LTC2955ITS8-2"
+    (property "Value" "LTC2955ITS8-1"
       (at 259.08 34.29 0)
       (effects
         (font
@@ -18325,7 +18325,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "LTC2955ITS8-2#TRPBF"
+    (property "MPN" "LTC2955ITS8-1#TRMPBF"
       (at 259.08 45.72 0)
       (effects
         (font
@@ -18420,7 +18420,7 @@
       (width 0)
       (type default))
     (uuid "82bfa18c-b3cf-5ab7-b8f6-be65fc10c975"))
-  (label "PWR_ENB"
+  (label "PWR_EN"
     (at 274.32 41.91 0)
     (effects
       (font
@@ -18472,6 +18472,269 @@
         (size 1.27 1.27))
       (justify left))
     (uuid "9a5636b0-cb37-5fdb-8175-b61e5aa99260"))
+  (symbol
+    (lib_id "Transistor_FET:BSS138")
+    (at 259.08 584.2 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9d28bea7-4019-5675-8da8-6f202572d471")
+    (property "Reference" "Q13"
+      (at 259.08 574.04 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BSS138"
+      (at 259.08 576.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "onsemi"
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "BSS138LT1G"
+      (at 259.08 584.2 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "8bfa9d43-7b91-5e05-949a-c39d4b134d76"))
+    (pin "2"
+      (uuid "7eb54235-d616-57c9-ba7c-c0f30bbeada0"))
+    (pin "3"
+      (uuid "4f9c2172-7100-55a1-8976-bc5f11018c39"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "Q13")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 254.0 584.2)
+      (xy 248.92 584.2))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "4d474cd3-fc4f-54df-b9e3-1aa84271e716"))
+  (label "PWR_EN"
+    (at 248.92 584.2 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "67e3895e-cb21-5e80-91b2-58fc2e9b1f77"))
+  (wire
+    (pts
+      (xy 261.62 589.28)
+      (xy 261.62 594.36))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ec1dd3f8-84af-51f7-8665-89ebf4a9ed00"))
+  (label "GND"
+    (at 261.62 594.36 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "c22cc46a-ce07-5e80-97a1-555f37f2c603"))
+  (wire
+    (pts
+      (xy 261.62 579.12)
+      (xy 261.62 574.04))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6d57bc5f-0504-5552-b093-2ec3c1ac51af"))
+  (label "PWR_ENB"
+    (at 261.62 574.04 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d4ce5de6-5cd3-556e-8b91-f81fdbb289dd"))
+  (symbol
+    (lib_id "Device:R")
+    (at 259.08 609.6 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1d9d9f85-0e2b-5689-b4fe-cd6b73b83215")
+    (property "Reference" "R86"
+      (at 259.08 600.71 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10M"
+      (at 259.08 603.25 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0805W8F1005T5E"
+      (at 259.08 609.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "b1134db5-01f6-54bd-bd3b-3a0a0ef3ccb5"))
+    (pin "2"
+      (uuid "70221ca1-6fe1-5e16-b694-1ab2336fe80a"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "R86")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 259.08 605.79)
+      (xy 259.08 600.71))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "f2f6acb1-4203-5a0a-9cb3-da2932c8a5cf"))
+  (label "PWR_EN"
+    (at 259.08 600.71 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8f71518c-34a7-550d-a2f7-c2d7a0fadc59"))
+  (wire
+    (pts
+      (xy 259.08 613.41)
+      (xy 259.08 618.49))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "01584fb3-e03d-5e9c-83d2-765159250e3c"))
+  (label "GND"
+    (at 259.08 618.49 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "9c8f6639-9ea7-5875-9428-9fbe1f3baf94"))
+  (symbol
+    (lib_id "Device:R")
+    (at 259.08 632.46 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e4d0a9e2-4c6a-5138-b2bd-46470b864d30")
+    (property "Reference" "R87"
+      (at 259.08 623.57 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "470k"
+      (at 259.08 626.11 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0805W8F4703T5E"
+      (at 259.08 632.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "468a0942-dd6c-5067-8b73-4f8f23cbc60e"))
+    (pin "2"
+      (uuid "69602778-38b9-5a54-a670-36761ce238a9"))
+    (instances
+      (project "plytka-v2"
+        (path "/d6c0c90e-9866-5fd3-a68f-372aaa2256a2"
+          (reference "R87")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 259.08 628.65)
+      (xy 259.08 623.57))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "12c9b67f-9ec7-55fc-8bd6-01e3b4054b30"))
+  (label "+3V3"
+    (at 259.08 623.57 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "388eaa45-4be2-5490-bf33-a70607715f51"))
+  (wire
+    (pts
+      (xy 259.08 636.27)
+      (xy 259.08 641.35))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "899e02bc-b826-5641-aa3e-962e13265cdb"))
+  (label "PWR_EN"
+    (at 259.08 641.35 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d72e004f-e951-55c7-802c-9b3219ac1610"))
   (symbol
     (lib_id "Device:D")
     (at 259.08 254.0 0)
@@ -19405,7 +19668,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "1M"
+    (property "Value" "470k"
       (at 259.08 532.13 0)
       (effects
         (font
@@ -19428,7 +19691,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "0805W8F1004T5E"
+    (property "MPN" "0805W8F4703T5E"
       (at 259.08 538.48 0)
       (effects
         (font
@@ -19487,7 +19750,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "100k"
+    (property "Value" "47k"
       (at 259.08 554.99 0)
       (effects
         (font
@@ -19510,7 +19773,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "0805W8F1003T5E"
+    (property "MPN" "0805W8F4702T5E"
       (at 259.08 561.34 0)
       (effects
         (font
@@ -19557,7 +19820,7 @@
     (uuid "ca1e5d1f-a143-5231-b687-7dba6460d4a8"))
   (symbol
     (lib_id "Device:R")
-    (at 259.08 599.44 0)
+    (at 259.08 675.64 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -19565,35 +19828,35 @@
     (dnp no)
     (uuid "c1ebfff1-2614-5868-bb95-b400137af5f9")
     (property "Reference" "R78"
-      (at 259.08 590.55 0)
+      (at 259.08 666.75 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "100k"
-      (at 259.08 593.09 0)
+      (at 259.08 669.29 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-      (at 259.08 599.44 0)
+      (at 259.08 675.64 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 259.08 599.44 0)
+      (at 259.08 675.64 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Manufacturer" "UNI-ROYAL"
-      (at 259.08 599.44 0)
+      (at 259.08 675.64 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "MPN" "0805W8F1003T5E"
-      (at 259.08 599.44 0)
+      (at 259.08 675.64 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -19609,14 +19872,14 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 259.08 595.63)
-      (xy 259.08 590.55))
+      (xy 259.08 671.83)
+      (xy 259.08 666.75))
     (stroke
       (width 0)
       (type default))
     (uuid "3bcdc46b-f876-5fc5-bd0b-8527db9bb45d"))
   (label "ON"
-    (at 259.08 590.55 90)
+    (at 259.08 666.75 90)
     (effects
       (font
         (size 1.27 1.27))
@@ -19624,14 +19887,14 @@
     (uuid "21d92766-929c-588c-b1f9-4b1be289400f"))
   (wire
     (pts
-      (xy 259.08 603.25)
-      (xy 259.08 608.33))
+      (xy 259.08 679.45)
+      (xy 259.08 684.53))
     (stroke
       (width 0)
       (type default))
     (uuid "9a619b87-a8a6-59d0-ae10-cd32039ce8c6"))
   (label "GND"
-    (at 259.08 608.33 270)
+    (at 259.08 684.53 270)
     (effects
       (font
         (size 1.27 1.27))
@@ -19639,7 +19902,7 @@
     (uuid "c178b998-f125-5c00-92cc-a7220df127fd"))
   (symbol
     (lib_id "Device:D_Zener")
-    (at 259.08 581.66 0)
+    (at 259.08 655.32 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -19647,35 +19910,35 @@
     (dnp no)
     (uuid "86db22c0-982b-5437-bfdd-e3b2ebe2511e")
     (property "Reference" "D12"
-      (at 259.08 574.04 0)
+      (at 259.08 647.7 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Value" "BZT52C15"
-      (at 259.08 576.58 0)
+      (at 259.08 650.24 0)
       (effects
         (font
           (size 1.27 1.27))))
     (property "Footprint" "Diode_SMD:D_SOD-123"
-      (at 259.08 581.66 0)
+      (at 259.08 655.32 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Datasheet" ""
-      (at 259.08 581.66 0)
+      (at 259.08 655.32 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "Manufacturer" "Diodes Incorporated"
-      (at 259.08 581.66 0)
+      (at 259.08 655.32 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
     (property "MPN" "BZT52C15-7-F"
-      (at 259.08 581.66 0)
+      (at 259.08 655.32 0)
       (effects
         (font
           (size 1.27 1.27))
@@ -19691,14 +19954,14 @@
           (unit 1)))))
   (wire
     (pts
-      (xy 255.27 581.66)
-      (xy 250.19 581.66))
+      (xy 255.27 655.32)
+      (xy 250.19 655.32))
     (stroke
       (width 0)
       (type default))
     (uuid "e53e1781-53ff-56f2-8b42-e1727d63e243"))
   (label "VCTL"
-    (at 250.19 581.66 180)
+    (at 250.19 655.32 180)
     (effects
       (font
         (size 1.27 1.27))
@@ -19706,14 +19969,14 @@
     (uuid "bc8b0b59-d0a9-5e45-8693-be6e559e5668"))
   (wire
     (pts
-      (xy 262.89 581.66)
-      (xy 267.97 581.66))
+      (xy 262.89 655.32)
+      (xy 267.97 655.32))
     (stroke
       (width 0)
       (type default))
     (uuid "d2176ae9-4e6a-5a47-b602-ae0066872e89"))
   (label "Q8_G"
-    (at 267.97 581.66 0)
+    (at 267.97 655.32 0)
     (effects
       (font
         (size 1.27 1.27))
@@ -22174,13 +22437,13 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "Manufacturer" "UNI-ROYAL"
+    (property "Manufacturer" "Viking Tech"
       (at 335.28 330.2 0)
       (effects
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "MPN" "0805W8F4323T5E"
+    (property "MPN" "ARG05FTC4323N"
       (at 335.28 330.2 0)
       (effects
         (font
