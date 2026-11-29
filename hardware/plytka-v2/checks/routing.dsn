@@ -2818,33 +2818,6 @@
         (clearance 200)
       )
     )
-    (class VSYS,Later VSYS
-      (circuit
-        (use_via "Via[0-3]_800:400_um")
-      )
-      (rule
-        (width 800)
-        (clearance 200)
-      )
-    )
-    (class USB USB_DN USB_DP
-      (circuit
-        (use_via "Via[0-3]_600:300_um")
-      )
-      (rule
-        (width 250)
-        (clearance 200)
-      )
-    )
-    (class HV,LaterHV S12_CAP S12_DGATE S12_DVDT S12_HGATE S12_SW VCTL
-      (circuit
-        (use_via "Via[0-3]_600:300_um")
-      )
-      (rule
-        (width 300)
-        (clearance 310)
-      )
-    )
     (class HV ON ON_DIV PWR_ENB Q10_G Q4_G Q5_D Q5_G Q8_G V12_FLT V12_SW
       (circuit
         (use_via "Via[0-3]_600:300_um")
@@ -2854,22 +2827,13 @@
         (clearance 310)
       )
     )
-    (class Power,Later BST_SW CONV_VCC
+    (class HV,LaterHV S12_CAP S12_DGATE S12_DVDT S12_HGATE S12_SW VCTL
       (circuit
         (use_via "Via[0-3]_600:300_um")
       )
       (rule
-        (width 500)
-        (clearance 200)
-      )
-    )
-    (class VSYS BAT_IN BAT_R
-      (circuit
-        (use_via "Via[0-3]_800:400_um")
-      )
-      (rule
-        (width 800)
-        (clearance 200)
+        (width 300)
+        (clearance 310)
       )
     )
     (class HV12,LaterHV 12V_IN V12_F V12_MID
@@ -2896,6 +2860,15 @@
         (clearance 200)
       )
     )
+    (class Plane +3V3 GND
+      (circuit
+        (use_via "Via[0-3]_600:300_um")
+      )
+      (rule
+        (width 400)
+        (clearance 200)
+      )
+    )
     (class Power +3V3_RF +5V BZ_N BZ_P
       (circuit
         (use_via "Via[0-3]_600:300_um")
@@ -2905,12 +2878,39 @@
         (clearance 200)
       )
     )
-    (class Plane +3V3 GND
+    (class Power,Later BST_SW CONV_VCC
       (circuit
         (use_via "Via[0-3]_600:300_um")
       )
       (rule
-        (width 400)
+        (width 500)
+        (clearance 200)
+      )
+    )
+    (class USB USB_DN USB_DP
+      (circuit
+        (use_via "Via[0-3]_600:300_um")
+      )
+      (rule
+        (width 250)
+        (clearance 200)
+      )
+    )
+    (class VSYS BAT_IN BAT_R
+      (circuit
+        (use_via "Via[0-3]_800:400_um")
+      )
+      (rule
+        (width 800)
+        (clearance 200)
+      )
+    )
+    (class VSYS,Later VSYS
+      (circuit
+        (use_via "Via[0-3]_800:400_um")
+      )
+      (rule
+        (width 800)
         (clearance 200)
       )
     )

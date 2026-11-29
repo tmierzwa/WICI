@@ -1105,6 +1105,20 @@ def export_dsn(stage, only=None):
         text = text[:i] + text[end:]
     if planes:
         text = text[:first] + ''.join(sorted(planes)) + text[first:]
+    # The net classes after kicad_default come in the order of a hash map, which differs between the C++ libraries
+    # of macOS and Linux: sorted too, so a DSN written on either gives the same digest. A net is in one class only,
+    # so the order means nothing to the router.
+    classes, first = [], None
+    while (i := text.find('\n    (class ', 0 if first is None else first)) >= 0:
+        end = form_end(text, i + 5)
+        if text.startswith('\n    (class kicad_default ', i):
+            first = end
+            continue
+        classes.append(text[i:end])
+        first = i if first is None else first
+        text = text[:i] + text[end:]
+    if classes:
+        text = text[:first] + ''.join(sorted(classes)) + text[first:]
     dsn.write_text(text)
     return hashlib.sha256(text.encode()).hexdigest()
 

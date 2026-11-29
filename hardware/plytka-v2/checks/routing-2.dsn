@@ -2822,15 +2822,6 @@
         (clearance 200)
       )
     )
-    (class USB,Later USB_DN USB_DP
-      (circuit
-        (use_via "Via[0-3]_600:300_um")
-      )
-      (rule
-        (width 250)
-        (clearance 200)
-      )
-    )
     (class HV,LaterHV ON ON_DIV PWR_ENB Q10_G Q4_G Q5_D Q5_G Q8_G S12_CAP
       S12_DGATE S12_DVDT S12_HGATE S12_SW V12_FLT V12_SW VCTL
       (circuit
@@ -2838,6 +2829,15 @@
       )
       (rule
         (width 300)
+        (clearance 310)
+      )
+    )
+    (class HV12,LaterHV 12V_IN V12_F V12_MID
+      (circuit
+        (use_via "Via[0-3]_800:400_um")
+      )
+      (rule
+        (width 600)
         (clearance 310)
       )
     )
@@ -2853,22 +2853,13 @@
         (clearance 200)
       )
     )
-    (class VSYS,Later BAT_IN BAT_R VSYS
+    (class Plane +3V3 GND
       (circuit
-        (use_via "Via[0-3]_800:400_um")
+        (use_via "Via[0-3]_600:300_um")
       )
       (rule
-        (width 800)
+        (width 400)
         (clearance 200)
-      )
-    )
-    (class HV12,LaterHV 12V_IN V12_F V12_MID
-      (circuit
-        (use_via "Via[0-3]_800:400_um")
-      )
-      (rule
-        (width 600)
-        (clearance 310)
       )
     )
     (class Power,Later +3V3_RF +5V BST_SW BZ_N BZ_P CONV_VCC
@@ -2880,12 +2871,21 @@
         (clearance 200)
       )
     )
-    (class Plane +3V3 GND
+    (class USB,Later USB_DN USB_DP
       (circuit
         (use_via "Via[0-3]_600:300_um")
       )
       (rule
-        (width 400)
+        (width 250)
+        (clearance 200)
+      )
+    )
+    (class VSYS,Later BAT_IN BAT_R VSYS
+      (circuit
+        (use_via "Via[0-3]_800:400_um")
+      )
+      (rule
+        (width 800)
         (clearance 200)
       )
     )
