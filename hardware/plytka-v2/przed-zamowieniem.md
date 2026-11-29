@@ -238,8 +238,8 @@ Procedura podglądu: [README, „Sprawdzenie w podglądzie JLC”](README.md#spr
 **Opcje płytki** ([Liczba warstw](README.md#liczba-warstw-4))
 - [ ] 4 warstwy, 1,6 mm, stos JLC04161H-7628.
 - [ ] **Wykończenie ENIG, nie HASL:** płytki z montażem mają części bez nóżek (łącznik 12 V U5, diody ochronne D18 i D19).
-- [ ] **Przelotki: tented** (zakryte maską), jak na płytce testowej. Ustalają to pliki: płytka ma `tenting` obu stron, a Gerbery maski nie mają otworów nad przelotkami. Nie wybierać zatkanych ani wypełnionych (plugged, filled).
-- [ ] Kontrola impedancji: nie (USB Full Speed jej nie potrzebuje). Miedź zewnętrzna 1 oz, wewnętrzna 0,5 oz (domyślne dla stosu).
+- [ ] **Via Covering: Plugged** (przelotki zatkane tuszem maski, bez dopłaty). Tented formularz przy 4 warstwach wyszarza (stan 2026-11-29). Płytka zakłada przelotki zakryte maską (`tenting` obu stron, Gerbery maski bez otworów nad przelotkami), a zatkanie to spełnia; przy padzie termicznym U7 z sześcioma przelotkami jest nawet lepsze, bo cyna nie ucieka spod układu. Nie wybierać Epoxy ani Copper paste Filled & Capped (dopłata bez potrzeby).
+- [ ] Kontrola impedancji: nie (USB Full Speed jej nie potrzebuje). Miedź zewnętrzna 1 oz, wewnętrzna 0,5 oz (domyślne dla stosu). Specify Stackup: JLC04161H-7628, jeśli wybór nie zmienia ceny; inaczej No (płytka nie ma ścieżek z kontrolowaną impedancją, a odstępy wysokiego napięcia liczą się na warstwach zewnętrznych). Min via 0,3 mm (najmniejsza przelotka 0,3/0,6 mm), tolerancja obrysu ±0,2 mm.
 - [ ] **Znak JLC: „Remove mark”** (mała dopłata): sitodruk nie ma miejsca na numer zamówienia, więc bez tej opcji JLC drukuje go, gdzie zechce.
 - [ ] Maska zielona, test elektryczny flying probe (domyślne); bez złotych styków, otworów kastelowanych i metalizacji krawędzi.
 - [ ] **5 PCB, montaż 2 sztuk.**
