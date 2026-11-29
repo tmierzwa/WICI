@@ -24,6 +24,17 @@ Przy pracującym L0 w Burst Mode i 4,0 V: oscyloskop Vavg 3,22 V, Vmax 3,27 V, V
 
 Przed każdym startem: zasilacz wyłączony na 10 s, oscyloskop uzbrojony („Await Trigger”), włączenie wyjścia zasilacza.
 
+## Obciążenie jak przy nadawaniu
+
+L0 po starcie, 4,00 V, dołożone 60 mA z płytki testowej („30 mA” + „+30”, 55,0 Ω), odpowiednik nadawania radia przy 13 dBm (około 60 mA, [pomiar na L0](../../xiao-wici/evidence/prad-wio-2026-11-17.md)). Oscyloskop w trybie Auto, wartości rzeczywiste = oscyloskop + 0,12 V.
+
+| Tryb | Vavg (oscyloskop) | Vmin (oscyloskop) | Vavg rzeczywiste | Vmin rzeczywiste | Prąd wejścia (DPS-150) |
+|---|---|---|---|---|---|
+| Burst | 3,23 V | 3,17 V | około 3,35 V | około 3,29 V | 119,6 mA |
+| PWM | 3,18 V | 3,13 V | około 3,30 V | około 3,25 V | 103,5 mA |
+
+Burst Mode utrzymał napięcie przy pracy L0 i dodatkowych 60 mA; PWM spełnia kryterium ≥3,2 V z [T6 „Tor zasilania”](../../../docs/spec/odbior.md#próby) i przy tym obciążeniu bierze z wejścia o 16 mA mniej. Skoku obciążenia (nasadka zakładana w trakcie pracy z wyzwalaniem) nie mierzono.
+
 ## Wniosek
 
 Przy 4,0 V w Burst Mode od startu napięcie 3,3 V nie spadło poniżej około 3,21 V w żadnym z 12 startów; kryterium 3,0 V i próg nadzorcy FRAM (U3, 2,66–2,74 V) mają zapas. Według [README v2](../README.md#blokuje-zamówienie-prototypów): bez zmiany płytki i bez zmiany programu (PWM od startu niepotrzebny). Pojemność szyny L0 z płytką testową odpowiada v2; różnicę robią przewody około 10 cm.
