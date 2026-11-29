@@ -72,8 +72,8 @@ OWN_SYMBOLS = '(kicad_symbol_lib ' + ' '.join([
                [(O, 'DGATE', 1), (P, 'C', 12), (W, 'VS', 10), (P, 'CAP', 11), (O, 'HGATE', 8), (P, 'OUT', 9)],
                bottom=[(W, 'GND', 7)]),
     # ADI LTC2955 rev. A page 3, TS8 package.
-    own_symbol('LTC2955-2', 'Pushbutton on/off controller, active-low enable, TSOT-23-8', 'Package_TO_SOT_SMD:TSOT-23-8',
-               [(I, 'PB', 5), (I, 'ON', 1), (I, 'KILL', 2), (P, 'TMR', 3)], [(O, '~{EN}', 7), (O, 'INT', 8)],
+    own_symbol('LTC2955-1', 'Pushbutton on/off controller, active-high enable, TSOT-23-8', 'Package_TO_SOT_SMD:TSOT-23-8',
+               [(I, 'PB', 5), (I, 'ON', 1), (I, 'KILL', 2), (P, 'TMR', 3)], [(O, 'EN', 7), (O, 'INT', 8)],
                [(W, 'VIN', 6)], [(W, 'GND', 4)]),
     # ADI LTC3115-1 rev. C, pin functions, FE20 (same pin map as the JLC test board).
     own_symbol('LTC3115-1', '40 V buck-boost DC/DC, TSSOP-20 with exposed pad', 'WICI:LTC3115-1_FE20_CA',
@@ -129,7 +129,7 @@ GROUPS = [
     ['J2', 'F1', 'D4', 'U5', 'Q2', 'Q3', 'C30', 'C31', 'R30', 'R31', 'R32', 'C32', 'C38', 'C39', 'D20'],
     ['Q4', 'R33', 'D5', 'R34', 'Q5', 'R35', 'R36', 'D15', 'R37', 'R38', 'R39', 'C33', 'D6', 'R76'],
     ['J1', 'R40', 'D7', 'Q6', 'R41', 'Q7', 'R43', 'R44', 'R45', 'C34', 'D11', 'R77', 'C50'],
-    ['U6', 'J3', 'D18', 'R84', 'C65', 'C37', 'R70', 'R71', 'C53', 'D13', 'D8', 'D9', 'R46', 'C35', 'D10', 'C36', 'R47', 'R48', 'D16', 'Q11', 'R72', 'Q8', 'R49', 'R50', 'D12', 'R78'],
+    ['U6', 'J3', 'D18', 'R84', 'C65', 'C37', 'R70', 'R71', 'C53', 'D13', 'D8', 'D9', 'R46', 'C35', 'D10', 'C36', 'R47', 'R48', 'D16', 'Q11', 'R72', 'Q8', 'R49', 'R50', 'Q13', 'R85', 'R86', 'D12', 'R78'],
     ['U7', 'L2', 'C40', 'C41', 'C42', 'C43', 'C44', 'C45', 'C46', 'C47', 'R60', 'R61', 'R62', 'C48', 'C49',
      'R67', 'C51', 'R68', 'R63'],
     ['Q9', 'R51', 'Q10', 'R53', 'R54', 'D14', 'R55', 'C52', 'J4', 'R65', 'R66', 'U8', 'R73', 'R74', 'D17', 'Q12', 'R75'],
@@ -176,7 +176,7 @@ def generate():
            [A('title_block'), [A('title'), 'WICI płytka v2 (stacja pilotażowa), schemat wstępny'],
             [A('date'), '2026-10-31'], [A('rev'), 'v2-wstępny'],
             [A('comment'), 1, 'ESP32-S3-DevKitC-1 v1.1 przez piny 3V3, Wio SX1262 na listwach, USB-C bez VBUS.'],
-            [A('comment'), 2, 'Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-2, LTC3115-1.'],
+            [A('comment'), 2, 'Zasilanie: 4 × AA przez 1 Ω i Schottky, 12 V przez LM74800-Q1, LTC2955-1, LTC3115-1.'],
             [A('comment'), 3, 'Generowane z tools/design.py; nie edytować ręcznie. Nie zamawiać: schemat wstępny.']],
            [A('lib_symbols'), *symbols.values()]]
     items = [dict(p, at=at[p['ref']]) for p in PARTS]

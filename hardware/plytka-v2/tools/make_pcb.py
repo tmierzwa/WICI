@@ -31,7 +31,7 @@ W, H, NOTCH, RADIUS = 200.0, 120.0, 12.0, 4.0
 LID_OFFSET = 10.0
 GAP = 0.6  # clearance between packed bodies, mm
 WIDE_GAP = 1.3  # between the bodies of parts on the 12 V side (IPC-2221B spacing needs room between their pads)
-WIDE = {'U6', 'C36', 'D13', 'D8', 'D9', 'R48', 'D16', 'Q8', 'R49', 'R50', 'D12', 'R78', 'R70', 'Q4', 'R33', 'D5',
+WIDE = {'U6', 'C36', 'D13', 'D8', 'D9', 'R48', 'D16', 'Q8', 'R49', 'R50', 'Q13', 'R85', 'D12', 'R78', 'R70', 'Q4', 'R33', 'D5',
         'R34', 'Q5', 'R35', 'R36', 'D15', 'R37', 'Q10', 'R53', 'R54', 'D14'}
 # More room for the escape tracks of route_pcb.py: fan-out on both sides of U6, 0.5 mm beyond the SOT-23 pads.
 EXTRA_GAP = {'U6': 2.6, 'Q4': 1.7, 'Q5': 1.7, 'Q8': 1.7, 'Q10': 1.7}
@@ -197,9 +197,11 @@ BOOST_AT = (63.0, 66.0)
 BOOST = {'U2': (0.0, 0.0, 0), 'L1': (-5.15, -2.7, 0), 'C8': (-0.3, -3.55, 0), 'C9': (4.45, 0.0, 0),
          'R22': (-1.4, 4.1, 270), 'R21': (1.2, 4.1, 90), 'C10': (3.85, 4.1, 90)}
 U6_AT = (152.0, 36.0)
-# R50 stands at pin 7 (PWR_ENB) and is joined to it by hand: the router kept closing that pin in between the VCTL
-# tracks of pin 6.
-U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'R50': (5.6, -3.0, 270)}
+Q13_TURN = 0
+# Q13 (inverter of EN, LTC2955-1) stands at pin 7 (PWR_EN) with its gate towards it and is joined to it by hand: the
+# router kept closing that pin in between the VCTL tracks of pin 6 (it did so for R50, which stood here for EN-bar of
+# LTC2955-2).
+U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'Q13': (5.6, -3.2, Q13_TURN)}
 # FPC connector placed by its footprint origin, 13.8 mm below the panel glass as on v1.1
 # (hardware/dev-bench/tools/design.py: 9.4 mm glass to connector face plus 4.4 mm to the origin).
 J7_AT = (DISPLAY_CENTER[0], DISPLAY_CENTER[1] + DISPLAY_OUTLINE[1] / 2 + 13.8, 180)
@@ -229,7 +231,7 @@ REGIONS = [
     # Parts of the 12 V side stand WIDE_GAP apart (list WIDE), so a track or a via passes between them with the
     # high-voltage spacing.
     ('T', 137, 21, 172, 50, (152, 36), ['C37', 'R71', 'C53', 'D8', 'D9', 'R47', 'R48', 'D16', 'Q11', 'R72', 'Q8',
-                                        'R49', 'D12', 'R78']),
+                                        'R49', 'R50', 'R85', 'R86', 'D12', 'R78']),
     ('T', 137, 21, 172, 50, (142, 46), ['Q9', 'R51', 'Q10', 'R53', 'R54', 'D14', 'R55']),
     # UV divider with its switch and the divider of the automatic start, right of the EN3 notch under the OK hole;
     # the fused 12 V passes below them on L4.
