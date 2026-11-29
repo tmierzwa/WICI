@@ -201,7 +201,12 @@ Q13_TURN = 90
 # Q13 (inverter of EN, LTC2955-1) stands at pin 7 (PWR_EN) with its gate towards it and is joined to it by hand: the
 # router kept closing that pin in between the VCTL tracks of pin 6 (it did so for R50, which stood here for EN-bar of
 # LTC2955-2).
-U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'Q13': (7.6, -4.2, Q13_TURN)}
+# Q13 covers the old place of R50 and touches those of D8, Q11 and R72, so these and the resistors of the inverter
+# are fixed here too (2026-11-29): D8 and Q11 1.5 mm higher, the others in the free field right of U6, so that the
+# packed parts of the block keep the places they had on the routed board before.
+U6_GROUP = {'U6': (0.0, 0.0, 0), 'C36': (7.0, 0.325, 0), 'Q13': (7.6, -4.2, Q13_TURN),
+            'D8': (4.68, -9.77, 90), 'Q11': (9.22, -9.55, 90), 'R72': (13.5, -8.0, 90),
+            'R50': (5.5, 5.5, 0), 'R85': (10.5, 5.5, 0), 'R86': (12.5, -2.5, 90), 'R87': (15.5, -2.5, 90)}
 # FPC connector placed by its footprint origin, 13.8 mm below the panel glass as on v1.1
 # (hardware/dev-bench/tools/design.py: 9.4 mm glass to connector face plus 4.4 mm to the origin).
 J7_AT = (DISPLAY_CENTER[0], DISPLAY_CENTER[1] + DISPLAY_OUTLINE[1] / 2 + 13.8, 180)
@@ -230,8 +235,8 @@ REGIONS = [
     # Button controller and the enable switch of the converter in the free upper right, beside the converter.
     # Parts of the 12 V side stand WIDE_GAP apart (list WIDE), so a track or a via passes between them with the
     # high-voltage spacing.
-    ('T', 137, 21, 172, 50, (152, 36), ['C37', 'R71', 'C53', 'D8', 'D9', 'R47', 'R48', 'D16', 'Q11', 'R72', 'Q8',
-                                        'R49', 'R50', 'R85', 'R86', 'R87', 'D12', 'R78']),
+    ('T', 137, 21, 172, 50, (152, 36), ['C37', 'R71', 'C53', 'D9', 'R47', 'R48', 'D16', 'Q8',
+                                        'R49', 'D12', 'R78']),
     ('T', 137, 21, 172, 50, (142, 46), ['Q9', 'R51', 'Q10', 'R53', 'R54', 'D14', 'R55']),
     # UV divider with its switch and the divider of the automatic start, right of the EN3 notch under the OK hole;
     # the fused 12 V passes below them on L4.
