@@ -28,7 +28,8 @@
 // Stałe pochodzą z modelu energii (software/reference/obliczenia.py: komplet 4 × 4,5 Wh × 0,8, MCU 45 mA w pracy
 // i 3 mA w uśpieniu, ekran 0,5 mA, FRAM, przyciski i nadzorca 0,5 mA, dioda 0,35 V), z pomiaru modułu Wio-SX1262
 // z 2026-11-17 (odbiór 6,2 mA, nadawanie około 60 mA; hardware/xiao-wici/evidence/prad-wio-2026-11-17.md) i z
-// oszacowania sprawności LTC3115-1 przy 3,3 V (74–83%, hardware/r02/zasilanie.md; tu środek 78%). Metodę, miejsce
+// pomiaru sprawności LTC3115-1 przy 3,3 V na płytce testowej 2026-11-29 (Burst Mode, 4,0–7,3 V, 30–60 mA: 79–82%;
+// hardware/plytka-v2/evidence/przetwornica-sprawnosc-2026-11-29.md; przyjęte 80%, decyzja właściciela 2026-11-29). Metodę, miejsce
 // w FRAM i rozpoznanie nowego kompletu przyjął właściciel 2026-11-18; stałe trzeba zmierzyć na płytce v2.
 // Bez zależności od Arduino; sprawdzany na komputerze (tests/test_firmware_host.py).
 #pragma once
@@ -44,7 +45,7 @@ constexpr uint32_t SLEEP_UA = 3000;           // MCU w lekkim uśpieniu (z płyt
 constexpr uint32_t RADIO_RX_UA = 6200;        // Wio-SX1262 w odbiorze (stale)
 constexpr uint32_t RADIO_TX_UA = 60000;       // Wio-SX1262 w nadawaniu 13 dBm (zamiast odbioru)
 constexpr uint32_t OTHER_UA = 1000;           // ekran, FRAM, przyciski, nadzorca
-constexpr uint32_t EFFICIENCY_PERCENT = 78;   // LTC3115-1 przy 3,3 V
+constexpr uint32_t EFFICIENCY_PERCENT = 80;   // LTC3115-1 przy 3,3 V, Burst Mode (pomiar 2026-11-29)
 constexpr uint32_t DIODE_MV = 350;            // dioda ogniw
 constexpr uint32_t AVERAGE_WEIGHT = 30;       // średnia wykładnicza poboru: nowy pomiar z wagą 1/30
 constexpr uint16_t ABSENT_MV = 1000;          // poniżej: brak ogniw

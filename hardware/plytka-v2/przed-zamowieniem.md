@@ -4,6 +4,8 @@ Plan na 2026-11-29 dla właściciela: co trzeba zrobić osobiście (pomiary, prz
 
 **Razem: 8 sesji przy biurku, około 17–19 h pracy.** Najdłużej blokuje dostawa próbek obudowy (sesje 5 i 6). Jeśli przymiarka wymusi zmianę rozmieszczenia, dochodzi jeszcze nowy przebieg routera i sprawdzenia w repozytorium. Sesje 2–4 (przetwornica i DevKitC) można robić od razu, jeśli płytki testowe przetwornicy są już dostarczone.
 
+**Decyzje właściciela z 2026-11-29:** prototypy zamawia się bez czekania na przymiarkę (sesje 5 i 6 idą równolegle z produkcją, a zmiany rozmieszczenia z przymiarki trafiają do serii); ograniczenie prądu przy pierwszym włączeniu 0,10 A z wejścia ogniw bez modułów, 0,30 A z J2 i po włożeniu modułów (`proby.md` i `uruchomienie.md` ujednolicone); `EFFICIENCY_PERCENT` 80%. Znaki **⚠ ZMIANA PŁYTKI** przy przymiarce dotyczą więc płytek serii, nie prototypów.
+
 **Stan 2026-11-29:** sesje 2 i 3 zrobione, bez zmiany płytki i programu ([sprawność](evidence/przetwornica-sprawnosc-2026-11-29.md): Burst Mode 79–82% w zakresie ogniw; [start L0](evidence/przetwornica-start-2026-11-29.md): 12 startów przy 4,0/7,3/12,8 V bez spadku poniżej około 3,21 V, L0 + 60 mA w Burst Mode około 3,29 V, w PWM około 3,25 V). Prądy wyłączenia i bez obciążenia zmierzone tylko przy 4,0 V. Decyzje właściciela: skrzynka szara (1599KGYBAT), drugiego multimetru nie kupujemy. Otwarte: sesja 4, próbki obudowy (sesje 5 i 6), pliki po zmianie części (sesje 7 i 8, prowadzi je lokalna sesja właściciela).
 
 Znak **⚠ ZMIANA PŁYTKI** oznacza krok, którego wynik może wymusić zmianę v2 przed zamówieniem. Wtedy zamówienie czeka na poprawkę, nowy przebieg `build.sh` i ponowny podgląd JLC (sesja 8).
@@ -100,7 +102,7 @@ Procedura: [README przetwornicy, „Pomiar”](../przetwornica-3v3/README.md#pom
 - Podłączenie: przy 4,0 V PPK2 jako źródło (napięcie i prąd wejścia), 2D15P kolejno na TP1 i TP3; przy pozostałych napięciach DPS-150 z limitem 0,5 A, drugi multimetr na mA w szereg na wejściu, 2D15P na TP1 i TP3. Bez drugiego multimetru tylko punkty 4,0 V; zapisać to w raporcie.
 - Zapis: napięcie wejścia (TP1), prąd wejścia, napięcie wyjścia (TP3), prąd wyjścia (z rezystancji obciążenia zmierzonej przed włączeniem), tryb, sprawność.
 - Zaliczone: bez progu.
-- Decyzja zależna: `EFFICIENCY_PERCENT` (dziś 78%) w `firmware/src/cells.h` i Z11. Przy 74% model energii daje około 47 h, mniej niż W23 (48 h). Niska sprawność nie zmienia płytki przed zamówieniem prototypów; o 48 h rozstrzyga próba 10 na v2.
+- Decyzja zależna: `EFFICIENCY_PERCENT` (78%, od 2026-11-29 80% po pomiarze) w `firmware/src/cells.h` i Z11. Przy 74% model energii daje około 47 h, mniej niż W23 (48 h). Niska sprawność nie zmienia płytki przed zamówieniem prototypów; o 48 h rozstrzyga próba 10 na v2.
 
 ## Sesja 3: start L0 z płytki testowej przy 4 V (2,5 h)
 

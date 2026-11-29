@@ -1475,10 +1475,10 @@ class HostUnitTests(unittest.TestCase):
 
     @staticmethod
     def model_input_uw(awake_ms, slept_ms, tx_ms, mean_mv):
-        """cells.h niezależnie, w liczbach rzeczywistych: szyna 3,3 V, sprawność 78%, dioda 0,35 V."""
+        """cells.h niezależnie, w liczbach rzeczywistych: szyna 3,3 V, sprawność 80%, dioda 0,35 V."""
         total = awake_ms + slept_ms
         rail_ma = (awake_ms * 45 + slept_ms * 3) / total + 6.2 + 1.0 + tx_ms / total * (60 - 6.2)
-        return rail_ma * 3.3 / 0.78 * mean_mv / (mean_mv - 350) * 1000
+        return rail_ma * 3.3 / 0.80 * mean_mv / (mean_mv - 350) * 1000
 
     def test_cells_hours_from_energy_balance(self):
         # Bilans energii (przyjęty 2026-11-18): godziny = (14,4 Wh − zużyte) / średni pobór, pobór ze stałych prądów
@@ -1489,7 +1489,7 @@ class HostUnitTests(unittest.TestCase):
         self.assertAlmostEqual(out[1][2], uw, delta=uw * 0.01)
         self.assertAlmostEqual(out[1][1], uw * 60 / 3600, delta=2)
         self.assertEqual(out[1][3], int((14400000 - out[1][1]) / out[1][2]))
-        self.assertTrue(55 <= out[1][3] <= 65)   # MCU stale bez uśpienia: około 61 h
+        self.assertTrue(55 <= out[1][3] <= 65)   # MCU stale bez uśpienia: około 63 h
         # Czuwanie (MCU śpi 95% czasu) z nadawaniem 1%: kilka razy dłużej.
         out = self.cells("B-", "0/0/0/6000/6000/1", "3000/57000/600/6000/6000/1")
         uw = self.model_input_uw(3000, 57000, 600, 6000)

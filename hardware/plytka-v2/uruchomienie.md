@@ -130,7 +130,7 @@ Szyny do masy. Projekt nie ma na żadnej szynie oporu do masy mniejszego niż se
 ### 3a. Z wejścia ogniw (J1), stacja wyłączona
 
 1. Przy wyłączonym wyjściu ustaw 6,0 V.
-2. Ustaw ograniczenie prądu 0,10 A [przetwornica-3v3/README.md, „Pomiar”: pierwsze włączenie 100–200 mA].
+2. Ustaw ograniczenie prądu 0,10 A [przetwornica-3v3/README.md, „Pomiar”: pierwsze włączenie 100–200 mA; decyzja właściciela z 2026-11-29: 0,10 A z wejścia ogniw bez modułów, 0,30 A z J2 i po włożeniu modułów, jak w próbie 1 [proby.md]].
 3. Wtyczka J1: plus zasilacza na przewód „plus”, minus na przewód z taśmą. Włóż wtyczkę do J1.
 4. Włącz wyjście.
 5. Odczytaj prąd. Oczekiwane: 0,000–0,005 A (stacja wyłączona bierze około 13 µA, czego ten zasilacz nie pokaże) [README, „Na pierwszych sztukach v2”, prąd w stanie wyłączonym].
