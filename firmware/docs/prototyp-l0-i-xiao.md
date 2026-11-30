@@ -199,6 +199,7 @@ Stacja nie mierzy prądu, więc godziny liczy bilans energii (`src/cells.h`, prz
 | MCU bez uśpienia / w uśpieniu | 45 mA / 3 mA | model energii (środkowy wariant ESP32-S3, czuwanie) |
 | radio w odbiorze / w nadawaniu 13 dBm | 6,2 mA / około 60 mA | pomiar Wio-SX1262 z 2026-11-17 ([raport](../../hardware/xiao-wici/evidence/prad-wio-2026-11-17.md)) |
 | ekran, FRAM, przyciski, nadzorca | 1,0 mA | model energii (0,5 + 0,5 mA) |
+| rezystory do masy na liniach stale wysokich | 3,96 mA | projekt płytki v2: R12 1 kΩ na resecie radia (3,3 mA), R64 10 kΩ na RXEN i R19 10 kΩ na DISP ekranu (po 0,33 mA); przegląd 2026-11-29 |
 | sprawność LTC3115-1 przy 3,3 V | 80% | pomiar na płytce testowej 2026-11-29, Burst Mode w zakresie ogniw 79–82% ([dowód](../../hardware/plytka-v2/evidence/przetwornica-sprawnosc-2026-11-29.md)); wcześniej 78%, środek oszacowania 74–83% |
 | spadek na diodzie ogniw | 0,35 V | model energii |
 
