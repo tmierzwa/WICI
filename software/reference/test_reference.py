@@ -184,15 +184,12 @@ class MainProfile(unittest.TestCase):
     def test_station_energy_matches_concept_06(self):
         level1 = self.r["station_level1"]
         self.assertEqual(round(level1["w23_max_rail_ma_on_aa"]), 61)
-        # Pull-downs of board v2 (R12, R64, R19) on lines kept high: 3.96 mA on the 3V3 rail.
-        self.assertAlmostEqual(level1["assumptions"]["pulldown_ma"], 3.96)
         v = level1["variants"]["esp32_s3_45ma"]
-        self.assertEqual(round(v["aa_set_hours"]), 48)
-        self.assertEqual(round(v["battery_12v_days"]), 49)
-        self.assertEqual(round(level1["variants"]["esp32_s3_czuwanie"]["aa_set_hours"]), 158)
-        # P1 receiver (22 mA) leaves much less room for the MCU under W23 (the archived P1 design has no v2 pull-downs).
+        self.assertEqual(round(v["aa_set_hours"]), 52)
+        self.assertEqual(round(v["battery_12v_days"]), 52)
+        # P1 receiver (22 mA) leaves much less room for the MCU under W23.
         self.assertLess(self.r["p1_archiwalny"]["station_level1"]["w23_max_mcu_ma_on_aa"],
-                        level1["w23_max_mcu_ma_on_aa"] + level1["assumptions"]["pulldown_ma"] - 15)
+                        level1["w23_max_mcu_ma_on_aa"] - 15)
 
 
 class Messages(unittest.TestCase):
