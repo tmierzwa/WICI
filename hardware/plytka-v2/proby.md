@@ -65,6 +65,8 @@ Program rozpoznaje źródło po napięciu 12 V, a nie po stanie łącznika ([pom
 - **odcięcie:** łącznik odcina przy 10,6–11,3 V, a program uznaje ogniwa dopiero poniżej 10,5 V. Gdy sztuka odcina np. przy 11,0 V, przy 10,5–11,0 V ekran pokazuje 12 V bez `odlaczone_12v`, energia z ogniw się nie liczy, a wyłączenie przy 4,0 V nie zadziała;
 - **OVP:** próg OVP ma tolerancję 16,32–17,30 V ([Na pierwszych sztukach v2](README.md#na-pierwszych-sztukach-v2)), a program ma 17 V. Gdy sztuka odcina przy 16,5 V, przy 16,5–17 V program pokazuje 12 V bez alarmu. Gdy odcina przy 17,2 V, przy 17,0–17,2 V pokazuje `za_wysokie_12v`, choć wejście jeszcze działa.
 
+Bez ogniw program nigdy nie wyłącza stacji (od 2026-11-29), więc w tych pasmach stacja bez ogniw najwyżej pokazuje złe źródło. Błąd ADC (do około 2%) poszerza każde pasmo o około 0,2 V przy 10,5 V i 0,35 V przy 17 V.
+
 Próba 4 mierzy rzeczywiste progi obu sztuk. Pasmo załączenia leży w zwykłej pracy, więc decyzja właściciela jest potrzebna niezależnie od wyniku. Możliwe kierunki: rozpoznanie po napięciu ogniw (przy pracy z 12 V ogniwa nie są obciążone, więc ich napięcie rośnie), progi programu na drugim skraju pasm albo pozostawienie jako znane ograniczenie. Pomiar VSYS wymagałby zmiany płytki: wolnego pinu ADC nie ma ([przydział pinów](README.md#przydział-pinów)).
 
 ## Co zmienia wynik

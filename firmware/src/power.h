@@ -15,7 +15,11 @@
 //   włożony przy 12 V, jak każe instrukcja). Alarm jest też przy pracy z 12 V bez ogniw (średnia około 0 V):
 //   stacja nie ma wtedy rezerwy;
 // - kontrolowane wyłączenie przy średniej poniżej SHUTDOWN_MV, tylko przy pracy z ogniw (przy 12 V stacja ma
-//   zasilanie). Samo wyłączenie (zapis, `wylaczanie`, `mozna_wyjac`, KILL) robi program wyłącznika.
+//   zasilanie) i tylko z włożonymi ogniwami: ostatni pomiar od cells::ABSENT_MV. Bez ogniw stację może zasilać
+//   tylko 12 V (albo USB na stole), więc wyłączenie nigdy nie jest właściwe; tak było przy pomiarze 12 V tuż pod
+//   MAINS_OFF_MV, gdy łącznik jeszcze przewodzi (odcina przy 10,58–11,24 V, a ADC może zaniżać o 1–2%): program
+//   uznawał ogniwa z pustą średnią i wysyłał KILL, a samo stałe 12 V nie włącza stacji z powrotem (przegląd
+//   z 2026-11-29). Samo wyłączenie (zapis, `wylaczanie`, `mozna_wyjac`, KILL) robi program wyłącznika.
 //
 // Źródło zasilania jak łącznik 12 V (elektronika.md, tabela stanów 12 V): ogniwa, gdy pomiar 12 V jest poniżej
 // MAINS_OFF_MV albo powyżej MAINS_HIGH_MV (wejście odcięte przez OVP); 12 V od MAINS_ON_MV; w paśmie między
@@ -30,6 +34,8 @@
 #pragma once
 
 #include <stdint.h>
+
+#include "cells.h"
 
 namespace power {
 
@@ -101,7 +107,9 @@ public:
     Alarm alarm() const {
         return replace_ ? Alarm::REPLACE_CELLS : mainsHigh() ? Alarm::MAINS_HIGH : mainsLow() ? Alarm::MAINS_LOW : Alarm::NONE;
     }
-    bool shutdown() const { return measured() && source_ == Source::CELLS && cellsMv_ < SHUTDOWN_MV; }
+    bool shutdown() const {
+        return measured() && source_ == Source::CELLS && lastCellsMv_ >= cells::ABSENT_MV && cellsMv_ < SHUTDOWN_MV;
+    }
 
 private:
     bool started_ = false;

@@ -262,7 +262,7 @@
   "firmware/src/platform_esp32.cpp": "9dec0f8821c757068be2f6fc96c5d897c32f43d24cb5c9a6e2eb9e1b0f7771d2",
   "firmware/src/platform_nrf.cpp": "1027ef947ad2db640b3068f9c04fedd86b707fa6683c606236d79e8af13f051d",
   "firmware/src/power.cpp": "8f5ad39bd0618c54d4cc3b112334d452fb075e408b9fb82168373a89a087f275",
-  "firmware/src/power.h": "82d114ac21f4b3cea7eb4a58e4dfdb294fabad7b62f36165990e3cefd5ec4447",
+  "firmware/src/power.h": "bbfbfaa737b9486f78328c8c26f98fb5e73e1934294d43598b8fe1d75daeae69",
   "firmware/src/radio_console.h": "6a2ef0beeff85a0bac2cdeeda8d96cdd36e2fefcb34d3691772e7939a00792dd",
   "firmware/src/radio_console_cc1120.cpp": "d68a9db5c784d1fadc15bde379f4618dec7b65a9c1a6dd8f22cc4476319e2e24",
   "firmware/src/radio_console_s2lp.cpp": "7dc1da66c8ca41ce4106fc9eaa2d249171921f9d57f3b31a73e01fdd247cd2b9",

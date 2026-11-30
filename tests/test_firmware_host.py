@@ -1719,6 +1719,20 @@ class HostUnitTests(unittest.TestCase):
         self.assertEqual(self.power_reads([(800, 0)])[0], ["3920", "3920", "0", "aa", "1", "1", "0", "wymien_ogniwa"])
         self.assertEqual(self.power_reads([(800, 800)])[0][3:6], ["12v", "1", "0"])
 
+    def test_power_no_shutdown_without_cells(self):
+        # power.h: bez ogniw (ostatni pomiar poniżej cells::ABSENT_MV) program nie wyłącza stacji, nawet gdy pomiar
+        # 12 V wypada poza pasmem łącznika: tuż pod 10,5 V (łącznik odcina dopiero przy 10,58–11,24 V, ADC zaniża
+        # o 1–2%) albo powyżej 17 V (próg OVP 16,32–17,30 V). Bez ogniw stację zasila tylko 12 V (przegląd 2026-11-29).
+        for mains in (650, 1063):
+            reads = self.power_reads([(0, mains)] * 3)
+            self.assertEqual([(r[3], r[5]) for r in reads], [("aa", "0")] * 3, mains)
+        # Słabe ogniwa przy tym samym pomiarze 12 V: wyłączenie jak dotąd; po wyjęciu ogniw już nie.
+        reads = self.power_reads([(800, 650), (0, 650)])
+        self.assertEqual([(r[1], r[3], r[5]) for r in reads], [("3920", "aa", "1"), ("0", "aa", "0")])
+        # Próg obecności: 1,0 V na komplecie (pin 205 mV × 4,9 = 1004 mV) to już ogniwa, 200 mV (980 mV) jeszcze nie.
+        self.assertEqual(self.power_reads([(205, 650)])[0][5], "1")
+        self.assertEqual(self.power_reads([(200, 650)])[0][5], "0")
+
     def test_new_message_beep_respects_mute_only(self):
         # Wyciszenie dotyczy tylko zwykłego sygnału nowej wiadomości; po starcie bez sygnału za stare.
         self.assertEqual([b for _, b in self.annun("0//3", "100//4", "200//4", "300//3", "400//4")], [0, 100, 0, 0, 100])
