@@ -607,9 +607,9 @@
   ],
   "source_hashes": {
     "reference.py": "5bd7940e886cc8f849a0955a83f36b894800289804a1b2f388549c0bc4d663d5",
-    "test_reference.py": "ef81b1876aa6e0903ab8156699a3d8307fff2d1be68ad066c0bfcc8067e237ca",
+    "test_reference.py": "3f73c4a3206bcc4c804b1a14f48e4ad49e4bfc20a6bac3513eac274313d691a9",
     "schema.sql": "f93c98118c4b5cd4d5d79bd0d704cba04da7058935b86e473092e3437203df7e",
-    "obliczenia.py": "693cd361875ab5a11524d22a0338cf538b6ef07a5c3e29ebfbac56177a91aa8f",
+    "obliczenia.py": "377b4a418e4dec439aba62b9ff7fa851d05c0e91560d5b77118adfd6c68d9d8b",
     "envelope.py": "15d2ef1ced467799da43ee0ec64126e78a86ba268a8bcb0245dd576abcd0d9c3",
     "test_envelope.py": "56a1248c918646fa393e63f6c5f5a5a58a315130caf7b95f68adf4fcf0f43651",
     "../laptop/wici/envelope.py": "917e3e8268d3295d5cb2ad0b1ea2d0a5abdf7aea7eb2a22c4c37468a2d18588a"
