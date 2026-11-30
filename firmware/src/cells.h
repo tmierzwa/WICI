@@ -26,7 +26,8 @@
 // - Licznik i ostatnie napięcie leżą w FRAM (journal::Journal::writeCells), więc przetrwają restart i wyłączenie.
 //
 // Stałe pochodzą z modelu energii (software/reference/obliczenia.py: komplet 4 × 4,5 Wh × 0,8, MCU 45 mA w pracy
-// i 3 mA w uśpieniu, ekran 0,5 mA, FRAM, przyciski i nadzorca 0,5 mA, dioda 0,35 V), z pomiaru modułu Wio-SX1262
+// i 3 mA w uśpieniu, ekran 0,5 mA, FRAM, przyciski i nadzorca 0,5 mA, rezystory do masy na liniach trzymanych wysoko
+// 3,96 mA, dioda 0,35 V), z pomiaru modułu Wio-SX1262
 // z 2026-11-17 (odbiór 6,2 mA, nadawanie około 60 mA; hardware/xiao-wici/evidence/prad-wio-2026-11-17.md) i z
 // pomiaru sprawności LTC3115-1 przy 3,3 V na płytce testowej 2026-11-29 (Burst Mode, 4,0–7,3 V, 30–60 mA: 79–82%;
 // hardware/plytka-v2/evidence/przetwornica-sprawnosc-2026-11-29.md; przyjęte 80%, decyzja właściciela 2026-11-29). Metodę, miejsce
@@ -44,7 +45,15 @@ constexpr uint32_t AWAKE_UA = 45000;          // MCU bez uśpienia
 constexpr uint32_t SLEEP_UA = 3000;           // MCU w lekkim uśpieniu (z płytką DevKitC i wybudzeniami)
 constexpr uint32_t RADIO_RX_UA = 6200;        // Wio-SX1262 w odbiorze (stale)
 constexpr uint32_t RADIO_TX_UA = 60000;       // Wio-SX1262 w nadawaniu 13 dBm (zamiast odbioru)
-constexpr uint32_t OTHER_UA = 1000;           // ekran, FRAM, przyciski, nadzorca
+// Rezystory do masy na liniach, które program trzyma stale wysoko (także w lekkim uśpieniu, board::SLEEP_HOLD):
+// R12 1 kΩ na RF_RESET (NRESET radia wysoki przez cały czas pracy): 3,3 V / 1 kΩ = 3300 µA; R64 10 kΩ na RXEN
+// (wysoki w odbiorze, czyli poza nadawaniem): 330 µA; R19 10 kΩ na DISP ekranu (wysoki po wyczyszczeniu
+// ekranu): 330 µA. Razem 3960 µA. R64 nie płynie w czasie nadawania; to najwyżej 1/13 czasu i 25 µA średnio,
+// więc model liczy go stale (szacunek odrobinę za wysoki, po bezpiecznej stronie). Pozostałe rezystory do masy
+// na liniach MCU (R13 CS ekranu, R43 DIV_EN, R63 PWM_SYNC, R72 KILL_MCU, R4 brzęczyka) są wysokie tylko
+// chwilami, a podciągnięcia do 3,3 V (CS, przyciski, INT) płyną tylko przy stanie niskim.
+constexpr uint32_t PULLDOWN_UA = 3300 + 330 + 330;
+constexpr uint32_t OTHER_UA = 1000 + PULLDOWN_UA;   // ekran, FRAM, przyciski, nadzorca i PULLDOWN_UA
 constexpr uint32_t EFFICIENCY_PERCENT = 80;   // LTC3115-1 przy 3,3 V, Burst Mode (pomiar 2026-11-29)
 constexpr uint32_t DIODE_MV = 350;            // dioda ogniw
 constexpr uint32_t AVERAGE_WEIGHT = 30;       // średnia wykładnicza poboru: nowy pomiar z wagą 1/30
