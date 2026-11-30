@@ -238,9 +238,20 @@ Procedura podglądu: [README, „Sprawdzenie w podglądzie JLC”](README.md#spr
 **Opcje płytki** ([Liczba warstw](README.md#liczba-warstw-4))
 - [ ] 4 warstwy, 1,6 mm, stos JLC04161H-7628.
 - [ ] **Wykończenie ENIG, nie HASL:** płytki z montażem mają części bez nóżek (łącznik 12 V U5, diody ochronne D18 i D19).
-- [ ] Przelotki zakryte maską, jak na płytce testowej. README v2 tego nie ustala, więc potwierdzić z sesją w repozytorium przed zamówieniem.
+- [ ] **Via Covering: Plugged** (przelotki zatkane tuszem maski, bez dopłaty). Tented formularz przy 4 warstwach wyszarza (stan 2026-11-29). Płytka zakłada przelotki zakryte maską (`tenting` obu stron, Gerbery maski bez otworów nad przelotkami), a zatkanie to spełnia; przy padzie termicznym U7 z sześcioma przelotkami jest nawet lepsze, bo cyna nie ucieka spod układu. Nie wybierać Epoxy ani Copper paste Filled & Capped (dopłata bez potrzeby).
+- [ ] Kontrola impedancji: nie (USB Full Speed jej nie potrzebuje). Miedź zewnętrzna 1 oz, wewnętrzna 0,5 oz (domyślne dla stosu). Specify Stackup: JLC04161H-7628, jeśli wybór nie zmienia ceny; inaczej No (płytka nie ma ścieżek z kontrolowaną impedancją, a odstępy wysokiego napięcia liczą się na warstwach zewnętrznych). Min via 0,3 mm (najmniejsza przelotka 0,3/0,6 mm), tolerancja obrysu ±0,2 mm.
+- [ ] **Znak JLC: „Remove mark”** (mała dopłata): sitodruk nie ma miejsca na numer zamówienia, więc bez tej opcji JLC drukuje go, gdzie zechce.
+- [ ] Maska zielona, test elektryczny flying probe (domyślne); bez złotych styków, otworów kastelowanych i metalizacji krawędzi.
 - [ ] **5 PCB, montaż 2 sztuk.**
-- [ ] Montaż obu stron: SMD od góry, przewlekane od spodu i od góry (przycisk przygotowania SW6, zworka JP3, dioda alarmu D1, brzęczyk BZ1).
+- [ ] Montaż obu stron: SMD od góry, przewlekane od spodu i od góry (przycisk przygotowania SW6, zworka JP3, dioda alarmu D1, brzęczyk BZ1). Od spodu są tylko części przewlekane, więc szablonu do pasty od spodu nie trzeba (jeśli formularz pyta, odpowiedzieć, że nie).
+- [ ] **PCBA: Standard**, nie Economic: Economic nie montuje części przewlekanych ani obu stron.
+- [ ] **Ramki technologiczne (edge rails) dodane przez JLC**: płytka nie ma ramek ani znaczników (fiducial), a JLC wymaga ich przy montażu i dodaje je samo. Obrys nie jest prostokątem (narożniki 12 × 12 mm, wycięcie EN3, język USB-C do y 124,5 mm), więc w uwagach poprosić o ramki na krótkich krawędziach (x 0 i x 200 mm, odcinki proste y 12–108 mm), z mostkami (mouse bites) z dala od C38, R38 i R70, które stoją 1,1–1,7 mm od krawędzi. Ramka na długiej krawędzi przy y 120 mm koliduje z gniazdem USB-C (J4). Formularz sam z siebie dodaje ramki na długich krawędziach (stan 2026-11-29), więc bez uwagi ramka trafi na J4.
+- [ ] **Depanel boards & edge rail before delivery: Yes**: JLC odcina ramki przed wysyłką; zostają tylko resztki mostków do spiłowania (lista „Po dostawie”).
+- [ ] **„Confirm Production File” zaznaczone**: przed produkcją JLC przysyła panel z ramkami do zatwierdzenia; sprawdzić położenie ramek i mostków. Tak samo **„Confirm Parts Placement: Yes”**: JLC przysyła rozmieszczenie części po swojej korekcie obrotów do zatwierdzenia.
+- [ ] **Assembly remark: Yes**, w polu jeden tekst (zawiera prośbę o ramki z punktu wyżej): „Please add the edge rails on the short sides (x = 0 and x = 200 mm), not on the long sides: the USB-C connector J4 overhangs the bottom edge by about 1.6 mm. Keep mouse bites away from C38, R38 and R70 (1.1–1.7 mm from the edge). D20 is intentionally not fitted; solder paste on its pads is acceptable. Please seat all through-hole parts flush with the board.” Ostatnie zdanie dlatego, że dioda alarmu D1 ma najwyżej 0,45 mm zapasu do frontu, gdy siedzi kołnierzem na płytce.
+- [ ] **Board Cleaning: No.** Mycie całej płytki (rozpuszczalnik albo suchy lód) trafia w przycisk przygotowania SW6 (Omron B3F-1000, nieuszczelniony) i w otwór dźwiękowy brzęczyka BZ1. Topnik ma znaczenie tylko przy węźle EN sterownika przycisku zasilania, a tę okolicę myje się ręcznie po dostawie (lista „Po dostawie”). Conformal Coating też nie (zawiera mycie).
+- [ ] Solder Paste: High temp. (bezołowiowa, domyślna); Shortage Preference: **Require Full Quantity** (przy braku części zamówienie staje, zamiast płytki bez części); Flying Probe Test montażu, Function test, Bake Components, Nitrogen: No; Photo Confirmation według uznania.
+- [ ] Pole „Product Description” może pokazywać `jlcpcb_missing_text` (błąd tekstu formularza, stan 2026-11-30). Jeśli przy kasie pojawi się pole opisu towaru do odprawy, wpisać „Printed circuit board assembly”.
 
 **Stany magazynu JLC** (odczyt w dniu zamówienia, zapis stanu każdej części)
 - [ ] Mały stan: przetwornica 3,3 V (U7, LTC3115-1; 20 sztuk przy ostatnim odczycie), nadzorca napięcia FRAM (U3, TPS3840PH27DBVRQ1; 39), brzęczyk (BZ1, CEM-1203(42); 58).
@@ -251,10 +262,10 @@ Procedura podglądu: [README, „Sprawdzenie w podglądzie JLC”](README.md#spr
 **Lista części w formularzu**
 - [ ] Każda linia potwierdzona, żadnej bez części.
 - [ ] **Linia zacisków bezpiecznika F1A, F1B zaznaczona ręcznie** (formularz ostrzega o możliwych różnych typach części).
-- [ ] Ochrona łącznika (D20) nie jest montowana (nie ma jej w plikach).
+- [ ] Ochrona łącznika (D20) nie jest montowana (nie ma jej w wykazie ani w pliku pozycji; jej pady dostają pastę, co jest zamierzone).
 
 **Podgląd rozmieszczenia, obie strony** (zrzuty strony górnej i dolnej, duże, do sprawdzenia przed opłaceniem)
-- [ ] Nowe części: sterownik przycisku zasilania (U6), tranzystor i rezystor inwertera, pamięć FRAM (U1): różowa kropka przy znaczniku pinu 1 na sitodruku.
+- [ ] Nowe części: sterownik przycisku zasilania (U6), tranzystor i rezystor inwertera, pamięć FRAM (U1): różowa kropka przy znaczniku pinu 1 na sitodruku; dioda D21 przy R87: pasek po stronie paska na sitodruku.
 - [ ] Zaciski bezpiecznika (F1A, F1B): lustrzane odbicia, płytka ogranicznika każdego po stronie zewnętrznej, przy białej kresce (F1A 180°, F1B 0°; po zmianie z 2026-11-11 podglądu tych zacisków jeszcze nie powtórzono).
 - [ ] Dioda alarmu (D1): ścięcie obudowy po stronie ścięcia na sitodruku (w bibliotece JLC pad 1 to anoda).
 - [ ] Cewka przetwornicy ekranu (L1): końcówki na górnym i dolnym padzie, nie w poprzek (zły obrót zwiera węzeł przetwornicy 5 V z szyną 3,3 V).
@@ -268,6 +279,8 @@ Procedura podglądu: [README, „Sprawdzenie w podglądzie JLC”](README.md#spr
 **Po dostawie, na pierwszej płytce** (nie blokuje zamówienia, ale wynika z tej płytki)
 - [ ] Bezpiecznik włożony w zaciski wchodzi bez siły: rozstaw zacisków 17,8 mm wobec zalecanych 18,8 mm, luz 0,2–0,55 mm na stronę ([Obroty i pozycje](README.md#pliki-produkcyjne)). Wchodzi z siłą: zapisać; footprint 18,8 mm do następnej wersji.
 - [ ] Gniazdo USB-C (J4) od spodu: nóżki obudowy przylutowane; bez lutu dolutować ręcznie.
+- [ ] Resztki mostków po ramkach spiłowane do obrysu: obrys jest dopasowany do skrzynki Hammond.
+- [ ] Przed pomiarem prądu w stanie wyłączenia: okolice U6, R86, R87, D21 i Q13 umyte alkoholem izopropylowym. Części przewlekane są lutowane ręcznie albo selektywnie i zostawiają topnik, a węzeł EN (R86 10 MΩ) jest wrażliwy na upływ rzędu 5 MΩ.
 
 ## Lista zakupów
 

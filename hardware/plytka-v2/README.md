@@ -615,7 +615,7 @@ Wybrany **Nichicon UKL1E101MPD**: 100 µF, 25 V, ±20%, 8 × 11,5 mm, raster 3,5
 
 Ostatnie słowo ma podgląd rozmieszczenia w formularzu zamówienia JLC. Kolejno:
 
-1. W zamówieniu z montażem wgraj `fabrication/plytka-v2-gerber.zip`, potem `fabrication/jlc-bom.csv` i `fabrication/jlc-cpl.csv`. Wybierz montaż obu stron.
+1. W zamówieniu z montażem wgraj `fabrication/plytka-v2-gerber.zip`, potem `fabrication/jlc-bom.csv` i `fabrication/jlc-cpl.csv`. Wybierz montaż obu stron. Pozostałe opcje formularza (PCBA Standard, ramki technologiczne, przelotki, znak JLC, uwagi do zamówienia) są na liście dnia zamówienia: [przed-zamowieniem.md, sesja 8](przed-zamowieniem.md#sesja-8-dzień-zamówienia-w-jlc-115-h).
 2. Na liście części sprawdź, że każda linia ma status potwierdzony i że nie ma linii bez części.
 3. W podglądzie rozmieszczenia zrób zrzut ekranu strony górnej i dolnej, możliwie duży, i prześlij oba do sprawdzenia przed opłaceniem.
 
