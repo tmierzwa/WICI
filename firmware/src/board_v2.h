@@ -70,7 +70,7 @@ constexpr uint16_t BUZZER_HZ = 2048;
 // napięcie 12 V. Dzielnik to dzielnik UV sterownika U5: V12 -> R37 221 kΩ -> R38 10,0 kΩ -> węzeł V_12_DIV
 // -> R39 15,4 kΩ -> masa (wszystkie 0,1%), czyli V_12_DIV = V12 × 15,4 / 246,4 = V12 / 16,00 (BOM: R39
 // „0,0625 × V12”). R76 10 kΩ do pinu i C33 100 nF to filtr, nie część dzielnika. Napięcie jest tylko przy
-// włączonej stacji (Q4 podłącza dzielnik z szyny ON); 36 V daje 2,25 V, w zakresie tłumienia 11 dB.
+// włączonej stacji (Q4 podłącza dzielnik z szyny ON); 17 V (próg OVP) daje 1,06 V, w zakresie tłumienia 6 dB (do 1,6 V, platform_esp32.cpp, beginVtest).
 constexpr uint8_t VTEST = 5;  // J5.5
 constexpr uint8_t VTEST_ADC_CHANNEL = 4;
 constexpr uint8_t VTEST_DIVIDER = 16;

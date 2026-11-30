@@ -10,6 +10,7 @@ import hmac
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -1498,11 +1499,29 @@ class HostUnitTests(unittest.TestCase):
         return [[int(v) for v in line.split()] for line in out.splitlines()]
 
     @staticmethod
-    def model_input_uw(awake_ms, slept_ms, tx_ms, mean_mv):
+    def pulldown_ma():
+        """Prąd rezystorów do masy na liniach trzymanych stale wysoko (cells.h, PULLDOWN_UA), z projektu płytki v2."""
+        design = (ROOT / "hardware/plytka-v2/tools/design.py").read_text(encoding="utf-8")
+        total = 0.0
+        for ref, net in (("R12", "RF_RESET"), ("R64", "RF_GPIO3"), ("R19", "LCD_DISP")):
+            m = re.search(rf"res\('{ref}', '(\d+)k', '{net}', 'GND'", design)
+            total += 3.3 / float(m.group(1))   # kΩ -> mA
+        return total
+
+    @classmethod
+    def model_input_uw(cls, awake_ms, slept_ms, tx_ms, mean_mv):
         """cells.h niezależnie, w liczbach rzeczywistych: szyna 3,3 V, sprawność 80%, dioda 0,35 V."""
         total = awake_ms + slept_ms
-        rail_ma = (awake_ms * 45 + slept_ms * 3) / total + 6.2 + 1.0 + tx_ms / total * (60 - 6.2)
+        rail_ma = (awake_ms * 45 + slept_ms * 3) / total + 6.2 + 1.0 + cls.pulldown_ma() + tx_ms / total * (60 - 6.2)
         return rail_ma * 3.3 / 0.80 * mean_mv / (mean_mv - 350) * 1000
+
+    def test_cells_model_counts_pulldowns(self):
+        # Przegląd 2026-11-29: R12 1 kΩ (NRESET radia), R64 10 kΩ (RXEN) i R19 10 kΩ (DISP ekranu) do masy na
+        # liniach stale wysokich biorą razem około 4 mA z szyny 3,3 V; model energii je liczy.
+        self.assertAlmostEqual(self.pulldown_ma(), 3.96, places=2)
+        out = self.cells("B-", "0/0/0/6000/6000/1", "0/60000/0/6000/6000/1")
+        without = (3 + 6.2 + 1.0) * 3.3 / 0.80 * 6000 / (6000 - 350) * 1000
+        self.assertGreater(out[1][2], without * 1.35)   # w uśpieniu 4 mA to około 40% poboru
 
     def test_cells_hours_from_energy_balance(self):
         # Bilans energii (przyjęty 2026-11-18): godziny = (14,4 Wh − zużyte) / średni pobór, pobór ze stałych prądów
@@ -1513,7 +1532,7 @@ class HostUnitTests(unittest.TestCase):
         self.assertAlmostEqual(out[1][2], uw, delta=uw * 0.01)
         self.assertAlmostEqual(out[1][1], uw * 60 / 3600, delta=2)
         self.assertEqual(out[1][3], int((14400000 - out[1][1]) / out[1][2]))
-        self.assertTrue(55 <= out[1][3] <= 65)   # MCU stale bez uśpienia: około 63 h
+        self.assertTrue(55 <= out[1][3] <= 65)   # MCU stale bez uśpienia: około 59 h
         # Czuwanie (MCU śpi 95% czasu) z nadawaniem 1%: kilka razy dłużej.
         out = self.cells("B-", "0/0/0/6000/6000/1", "3000/57000/600/6000/6000/1")
         uw = self.model_input_uw(3000, 57000, 600, 6000)

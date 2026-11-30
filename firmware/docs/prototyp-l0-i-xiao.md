@@ -169,7 +169,7 @@ Próby 1–8 z [przejścia na rdzeń](stos.md#przejście-na-rdzeń-i-powrót-do-
 | wyłączenie stacji (KILL_MCU) | 47 | niski w pracy (R72 trzyma go tak też przed startem programu), wysoki na końcu [wyłączania](#wyłączanie-przez-ltc2955); w uśpieniu zatrzaśnięty |
 | laptop podłączony (USB_LAPTOP) | 3 | budzi z uśpienia; w [pętli czuwania](#pętla-czuwania-v2) zasada 10 s i odłączanie od magistrali USB |
 
-**Przelicznik 12 V.** Pomiar korzysta z dzielnika UV sterownika U5: R37 221 kΩ, R38 10,0 kΩ i R39 15,4 kΩ, wszystkie 0,1%. Napięcie na pinie to 12 V × 15,4 / 246,4, czyli dokładnie 1/16 (na L0 dzielnik VTEST dawał 1/6). R76 10 kΩ i C33 100 nF to filtr przed pinem, a nie część dzielnika. Napięcie jest tylko przy włączonej stacji, bo dzielnik podłącza Q4 z szyny ON. 36 V daje 2,25 V, czyli mieści się w zakresie tłumienia 11 dB.
+**Przelicznik 12 V.** Pomiar korzysta z dzielnika UV sterownika U5: R37 221 kΩ, R38 10,0 kΩ i R39 15,4 kΩ, wszystkie 0,1%. Napięcie na pinie to 12 V × 15,4 / 246,4, czyli dokładnie 1/16 (na L0 dzielnik VTEST dawał 1/6). R76 10 kΩ i C33 100 nF to filtr przed pinem, a nie część dzielnika. Napięcie jest tylko przy włączonej stacji, bo dzielnik podłącza Q4 z szyny ON. Program mierzy z tłumieniem 6 dB (zakres do 1,6 V, błąd ±10 mV według karty ESP32-S3), więc próg OVP 17 V daje 1,06 V, a odczyt mieści się w zakresie do 25,6 V na wejściu. Wyższe napięcie odczyt pokazuje jako mniejsze od rzeczywistego, ale wciąż powyżej progu OVP.
 
 **Tryb przetwornicy 3,3 V.** LTC3115-1 (U7) pracuje w Burst Mode przy niskim PWM_SYNC i w stałej częstotliwości (PWM) przy wysokim. Burst Mode ma mały prąd spoczynkowy, ale obsługuje typowo poniżej 50 mA, a moduł radia bierze w nadawaniu około 60 mA (pomiar na L0 z 2026-11-17, [README płytki](../../hardware/plytka-v2/README.md)). Sterownik SX1262 (`src/sx1262_link.cpp`) ustawia więc PWM_SYNC wysoko tuż przed SetTx i SetTxContinuousWave i nisko po końcu nadawania: po TxDone, po przekroczeniu czasu i przy każdym wyjściu układu do spoczynku. Odbiór, CAD i czuwanie są w Burst Mode. Linia R63 100 kΩ do masy trzyma Burst Mode przy resecie i przed startem programu.
 
@@ -199,6 +199,7 @@ Stacja nie mierzy prądu, więc godziny liczy bilans energii (`src/cells.h`, prz
 | MCU bez uśpienia / w uśpieniu | 45 mA / 3 mA | model energii (środkowy wariant ESP32-S3, czuwanie) |
 | radio w odbiorze / w nadawaniu 13 dBm | 6,2 mA / około 60 mA | pomiar Wio-SX1262 z 2026-11-17 ([raport](../../hardware/xiao-wici/evidence/prad-wio-2026-11-17.md)) |
 | ekran, FRAM, przyciski, nadzorca | 1,0 mA | model energii (0,5 + 0,5 mA) |
+| rezystory do masy na liniach stale wysokich | 3,96 mA | projekt płytki v2: R12 1 kΩ na resecie radia (3,3 mA), R64 10 kΩ na RXEN i R19 10 kΩ na DISP ekranu (po 0,33 mA); przegląd 2026-11-29 |
 | sprawność LTC3115-1 przy 3,3 V | 80% | pomiar na płytce testowej 2026-11-29, Burst Mode w zakresie ogniw 79–82% ([dowód](../../hardware/plytka-v2/evidence/przetwornica-sprawnosc-2026-11-29.md)); wcześniej 78%, środek oszacowania 74–83% |
 | spadek na diodzie ogniw | 0,35 V | model energii |
 
@@ -277,7 +278,7 @@ Gdy czuwanie się kończy (`prep`, `node`, `usb`), EXTCOMIN wraca do licznika MC
 
 **Co wymaga pomiaru na płytce v2.**
 
-1. Prąd czuwania: średni pobór z szyny 3,3 V w czuwaniu bez ruchu radiowego (model: lekkie uśpienie z SX1262 w odbiorze ciągłym) i z ruchem na granicy długu ciszy (cel z modelu: około 14 mA), razem z udziałem uśpienia z `STANDBY`. Stąd czas czuwania na ogniwach: **8 dni czuwania jest celem pomiarowym**, a wymaganiem pozostaje W23 (≥48 h na ogniwach).
+1. Prąd czuwania: średni pobór z szyny 3,3 V w czuwaniu bez ruchu radiowego (model: lekkie uśpienie z SX1262 w odbiorze ciągłym) i z ruchem na granicy długu ciszy (prognoza modelu: około 18 mA, razem z 3,96 mA rezystorów do masy płytki v2), razem z udziałem uśpienia z `STANDBY`. Stąd czas czuwania na ogniwach: **8 dni czuwania jest celem pomiarowym** (model prognozuje około 6,5 dnia, czyli 158 h; cel rozstrzyga pomiar na płytce v2), a wymaganiem pozostaje W23 (≥48 h na ogniwach).
 2. Koszt jednego wybudzenia: czas pracy po wybudzeniu przez zegar (obieg pętli i 2 ms dla zadania odbioru) i prąd w tym czasie. Przy dwóch wybudzeniach na sekundę od tego zależy, czy warto obniżyć zegar CPU albo budzić rzadziej (EXTCOMIN z licznika działającego w uśpieniu).
 3. Ekran przy EXTCOMIN prowadzonym przez pętlę: obraz bez zmian po wielu godzinach czuwania, przebieg 1 Hz na pinie oscyloskopem, brak zakłóceń przy przejściu między licznikiem a pętlą.
 4. Odbiór bez strat: seria ramek od sąsiedniej stacji w czuwaniu (liczniki `rx_ok` i `rx_late` przy odbiorcy wobec nadanych), także dwie ramki jednego datagramu tuż po sobie, oraz brak alarmu `radio_awaria` po dobie czuwania.

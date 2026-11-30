@@ -45,12 +45,18 @@ constexpr uint32_t AFTER_TX_MS = 2000;    // po końcu nadawania tyle bez pomiar
 constexpr uint32_t SETTLE_MS = 20;        // od włączenia DIV_EN do odczytu ADC
 constexpr uint32_t CELLS_DIVIDER_X10 = 49;   // R44 39,0 kΩ / R45 10,0 kΩ: V_AA = V_AA_DIV × 4,9
 constexpr uint32_t MAINS_DIVIDER = 16;       // R37+R38 / R39: V12 = V_12_DIV × 16 (board_v2.h, VTEST_DIVIDER)
+// Zakres ADC przy tłumieniu 6 dB (platform_esp32.cpp, beginVtest; karta ESP32-S3, tabela 5-6): świeży komplet
+// ogniw i próg OVP muszą się w nim mieścić.
+constexpr uint32_t ADC_RANGE_MV = 1600;
+constexpr uint32_t CELLS_MAX_MV = 7300;      // 4 × Li-FeS2 bez obciążenia
+static_assert(CELLS_MAX_MV * 10 / CELLS_DIVIDER_X10 <= ADC_RANGE_MV, "ogniwa poza zakresem ADC 6 dB");
 constexpr uint16_t REPLACE_MV = 4400;     // wymien_ogniwa (1,1 V na ogniwo)
 constexpr uint16_t CLEAR_MV = 4600;       // zejście wymien_ogniwa
 constexpr uint16_t SHUTDOWN_MV = 4000;    // kontrolowane wyłączenie przy pracy z ogniw
 constexpr uint16_t MAINS_OFF_MV = 10500;  // łącznik 12 V odłącza najpóźniej tu
 constexpr uint16_t MAINS_ON_MV = 12400;   // i załącza najpóźniej tu
 constexpr uint16_t MAINS_HIGH_MV = 17000; // powyżej: wejście odcięte przez OVP
+static_assert(MAINS_HIGH_MV / MAINS_DIVIDER <= ADC_RANGE_MV, "próg OVP poza zakresem ADC 6 dB");
 constexpr uint16_t MAINS_PRESENT_MV = 8000;  // od tego pomiaru źródło 12 V jest podłączone (alarmy 12 V)
 
 enum class Source : uint8_t { MAINS12, CELLS };
