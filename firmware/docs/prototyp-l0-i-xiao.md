@@ -199,7 +199,6 @@ Stacja nie mierzy prądu, więc godziny liczy bilans energii (`src/cells.h`, prz
 | MCU bez uśpienia / w uśpieniu | 45 mA / 3 mA | model energii (środkowy wariant ESP32-S3, czuwanie) |
 | radio w odbiorze / w nadawaniu 13 dBm | 6,2 mA / około 60 mA | pomiar Wio-SX1262 z 2026-11-17 ([raport](../../hardware/xiao-wici/evidence/prad-wio-2026-11-17.md)) |
 | ekran, FRAM, przyciski, nadzorca | 1,0 mA | model energii (0,5 + 0,5 mA) |
-| rezystory do masy na liniach stale wysokich | 3,96 mA | projekt płytki v2: R12 1 kΩ na resecie radia (3,3 mA), R64 10 kΩ na RXEN i R19 10 kΩ na DISP ekranu (po 0,33 mA); przegląd 2026-11-29 |
 | sprawność LTC3115-1 przy 3,3 V | 80% | pomiar na płytce testowej 2026-11-29, Burst Mode w zakresie ogniw 79–82% ([dowód](../../hardware/plytka-v2/evidence/przetwornica-sprawnosc-2026-11-29.md)); wcześniej 78%, środek oszacowania 74–83% |
 | spadek na diodzie ogniw | 0,35 V | model energii |
 
@@ -278,7 +277,7 @@ Gdy czuwanie się kończy (`prep`, `node`, `usb`), EXTCOMIN wraca do licznika MC
 
 **Co wymaga pomiaru na płytce v2.**
 
-1. Prąd czuwania: średni pobór z szyny 3,3 V w czuwaniu bez ruchu radiowego (model: lekkie uśpienie z SX1262 w odbiorze ciągłym) i z ruchem na granicy długu ciszy (cel z modelu: około 18 mA, razem z 3,96 mA rezystorów do masy płytki v2), razem z udziałem uśpienia z `STANDBY`. Stąd czas czuwania na ogniwach: **około 6,5 dnia czuwania jest celem pomiarowym**, a wymaganiem pozostaje W23 (≥48 h na ogniwach).
+1. Prąd czuwania: średni pobór z szyny 3,3 V w czuwaniu bez ruchu radiowego (model: lekkie uśpienie z SX1262 w odbiorze ciągłym) i z ruchem na granicy długu ciszy (cel z modelu: około 14 mA), razem z udziałem uśpienia z `STANDBY`. Stąd czas czuwania na ogniwach: **8 dni czuwania jest celem pomiarowym**, a wymaganiem pozostaje W23 (≥48 h na ogniwach).
 2. Koszt jednego wybudzenia: czas pracy po wybudzeniu przez zegar (obieg pętli i 2 ms dla zadania odbioru) i prąd w tym czasie. Przy dwóch wybudzeniach na sekundę od tego zależy, czy warto obniżyć zegar CPU albo budzić rzadziej (EXTCOMIN z licznika działającego w uśpieniu).
 3. Ekran przy EXTCOMIN prowadzonym przez pętlę: obraz bez zmian po wielu godzinach czuwania, przebieg 1 Hz na pinie oscyloskopem, brak zakłóceń przy przejściu między licznikiem a pętlą.
 4. Odbiór bez strat: seria ramek od sąsiedniej stacji w czuwaniu (liczniki `rx_ok` i `rx_late` przy odbiorcy wobec nadanych), także dwie ramki jednego datagramu tuż po sobie, oraz brak alarmu `radio_awaria` po dobie czuwania.
