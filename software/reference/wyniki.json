@@ -35,6 +35,7 @@
       "aa_rail_efficiency": 0.85,
       "battery_vsys_v": 12.8,
       "battery_rail_efficiency": 0.8,
+      "pulldown_ma": 3.96,
       "input_side_ma": {
         "aa": {
           "tps3710": 0.006,
@@ -59,8 +60,8 @@
       "aa_usable_fraction": 0.8
     },
     "wh_24h_with_reserve_range": [
-      1.721592814306651,
-      8.65228517723077
+      2.191795916857406,
+      9.122733177230769
     ],
     "holdup": {
       "comparator_v": 3.4,
@@ -75,58 +76,58 @@
     "variants": {
       "nrf52840": {
         "mcu_ma_assumed": 3.0,
-        "rail_ma": 14.474038461538463,
-        "input_w": 0.059777528274536494,
-        "wh_24h_with_reserve": 1.721592814306651,
-        "aa_set_hours": 200.74433229972902,
-        "input_w_12v": 0.06530156865384615,
-        "wh_24h_with_reserve_12v": 1.880685177230769,
-        "battery_12v_days": 191.419597686246,
-        "battery_12v_hours": 4594.070344469904
+        "rail_ma": 18.434038461538464,
+        "input_w": 0.07610402489088215,
+        "wh_24h_with_reserve": 2.191795916857406,
+        "aa_set_hours": 157.6789140548819,
+        "input_w_12v": 0.08163656865384615,
+        "wh_24h_with_reserve_12v": 2.351133177230769,
+        "battery_12v_days": 153.11765555706128,
+        "battery_12v_hours": 3674.8237333694706
       },
       "esp32_s3_czuwanie": {
         "mcu_ma_assumed": 3.0,
-        "rail_ma": 14.474038461538463,
-        "input_w": 0.059777528274536494,
-        "wh_24h_with_reserve": 1.721592814306651,
-        "aa_set_hours": 200.74433229972902,
-        "input_w_12v": 0.06530156865384615,
-        "wh_24h_with_reserve_12v": 1.880685177230769,
-        "battery_12v_days": 191.419597686246,
-        "battery_12v_hours": 4594.070344469904
+        "rail_ma": 18.434038461538464,
+        "input_w": 0.07610402489088215,
+        "wh_24h_with_reserve": 2.191795916857406,
+        "aa_set_hours": 157.6789140548819,
+        "input_w_12v": 0.08163656865384615,
+        "wh_24h_with_reserve_12v": 2.351133177230769,
+        "battery_12v_days": 153.11765555706128,
+        "battery_12v_hours": 3674.8237333694706
       },
       "esp32_s3_30ma": {
         "mcu_ma_assumed": 30.0,
-        "rail_ma": 41.474038461538456,
-        "input_w": 0.17109455065871135,
-        "wh_24h_with_reserve": 4.927523058970887,
-        "aa_set_hours": 70.13665808642173,
-        "input_w_12v": 0.1766765686538461,
-        "wh_24h_with_reserve_12v": 5.088285177230768,
-        "battery_12v_days": 70.75075147339231,
-        "battery_12v_hours": 1698.0180353614155
+        "rail_ma": 45.43403846153846,
+        "input_w": 0.187421047275057,
+        "wh_24h_with_reserve": 5.397726161521642,
+        "aa_set_hours": 64.02696054936101,
+        "input_w_12v": 0.1930115686538461,
+        "wh_24h_with_reserve_12v": 5.558733177230768,
+        "battery_12v_days": 64.76295740810205,
+        "battery_12v_hours": 1554.3109777944492
       },
       "esp32_s3_45ma": {
         "mcu_ma_assumed": 45.0,
-        "rail_ma": 56.474038461538456,
-        "input_w": 0.23293734087214185,
-        "wh_24h_with_reserve": 6.708595417117686,
-        "aa_set_hours": 51.51599977517876,
-        "input_w_12v": 0.23855156865384608,
-        "wh_24h_with_reserve_12v": 6.870285177230767,
-        "battery_12v_days": 52.39957159174383,
-        "battery_12v_hours": 1257.5897182018518
+        "rail_ma": 60.43403846153846,
+        "input_w": 0.2492638374884875,
+        "wh_24h_with_reserve": 7.178798519668439,
+        "aa_set_hours": 48.14176063767867,
+        "input_w_12v": 0.2548865686538461,
+        "wh_24h_with_reserve_12v": 7.340733177230767,
+        "battery_12v_days": 49.04142288084187,
+        "battery_12v_hours": 1176.9941491402049
       },
       "esp32_s3_60ma": {
         "mcu_ma_assumed": 60.0,
-        "rail_ma": 71.47403846153846,
-        "input_w": 0.2947801310855724,
-        "wh_24h_with_reserve": 8.489667775264484,
-        "aa_set_hours": 40.70830674987553,
-        "input_w_12v": 0.30042656865384615,
-        "wh_24h_with_reserve_12v": 8.65228517723077,
-        "battery_12v_days": 41.60750514180587,
-        "battery_12v_hours": 998.580123403341
+        "rail_ma": 75.43403846153846,
+        "input_w": 0.31110662770191805,
+        "wh_24h_with_reserve": 8.95987087781524,
+        "aa_set_hours": 38.57198443068083,
+        "input_w_12v": 0.31676156865384614,
+        "wh_24h_with_reserve_12v": 9.122733177230769,
+        "battery_12v_days": 39.46185786717035,
+        "battery_12v_hours": 947.0845888120884
       }
     },
     "fixed_relay_buffer_psu_13_8v": {
@@ -135,26 +136,26 @@
       "usable_fraction_assumed": 0.5,
       "hours": {
         "7ah": {
-          "nrf52840": 535.9748735214887,
-          "esp32_s3_czuwanie": 535.9748735214887,
-          "esp32_s3_60ma": 116.50101439705645
+          "nrf52840": 428.72943555977156,
+          "esp32_s3_czuwanie": 428.72943555977156,
+          "esp32_s3_60ma": 110.49320202807698
         },
         "17ah": {
-          "nrf52840": 1301.6532642664727,
-          "esp32_s3_czuwanie": 1301.6532642664727,
-          "esp32_s3_60ma": 282.93103496427995
+          "nrf52840": 1041.2000577880167,
+          "esp32_s3_czuwanie": 1041.2000577880167,
+          "esp32_s3_60ma": 268.3406334967584
         }
       }
     },
     "w23_max_rail_ma_on_aa": 60.61259505050506,
-    "w23_max_mcu_ma_on_aa": 49.138556588966594,
+    "w23_max_mcu_ma_on_aa": 45.17855658896659,
     "laptop_relay_wh_24h_with_reserve": [
       787.5952941176471,
       2312.3011764705884
     ],
     "laptop_relay_to_station_ratio": [
-      92.7710382745938,
-      1343.1173488034322
+      87.90252726384078,
+      1054.9801460466094
     ]
   },
   "level3_pools": {
@@ -806,6 +807,7 @@
         "aa_rail_efficiency": 0.85,
         "battery_vsys_v": 12.8,
         "battery_rail_efficiency": 0.8,
+        "pulldown_ma": 0.0,
         "input_side_ma": {
           "aa": {
             "tps3710": 0.006,

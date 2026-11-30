@@ -278,7 +278,7 @@ Gdy czuwanie się kończy (`prep`, `node`, `usb`), EXTCOMIN wraca do licznika MC
 
 **Co wymaga pomiaru na płytce v2.**
 
-1. Prąd czuwania: średni pobór z szyny 3,3 V w czuwaniu bez ruchu radiowego (model: lekkie uśpienie z SX1262 w odbiorze ciągłym) i z ruchem na granicy długu ciszy (cel z modelu: około 14 mA), razem z udziałem uśpienia z `STANDBY`. Stąd czas czuwania na ogniwach: **8 dni czuwania jest celem pomiarowym**, a wymaganiem pozostaje W23 (≥48 h na ogniwach).
+1. Prąd czuwania: średni pobór z szyny 3,3 V w czuwaniu bez ruchu radiowego (model: lekkie uśpienie z SX1262 w odbiorze ciągłym) i z ruchem na granicy długu ciszy (prognoza modelu: około 18 mA, razem z 3,96 mA rezystorów do masy płytki v2), razem z udziałem uśpienia z `STANDBY`. Stąd czas czuwania na ogniwach: **8 dni czuwania jest celem pomiarowym** (model prognozuje około 6,5 dnia, czyli 158 h; cel rozstrzyga pomiar na płytce v2), a wymaganiem pozostaje W23 (≥48 h na ogniwach).
 2. Koszt jednego wybudzenia: czas pracy po wybudzeniu przez zegar (obieg pętli i 2 ms dla zadania odbioru) i prąd w tym czasie. Przy dwóch wybudzeniach na sekundę od tego zależy, czy warto obniżyć zegar CPU albo budzić rzadziej (EXTCOMIN z licznika działającego w uśpieniu).
 3. Ekran przy EXTCOMIN prowadzonym przez pętlę: obraz bez zmian po wielu godzinach czuwania, przebieg 1 Hz na pinie oscyloskopem, brak zakłóceń przy przejściu między licznikiem a pętlą.
 4. Odbiór bez strat: seria ramek od sąsiedniej stacji w czuwaniu (liczniki `rx_ok` i `rx_late` przy odbiorcy wobec nadanych), także dwie ramki jednego datagramu tuż po sobie, oraz brak alarmu `radio_awaria` po dobie czuwania.
