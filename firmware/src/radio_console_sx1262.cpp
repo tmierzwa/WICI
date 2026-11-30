@@ -203,10 +203,23 @@ bool check() {
 bool rxPending() { return driver.rxPending(); }
 void resumed(uint32_t nowMs) { driver.resumed(nowMs); }
 #if defined(WICI_V2)
-// Bez blokady radia: tryb przetwornicy i jej pin zmienia tylko pętla (nadawanie przez Bench i stos, polecenia,
-// kontrola radia, dźwięk), a zadanie odbioru ich nie dotyka.
-void sound(uint32_t nowMs, uint32_t ms) { driver.sound(nowMs, ms); }
-void pollSound(uint32_t nowMs) { driver.expireSound(nowMs); }
+// Pod blokadą radia: pin przetwornicy zapisuje też zadanie odbioru. Gdy układ wyszedł z odbioru, serviceRx wznawia
+// go przez startRx -> toStandby -> supply(false), czyli zapisuje stan nadawania i poziom pinu z converter::Supply.
+// Bez blokady zadanie mogłoby policzyć Burst Mode przed zapisaniem dźwięku przez pętlę i ustawić pin nisko już po
+// tym, jak pętla ustawiła go wysoko: brzęczyk grałby w Burst Mode, także alarm słabych ogniw (converter.h).
+// Blokada jest rekurencyjna, więc pętla może ją już mieć (nadawanie, polecenia). Bez blokady po
+// RADIO_LOCK_WAIT_MS (zadanie odbioru zawieszone, awaria radia) dźwięk i tak ustawia PWM, bo inaczej brzęczyk
+// grałby w Burst Mode na pewno. Koniec potrzeby nie czeka na blokadę: zajęta przesuwa go do następnego obiegu pętli.
+void sound(uint32_t nowMs, uint32_t ms) {
+    platform::RadioLock lock(measure::RADIO_LOCK_WAIT_MS);
+    driver.sound(nowMs, ms);
+}
+void pollSound(uint32_t nowMs) {
+    if (driver.soundUntilMs(nowMs) != 0) return;  // dźwięk trwa albo go nie ma: bez blokady w każdym obiegu
+    platform::RadioLock lock(0);
+    if (lock.held()) driver.expireSound(nowMs);
+}
+// Stan dźwięku zmienia tylko pętla, więc odczyt bez blokady.
 uint32_t soundUntilMs(uint32_t nowMs) { return driver.soundUntilMs(nowMs); }
 #endif
 
