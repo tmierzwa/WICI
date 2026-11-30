@@ -185,20 +185,27 @@ INPUT_SIDE_MA = {"aa": {"tps3710": 0.006, "ltc2955": 0.0012, "dividers": 0.01},
 SOURCES = {"aa": ("aa_vsys_v", "aa_rail_efficiency"), "12v": ("battery_vsys_v", "battery_rail_efficiency")}
 
 
-def station_rail_ma(mcu_ma: float, rx_ma: float | None = None) -> float:
-    """Average 3V3 rail current: always-on RX with TCXO, TX at the 1/13 debt limit, LCD, FRAM, light, alarm LED, buzzer."""
+# Board v2 (hardware/plytka-v2/tools/design.py): pull-downs on lines the MCU keeps high all the time, also in light
+# sleep: R12 1 kOhm on RF_RESET (3.3 mA), R64 10 kOhm on RXEN (0.33 mA, low only while transmitting) and R19 10 kOhm
+# on the LCD DISP line (0.33 mA); firmware/src/cells.h, PULLDOWN_UA. Not part of the archived P1 design.
+V2_PULLDOWN_MA = 3.3 / 1.0 + 3.3 / 10.0 + 3.3 / 10.0
+
+
+def station_rail_ma(mcu_ma: float, rx_ma: float | None = None, pulldown_ma: float = 0.0) -> float:
+    """Average 3V3 rail current: always-on RX with TCXO, TX at the 1/13 debt limit, LCD, FRAM, light, alarm LED, buzzer,
+    pull-downs of the board."""
     c = STATION
-    return (mcu_ma + (c["rx_ma"] if rx_ma is None else rx_ma) + c["tcxo_ma"] + c["tx_fraction"] * c["tx_ma_13dbm"] + c["lcd_5v_rail_ma"]
+    return (mcu_ma + pulldown_ma + (c["rx_ma"] if rx_ma is None else rx_ma) + c["tcxo_ma"] + c["tx_fraction"] * c["tx_ma_13dbm"] + c["lcd_5v_rail_ma"]
             + c["fram_buttons_supervisor_ma"] + c["front_light_ma"] * c["front_light_duty"]
             + c["alarm_led_ma"] * c["alarm_led_duty"] + c["buzzer_ma"] * c["buzzer_duty"])
 
 
-def station_power_w(mcu_ma: float, source: str = "aa", rx_ma: float | None = None) -> float:
+def station_power_w(mcu_ma: float, source: str = "aa", rx_ma: float | None = None, pulldown_ma: float = 0.0) -> float:
     """Station input power from one source: 3V3 rail through the converter plus that source's input-side currents."""
     c = STATION
     vsys_key, efficiency_key = SOURCES[source]
     diode = c["aa_vsys_v"] / (c["aa_vsys_v"] - c["aa_diode_v"]) if source == "aa" else 1.0
-    return (c["rail_v"] * station_rail_ma(mcu_ma, rx_ma) / 1000 / c[efficiency_key] * diode
+    return (c["rail_v"] * station_rail_ma(mcu_ma, rx_ma, pulldown_ma) / 1000 / c[efficiency_key] * diode
             + c[vsys_key] * sum(INPUT_SIDE_MA[source].values()) / 1000)
 
 
@@ -245,7 +252,7 @@ def calculate() -> dict:
               "required_uf": holdup_c_uf, "selected_uf": holdup_selected_uf,
               "selected_to_required_ratio": holdup_selected_uf / holdup_c_uf}
 
-    def level1_for(rx_ma: float) -> dict:
+    def level1_for(rx_ma: float, pulldown_ma: float = 0.0) -> dict:
         """Station level 1 energy for one radio receiver current: variants, W23 limit, buffer battery, laptop relay."""
         variants = {}
         # Standby relay (concept 06): ESP32-S3 in light sleep between packets, woken by DIO1 of the always-on radio.
@@ -253,11 +260,11 @@ def calculate() -> dict:
         # RGB LED, CP2102N, back-fed LDO) and wake-ups for packets, timers and EXTCOMIN; to be measured.
         for name, mcu_ma in (("nrf52840", 3.0), ("esp32_s3_czuwanie", 3.0), ("esp32_s3_30ma", 30.0),
                              ("esp32_s3_45ma", 45.0), ("esp32_s3_60ma", 60.0)):
-            power_w = station_power_w(mcu_ma, rx_ma=rx_ma)
+            power_w = station_power_w(mcu_ma, rx_ma=rx_ma, pulldown_ma=pulldown_ma)
             day_wh = 24 * power_w * reserve
-            power_12v_w = station_power_w(mcu_ma, "12v", rx_ma=rx_ma)
+            power_12v_w = station_power_w(mcu_ma, "12v", rx_ma=rx_ma, pulldown_ma=pulldown_ma)
             day_12v_wh = 24 * power_12v_w * reserve
-            variants[name] = {"mcu_ma_assumed": mcu_ma, "rail_ma": station_rail_ma(mcu_ma, rx_ma), "input_w": power_w,
+            variants[name] = {"mcu_ma_assumed": mcu_ma, "rail_ma": station_rail_ma(mcu_ma, rx_ma, pulldown_ma), "input_w": power_w,
                               "wh_24h_with_reserve": day_wh, "aa_set_hours": aa_set_wh / day_wh * 24,
                               "input_w_12v": power_12v_w, "wh_24h_with_reserve_12v": day_12v_wh,
                               "battery_12v_days": battery_wh / day_12v_wh,
@@ -268,7 +275,7 @@ def calculate() -> dict:
                        * STATION["aa_rail_efficiency"] * (1 - STATION["aa_diode_v"] / STATION["aa_vsys_v"])
                        / STATION["rail_v"] * 1000)
         laptop_wh = (host["15w_ac"]["wh_24h_with_reserve"], host["60w_ac"]["wh_24h_with_reserve"])
-        return {"assumptions": {**STATION, "rx_ma": rx_ma, "input_side_ma": INPUT_SIDE_MA,
+        return {"assumptions": {**STATION, "rx_ma": rx_ma, "pulldown_ma": pulldown_ma, "input_side_ma": INPUT_SIDE_MA,
                                 "input_side_ma_total": {k: sum(v.values()) for k, v in INPUT_SIDE_MA.items()},
                                 "reserve_fraction": 0.20,
                                 "aa_set_usable_wh": aa_set_wh, "aa_cell_wh": 4.5, "aa_usable_fraction": 0.8},
@@ -283,7 +290,7 @@ def calculate() -> dict:
                     "hours": {f"{ah}ah": {name: ah * 12 * 0.5 / variants[name]["wh_24h_with_reserve_12v"] * 24
                                           for name in ("nrf52840", "esp32_s3_czuwanie", "esp32_s3_60ma")} for ah in (7, 17)}},
                 "w23_max_rail_ma_on_aa": w23_rail_ma,
-                "w23_max_mcu_ma_on_aa": w23_rail_ma - station_rail_ma(0.0, rx_ma),
+                "w23_max_mcu_ma_on_aa": w23_rail_ma - station_rail_ma(0.0, rx_ma, pulldown_ma),
                 "laptop_relay_wh_24h_with_reserve": list(laptop_wh),
                 "laptop_relay_to_station_ratio": [laptop_wh[0] / variants["esp32_s3_60ma"]["wh_24h_with_reserve"],
                                                   laptop_wh[1] / variants["nrf52840"]["wh_24h_with_reserve"]]}
@@ -509,7 +516,7 @@ def calculate() -> dict:
                         "reserve_fraction": 0.20, "mosfet_hot_resistance_factor": 1.7,
                         "hotplug_loop_resistance_assumed_ohm": loop_r},
         "main_radio_profile": f"LoRa SF{main_sf}, 125 kHz, SX1262",
-        "station_level1": level1_for(LORA["rx_ma"]),
+        "station_level1": level1_for(LORA["rx_ma"], V2_PULLDOWN_MA),
         "level3_pools": {"laptop_router_wh_with_reserve": station_wh * reserve,
                          "laptop_router_batteries": math.ceil(station_wh * reserve / battery_wh),
                          "phones_wh_with_reserve": phones_wh * reserve,
