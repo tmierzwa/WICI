@@ -94,9 +94,19 @@ void reboot() {
 #if defined(WICI_BOARD_N1)
 void beginVtest() {
     analogReadResolution(12);
-    analogSetPinAttenuation(board::VTEST, ADC_11db);
 #if defined(WICI_POWER_SENSE)
-    analogSetPinAttenuation(board::BATTERY_ADC, ADC_11db);   // ogniwa: do 7,3 V / 4,9 = 1,5 V na pinie
+    // Płytka v2: tłumienie 6 dB (ATTEN2) dla obu pinów ADC1, ogniw i 12 V. Karta ESP32-S3 (wersja 2.2, tabela 5-6)
+    // podaje po kalibracji zakres 0–1600 mV z błędem ±10 mV przy 6 dB, a 0–2900 mV z błędem ±50 mV przy 11 dB.
+    // Na ogniwach (× 4,9) to ±49 mV zamiast ±245 mV, czyli mniej niż odstęp REPLACE_MV–CLEAR_MV i FRESH_STEP_MV;
+    // na 12 V (× 16) ±160 mV zamiast ±800 mV. Zakres wystarcza: ogniwa do 7,3 V dają 1,49 V, próg OVP 17 V daje
+    // 1,06 V (power.h sprawdza to przy kompilacji). Wyżej niż 25,6 V na wejściu odczyt wychodzi poza zakres, ale
+    // zostaje powyżej MAINS_HIGH_MV, więc alarm za_wysokie_12v jest ten sam.
+    // Ustawienie globalne, nie dla pinu: Arduino-ESP32 3.3 ma jedną kalibrację na cały ADC1, tworzoną przy
+    // pierwszym odczycie z tłumieniem globalnym, a analogSetPinAttenuation przed pierwszym odczytem pinu nic nie
+    // zmienia. Oba piny muszą więc mieć to samo tłumienie, ustawione przed pierwszym analogReadMilliVolts.
+    analogSetAttenuation(ADC_6db);
+#else
+    analogSetAttenuation(ADC_11db);  // VTEST na L0 i N1 (dzielnik 1/6 do testów), domyślne tłumienie Arduino
 #endif
 }
 
@@ -106,7 +116,7 @@ uint32_t pinMilliVolts(uint8_t pin) {
     return sum / 16;
 }
 
-// VTEST: średnia z 16 odczytów ADC1_CH4 w mV (analogReadMilliVolts: tłumienie 11 dB, kalibracja eFuse).
+// VTEST: średnia z 16 odczytów ADC1_CH4 w mV (analogReadMilliVolts z tłumieniem z beginVtest, kalibracja eFuse).
 void printVtest() {
     const uint32_t pinMv = pinMilliVolts(board::VTEST);
     Serial.printf("{\"vtest_mv\":%lu,\"pin_mv\":%lu,\"adc\":\"ADC1_CH%u\",\"divider\":%u}\n",

@@ -48,8 +48,8 @@ void feedWatchdog();
 
 void beginVtest();
 void printVtest();  // odpowiedź na VTEST (tylko płytka N1)
-// Napięcie na pinie ADC [mV] (tylko ESP32-S3 z płytką N1): średnia z 16 odczytów (tłumienie 11 dB, kalibracja
-// eFuse); VTEST i pomiar zasilania na v2 (power.h). Pin ogniw dostaje tłumienie w beginVtest.
+// Napięcie na pinie ADC [mV] (tylko ESP32-S3 z płytką N1): średnia z 16 odczytów (kalibracja eFuse); VTEST i pomiar
+// zasilania na v2 (power.h). Tłumienie ustawia beginVtest: 6 dB na v2, 11 dB na L0 i N1.
 uint32_t pinMilliVolts(uint8_t pin);
 
 // Blokada operacji radia: jedna operacja sterownika radia (kilka transakcji SPI: BUSY, status, kasowanie
