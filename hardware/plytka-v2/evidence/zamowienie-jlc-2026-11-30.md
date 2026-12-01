@@ -26,6 +26,7 @@ Z podsumowania zamówienia w formularzu JLC.
 - **Płytka:** FR-4 TG135, 4 warstwy, 1,6 mm, 200 × 134,5 mm, 5 sztuk, jeden projekt, pojedyncze płytki. Stackup bez wymagań, miedź zewnętrzna 1 oz, wewnętrzna 0,5 oz. Maska zielona, sitodruk biały (ink-jet). ENIG 1 U", przelotki Plugged, min. przelotka 0,3 mm (0,4/0,45 mm), tolerancja obrysu ±0,2 mm. Remove Mark, test flying probe pełny, Confirm Production File: Yes, IPC Class 2.
 - **Montaż:** Standard, obie strony, 2 sztuki. Ramki dodane przez JLC, z uwagą o krótkich krawędziach; Depanel: Yes. Confirm Parts Placement: Yes. Board Cleaning: No, Conformal Coating: No, Bake Components: No, Photo Confirmation: No. Pasta High temp. Flying Probe Test montażu, Function test, Nitrogen: No. Shortage Preference: Require Full Quantity. Czas montażu 5–6 dni.
 - **Assembly remark:** tekst z listy sesji 8 (ramki na krótkich krawędziach z powodu J4, mostki z dala od C38, R38, R70, D20 bez montażu, części przewlekane osadzone do płytki).
+- **Pytanie JLC (2026-12-01):** JLC odradziło ramki na krótkich krawędziach (ryzyko zakleszczenia płytki w linii montażu) i zaproponowało ramki na długich krawędziach. Odpowiedź: zgoda, z wycięciem w dolnej ramce przy J4, mostkami z dala od J4, R38, R70, C38 i BZ1 oraz prośbą o rysunek panelu do zatwierdzenia. Lista sesji 8 w `przed-zamowieniem.md` ma już tę wersję.
 
 ## Podgląd rozmieszczenia
 
