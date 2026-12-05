@@ -279,7 +279,7 @@ Procedura podglądu: [README, „Sprawdzenie w podglądzie JLC”](README.md#spr
 **Po dostawie, na pierwszej płytce** (nie blokuje zamówienia, ale wynika z tej płytki)
 - [ ] Bezpiecznik włożony w zaciski wchodzi bez siły: rozstaw zacisków 17,8 mm wobec zalecanych 18,8 mm, luz 0,2–0,55 mm na stronę ([Obroty i pozycje](README.md#pliki-produkcyjne)). Wchodzi z siłą: zapisać; footprint 18,8 mm do następnej wersji.
 - [ ] Gniazdo USB-C (J4) od spodu: nóżki obudowy przylutowane; bez lutu dolutować ręcznie.
-- [ ] Resztki mostków po ramkach spiłowane do obrysu: obrys jest dopasowany do skrzynki Hammond.
+- [ ] Resztki mostków po ramkach spiłowane do obrysu: obrys jest dopasowany do skrzynki Hammond. Mostki są na górnej krawędzi przy x około 25–28, 79–82 i 144–147 mm, na dolnej przy x około 17–22, 69–75, 137–142 i 175–180 mm ([plik produkcyjny](evidence/zamowienie-jlc-2026-11-30.md#panel-i-plik-produkcyjny)); mostek przy x 69–75 mm jest tuż przy złączu koszyka J1.
 - [ ] Przed pomiarem prądu w stanie wyłączenia: okolice U6, R86, R87, D21 i Q13 umyte alkoholem izopropylowym. Części przewlekane są lutowane ręcznie albo selektywnie i zostawiają topnik, a węzeł EN (R86 10 MΩ) jest wrażliwy na upływ rzędu 5 MΩ.
 
 ## Lista zakupów
